@@ -1,6 +1,6 @@
 # HeracleionPda
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.11.
+
 
 ## Development server
 
@@ -8,22 +8,6 @@ To start a local development server, run:
 
 ```bash
 ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
 ```
 
 ## Building
@@ -34,26 +18,28 @@ To build the project run:
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Sync your web code to your native project
+**BUILD first**
 
-## Running unit tests
+Once you've created your native projects, you can sync your web application to your native project by running the following command.
+```bash
+npx cap sync
+```
+npx cap sync will copy your built web bundle expected to be found in webDir of the Capacitor Config file to your native project and install the native project's dependencies.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+
+## Testing your Capacitor app
 
 ```bash
-ng test
+ionic cap run android -l --external
 ```
 
-## Running end-to-end tests
+## Build APK
 
-For end-to-end (e2e) testing, run:
+After sync, you are encouraged to open your target platform's IDE: Xcode for iOS or Android Studio for Android, for compiling your native app.
 
+Alternatively, to compile your app in a terminal or in CI environments, you can use the cap build command to build the native project, outputting a signed AAB, APK or IPA file ready for distribution to a device or end users.
 ```bash
-ng e2e
+npx cap build android
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+We also suggest using tools such as Fastlane or a cloud build tool like Appflow to automate these processes for you. While every application is different, we have an example of a general release process for Capacitor projects. Go and read our publishing guides for iOS and Android for more info on how to deploy to the Apple App Store or the Google Play Store.
