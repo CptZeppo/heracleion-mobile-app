@@ -1,14 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { CardModule } from 'primeng/card';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
   template: `
     <h1>Connexion</h1>
   `,
-  styles: []
+  imports: [RouterOutlet, MatCardModule, MatButtonModule],
 })
 export class App {
 
