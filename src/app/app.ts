@@ -1,13 +1,16 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, signal, inject, OnInit  } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
+import { Connexion } from './connexion/connexion';
 import { PersonnageService } from './services/personnageService';
 
 @Component({
   selector: 'app-root',
   template: `
-    <h1>Connexion</h1>
+    <app-connexion/>
   `,
-  imports: [RouterOutlet]
+  imports: [RouterOutlet, MatCardModule, MatButtonModule, Connexion],
 })
 export class App implements OnInit {
   private readonly personnageService = inject(PersonnageService);
