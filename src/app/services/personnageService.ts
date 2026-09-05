@@ -103,9 +103,8 @@ export class PersonnageService {
 
   public update(personnage: Personnage) {
     this.findByIdentifiant(personnage.identifiant).pipe(
-      filter(Boolean),
       map(local => {
-        if (this.doitEtreMisAJourEnLocal(personnage, local)) {
+        if (local === null || this.doitEtreMisAJourEnLocal(personnage, local)) {
           this.save(personnage);
         }
       })
