@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { PersonnageService } from './services/personnageService';
 import { SessionService } from './services/sessionService';
+import { getDonneesDeTest } from './donneesDeTest/DonneesDeTests';
 
 @Component({
   selector: 'app-root',
@@ -16,7 +17,7 @@ export class App implements OnInit {
   private readonly sessionService = inject(SessionService);
 
   ngOnInit() {
-    this.personnageService.sauvegardeDonneesDeTest(); //TODO a retirer le jour quand aura un back
+    this.personnageService.synchroniser(getDonneesDeTest()); //TODO a retirer le jour quand aura un back
     this.sessionService.connexion('idHumain1').subscribe();
   }
 }

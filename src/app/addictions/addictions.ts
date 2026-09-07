@@ -1,66 +1,25 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { SessionService } from '../services/sessionService';
-import {
-  MatCard,
-  MatCardContent,
-  MatCardHeader,
-  MatCardSubtitle,
-  MatCardTitle,
-} from '@angular/material/card';
+import { Component, inject } from '@angular/core';
+import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/material/card';
 import { ReactiveFormsModule } from '@angular/forms';
-import { Addiction } from '../models/Addiction';
-import { DatePipe } from '@angular/common';
+import { AddictionService } from '../services/addictionService';
 
 @Component({
-  imports: [
-    MatCard,
-    MatCardContent,
-    MatCardSubtitle,
-    ReactiveFormsModule,
-    MatCardHeader,
-    MatCardTitle,
-    DatePipe,
-  ],
+  imports: [MatCard, MatCardContent, ReactiveFormsModule, MatCardHeader, MatCardTitle],
   selector: 'app-addictions',
   styleUrl: './addictions.css',
   templateUrl: './addictions.html',
 })
 export class Addictions {
-  private readonly sessionService = inject(SessionService);
-  private readonly horloge = setInterval(() => this.updateTimers(), 30000);
+  private readonly service = inject(AddictionService);
 
-  readonly personnage = this.sessionService.personnage;
-  readonly addictions = computed(() => {
-    const perso = this.personnage();
-    if (!perso) {
-      return [];
-    }
-    return [
-      this.creerAddiction('Alcool', perso.momentManqueAlcool),
-      this.creerAddiction('Drogue', perso.momentManqueDrogue),
-      this.creerAddiction("Jeu d'Argent", perso.momentManqueJeuArgent),
-      this.creerAddiction('Sexe', perso.momentManqueSexe),
-    ];
-  });
+  readonly addictions = this.service.addictions;
 
-  constructor() {}
+  //ref https://briantree.se/how-to-create-a-session-timer-component-in-angular/
 
-  private updateTimers() {}
 
-  private creerAddiction(nom: string, momentManque: Date | null) {
-    const tempsTimer = this.calculerDifferenceAvecMaintenant(momentManque);
-    return {
-      nom: nom,
-      active: !!momentManque,
-      momentDeManque: momentManque,
-      timer: signal<Date>(tempsTimer),
-    } satisfies Addiction;
-  }
-  private calculerDifferenceAvecMaintenant(momentManque: Date | null): Date {
-    if (!momentManque) {
-      return new Date(0);
-    }
-    const diff = new Date().getTime() - momentManque.getTime();
-    return new Date(diff);
+  protected formatTimer(tempsEnMinute: any) {
+    const heure = tempsEnMinute / 60;
+    const reste = Math.abs(tempsEnMinute % 60);
+    return Math.trunc(heure) + 'h' + Math.trunc(reste) + 'm';
   }
 }
