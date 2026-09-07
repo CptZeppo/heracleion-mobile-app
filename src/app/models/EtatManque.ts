@@ -1,4 +1,5 @@
 export enum EtatManque {
+  Aucun,
   Satisfait,
   Leger,
   Serieux,

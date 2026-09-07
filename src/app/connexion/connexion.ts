@@ -19,7 +19,7 @@ import { Router } from '@angular/router';
     MatInputModule,
   ],
   selector: 'app-connexion',
-  styleUrl: './connexion.css',
+  styleUrl: './connexion.scss',
   templateUrl: './connexion.html',
 })
 export class Connexion {

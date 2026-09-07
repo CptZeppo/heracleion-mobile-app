@@ -37,13 +37,16 @@ export class AddictionService {
 
   private creerAddiction(nom: string, momentManque: Date | null) {
     const tempsTimer = this.calculerDifferenceAvecMaintenant(momentManque);
-    const etat = this.getEtatManque(tempsTimer);
+    const signalTime = signal<number>(tempsTimer);
+    const signalEtat = !!momentManque
+      ? computed(() => this.getEtatManque(signalTime()))
+      : signal<EtatManque>(EtatManque.Aucun);
     return {
       nom: nom,
       active: !!momentManque,
       momentDeManque: momentManque,
-      timer: signal<number>(tempsTimer),
-      etat: etat,
+      timer: signalTime,
+      etat: signalEtat,
     } satisfies Addiction;
   }
 

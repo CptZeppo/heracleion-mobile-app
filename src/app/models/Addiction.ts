@@ -6,5 +6,5 @@ export interface Addiction {
   active: boolean;
   momentDeManque: Date | null;
   timer: Signal<number>;
-  etat: EtatManque;
+  etat: Signal<EtatManque>;
 }

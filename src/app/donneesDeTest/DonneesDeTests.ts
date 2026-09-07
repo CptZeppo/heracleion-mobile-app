@@ -9,7 +9,7 @@ export function getDonneesDeTest() {
     famille: 'Karchenko',
     archetype: 'Administrateur',
     momentManqueAlcool: new Date(newDate.getTime() + 8 * 60 * 60 * 1000),
-    momentManqueDrogue: new Date(newDate.getTime() - 8 * 60 * 60 * 1000),
+    momentManqueDrogue: new Date(newDate.getTime() - 23 * 60 * 60 * 1000 - 59 * 60 * 1000),
     momentManqueJeuArgent: null,
     momentManqueSexe: null,
     lastUpdate: newDate,

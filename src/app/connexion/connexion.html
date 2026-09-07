@@ -1,21 +1,24 @@
 <h1>Connexion</h1>
-<mat-card>
-  <mat-card-subtitle>Entrer votre identifiant unique</mat-card-subtitle>
-  <mat-card-content>
-    <form [formGroup]="connexion" (ngSubmit)="valider()">
-      <mat-form-field>
-        <mat-label>Identifiant</mat-label>
-        <input matInput id="identifiant"
-               type="text"
-               formControlName = "identifiant" />
-        @if (connexion.invalid
-        && connexion.dirty ) {
-          <mat-error>Entrez un identifiant valide</mat-error>
-        }
-      </mat-form-field>
-      <span class="button-span">
+<div class="cyber-conteneur">
+  <mat-card>
+    <mat-card-subtitle>Entrer votre identifiant unique</mat-card-subtitle>
+    <mat-card-content>
+      <form [formGroup]="connexion" (ngSubmit)="valider()">
+        <mat-form-field>
+          <mat-label>Identifiant</mat-label>
+          <input matInput id="identifiant"
+                 type="text"
+                 formControlName = "identifiant" />
+          @if (connexion.invalid
+          && connexion.dirty ) {
+            <mat-error>Entrez un identifiant valide</mat-error>
+          }
+        </mat-form-field>
+        <span class="button-span">
          <button type=submit matButton="filled">Connexion</button>
       </span>
-    </form>
-  </mat-card-content>
-</mat-card>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+
