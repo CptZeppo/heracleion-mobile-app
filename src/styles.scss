@@ -13,7 +13,8 @@ $theme: mat.define-theme(
   --tile-padding: 2px;
   --tile-edges: 20px;
   --label-margins: calc(var(--tile-edges) - var(--tile-padding));
-  --og-clip-path: polygon(0 0, 0 calc(100% - var(--tile-edges)), var(--tile-edges) 100%, 100% 100%, 100% var(--tile-edges), calc(100% - var(--tile-edges)) 0);
+  --conteneur-path: polygon(0 0, 0 calc(100% - var(--tile-edges)), var(--tile-edges) 100%, 100% 100%, 100% var(--tile-edges), calc(100% - var(--tile-edges)) 0);
+  --separateur-clip: polygon(10px 0, calc(100% - 2px) 0, calc(100% - 12px) 100%, 0 100%);
 
 
   @include mat.card-overrides((
@@ -71,12 +72,20 @@ form {
 }
 
 .cyber-conteneur {
-  clip-path: var(--og-clip-path);
+  clip-path: var(--conteneur-path);
   padding: 4px;
   background: mat.get-theme-color($theme, primary, 50);
   margin: 1rem;
 }
 
 .cyber-conteneur > * {
-  clip-path: var(--og-clip-path);
+  clip-path: var(--conteneur-path);
+}
+
+
+.separateur {
+  height: 10px;
+  --rayure: 4px;
+  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), mat.get-theme-color($theme, primary, 50) var(--rayure), mat.get-theme-color($theme, primary, 50) 7px);
+  clip-path: var(--separateur-clip);
 }
