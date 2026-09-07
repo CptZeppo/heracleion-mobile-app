@@ -28,12 +28,9 @@ export class AddictionService {
   }
 
   private updateTimers() {
-    console.log('tick');
     this.addictions().forEach((a) => {
       if (a.active) {
-        console.log(a.nom, a.timer());
         a.timer.update((v) => v - 1);
-        console.log(a.nom, a.timer());
       }
     });
   }
