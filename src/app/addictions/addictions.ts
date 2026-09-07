@@ -49,4 +49,6 @@ export class Addictions {
         return "Vous n'avez pas encore cette addiction";
     }
   }
+
+  protected readonly EtatManque = EtatManque;
 }
