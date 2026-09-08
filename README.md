@@ -1,5 +1,7 @@
 # HeracleionPda
 
+Avec IntelliJ, installer le plugin android et les sdk android suivantes :
+
 
 
 ## Development server

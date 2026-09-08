@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "build_android": "ng build && npx cap sync && npx cap build android",
-    "run_android": "ionic cap run android -l --external"
+    "build_then_android": "ng build && npx cap sync && ionic cap run android -l",
+    "run_android": "npx cap run android -l"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
