@@ -6,11 +6,11 @@ import { EffetManque } from '../models/EffetManque';
 
 @Service()
 export class AddictionService {
-  private readonly sessionService = inject(SessionService);
-  private readonly horlogeMinute = setInterval(() => this.updateTimers(), 60000);
+  private readonly _sessionService = inject(SessionService);
+  private readonly _horlogeMinute = setInterval(() => this.updateTimers(), 60000);
 
-  readonly personnage = this.sessionService.personnage;
-  readonly addictions = computed(() => {
+  readonly personnage = this._sessionService.personnage;
+  readonly addictions = computed<Addiction[]>(() => {
     const perso = this.personnage();
     if (!perso) {
       return [];
@@ -23,9 +23,21 @@ export class AddictionService {
     ];
   });
 
+  readonly cumulEffet = computed<EffetManque>(() => {
+    const cumul = { pv: 0, ca: 0 } satisfies EffetManque;
+    this.addictions()
+      .filter((a) => a.active)
+      .map((a) => a.effet())
+      .forEach((e) => {
+        cumul.pv += e.pv;
+        cumul.ca += e.ca;
+      });
+    return cumul;
+  });
+
   constructor() {
     const destroyRef = inject(DestroyRef);
-    destroyRef.onDestroy(() => clearInterval(this.horlogeMinute));
+    destroyRef.onDestroy(() => clearInterval(this._horlogeMinute));
   }
 
   private updateTimers() {
@@ -84,7 +96,7 @@ export class AddictionService {
     switch (etat) {
       case EtatManque.Aucun:
       case EtatManque.Satisfait:
-        return {pv: 0, ca: 0} satisfies EffetManque;
+        return { pv: 0, ca: 0 } satisfies EffetManque;
       case EtatManque.Leger:
         return { pv: -1, ca: 0 } satisfies EffetManque;
       case EtatManque.Serieux:

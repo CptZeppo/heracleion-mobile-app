@@ -1,5 +1,6 @@
 @for (addiction of addictions(); track addiction) {
-  <div class="cyber-conteneur">
+  <!--  <div class="cyber-conteneur">-->
+  <app-conteneur>
     <mat-card class="addiction"
               [class.ok]="addiction.etat() <= EtatManque.Satisfait"
               [class.warn]="addiction.etat() > EtatManque.Satisfait && addiction.etat() <= EtatManque.Serieux"
@@ -15,15 +16,11 @@
         <mat-card-subtitle>{{ this.getTexteEtat(addiction.etat()) }}</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content class="effet">
-        @if (addiction.etat() > EtatManque.Satisfait) {
-          <div>Effet : PV {{ addiction.effet().pv }} CA {{ addiction.effet().ca }}</div>
-        }
-        @if(addiction.etat() == EtatManque.Letal) {
-          <h1>AGONIE</h1>
-        }
+        <app-effet-manque [effet]="addiction.effet()"></app-effet-manque>
       </mat-card-content>
     </mat-card>
-  </div>
+  </app-conteneur>
+  <!--  </div>-->
 }
 
 

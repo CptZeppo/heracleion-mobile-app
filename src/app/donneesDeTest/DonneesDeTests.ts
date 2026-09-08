@@ -54,5 +54,31 @@ export function getDonneesDeTest() {
     lastUpdate: newDate,
   } satisfies Personnage;
 
-  return [humain1, ia1, humain2, ia2];
+  const tous = {
+    identifiant: 'tous',
+    nom: 'Toutes les addictions',
+    type: 'Humain',
+    famille: 'Karchenko',
+    archetype: 'Administrateur',
+    momentManqueAlcool: new Date(newDate.getTime() + 8 * 60 * 60 * 1000),
+    momentManqueDrogue: new Date(newDate.getTime() - 8 * 60 * 60 * 1000 - 59 * 60 * 1000),
+    momentManqueJeuArgent: new Date(newDate.getTime() - 8 * 60 * 60 * 1000),
+    momentManqueSexe: new Date(newDate.getTime() - 8 * 60 * 60 * 1000),
+    lastUpdate: newDate,
+  } satisfies Personnage;
+
+  const letal = {
+    identifiant: 'letal',
+    nom: 'Toutes les addictions',
+    type: 'Humain',
+    famille: 'Karchenko',
+    archetype: 'Administrateur',
+    momentManqueAlcool: new Date(newDate.getTime() - 49 * 60 * 60 * 1000),
+    momentManqueDrogue: null,
+    momentManqueJeuArgent: null,
+    momentManqueSexe: null,
+    lastUpdate: newDate,
+  } satisfies Personnage;
+
+  return [humain1, ia1, humain2, ia2, tous, letal];
 }

@@ -15,7 +15,7 @@ $theme: mat.define-theme(
   --label-margins: calc(var(--tile-edges) - var(--tile-padding));
   --conteneur-path: polygon(0 0, 0 calc(100% - var(--tile-edges)), var(--tile-edges) 100%, 100% 100%, 100% var(--tile-edges), calc(100% - var(--tile-edges)) 0);
   --separateur-clip: polygon(10px 0, calc(100% - 2px) 0, calc(100% - 12px) 100%, 0 100%);
-
+  --hexagone: polygon(10% 100%, 90% 100%, 100% 50%, 90% 0%, 10% 0%, 0% 50%);
 
   @include mat.card-overrides((
     elevated-container-shape: 0,
@@ -84,6 +84,30 @@ form {
 .separateur {
   height: 10px;
   --rayure: 4px;
-  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), mat.get-theme-color($theme, primary, 50) var(--rayure), mat.get-theme-color($theme, primary, 50) 7px);
+  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure),  mat.get-theme-color($theme, primary, 50) var(--rayure),  mat.get-theme-color($theme, primary, 50) 7px);
   clip-path: var(--separateur-clip);
+}
+
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+.alerte {
+  animation: blink 2s infinite;
+  color: var(--mat-sys-surface-container-low);
+  font-weight: bolder;
+  font-style: oblique;
+  padding: 1rem;
+  clip-path: var(--hexagone);
+  background-color: mat.get-theme-color($theme, error, 50);
 }

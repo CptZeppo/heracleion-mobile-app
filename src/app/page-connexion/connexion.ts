@@ -6,6 +6,7 @@ import { MatFormField, MatInputModule, MatLabel } from '@angular/material/input'
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SessionService } from '../services/sessionService';
 import { Router } from '@angular/router';
+import { Conteneur } from '../conteneur/conteneur';
 
 @Component({
   imports: [
@@ -17,6 +18,7 @@ import { Router } from '@angular/router';
     MatLabel,
     MatFormField,
     MatInputModule,
+    Conteneur,
   ],
   selector: 'app-connexion',
   styleUrl: './connexion.scss',

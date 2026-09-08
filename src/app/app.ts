@@ -12,12 +12,11 @@ import { getDonneesDeTest } from './donneesDeTest/DonneesDeTests';
   imports: [RouterOutlet, MatCardModule, MatButtonModule],
 })
 export class App implements OnInit {
-  private readonly personnageService = inject(PersonnageService);
-
-  private readonly sessionService = inject(SessionService);
+  private readonly _personnageService = inject(PersonnageService);
+  private readonly _sessionService = inject(SessionService);
 
   ngOnInit() {
-    this.personnageService.synchroniser(getDonneesDeTest()); //TODO a retirer le jour quand aura un back
-    this.sessionService.connexion('idHumain1').subscribe();
+    this._personnageService.synchroniser(getDonneesDeTest()); //TODO a retirer le jour quand aura un back
+    this._sessionService.connexion('letal').subscribe();
   }
 }

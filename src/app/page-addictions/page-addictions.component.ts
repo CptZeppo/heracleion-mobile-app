@@ -3,6 +3,8 @@ import { MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle }
 import { ReactiveFormsModule } from '@angular/forms';
 import { AddictionService } from '../services/addictionService';
 import { EtatManque } from '../models/EtatManque';
+import { ComposentEffetManque } from '../effet-manque/composent-effet-manque';
+import { Conteneur } from '../conteneur/conteneur';
 
 @Component({
   imports: [
@@ -12,17 +14,17 @@ import { EtatManque } from '../models/EtatManque';
     MatCardHeader,
     MatCardTitle,
     MatCardSubtitle,
+    ComposentEffetManque,
+    Conteneur,
   ],
   selector: 'app-addictions',
-  styleUrl: './addictions.scss',
-  templateUrl: './addictions.html',
+  styleUrl: './page-addictions.component.scss',
+  templateUrl: './page-addictions.component.html',
 })
-export class Addictions {
-  private readonly service = inject(AddictionService);
+export class PageAddictions {
+  private readonly _service = inject(AddictionService);
 
-  readonly addictions = this.service.addictions;
-
-  //ref https://briantree.se/how-to-create-a-session-timer-component-in-angular/
+  readonly addictions = this._service.addictions;
 
   protected formatTimer(tempsEnMinute: any) {
     const heure = tempsEnMinute / 60;
