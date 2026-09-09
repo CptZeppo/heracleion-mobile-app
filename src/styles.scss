@@ -1,5 +1,20 @@
 @use '@angular/material' as mat;
 
+@font-face {
+  font-family: 'OcrAStd';
+  src: url('assets/fonts/OCRAStd.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'RobotoMono';
+  src: url('assets/fonts/RobotoMono-Regular.ttf') format(truetype);
+  font-weight: normal;
+  font-style: normal;
+}
+
 $theme: mat.define-theme(
   (
     color: (
@@ -22,6 +37,8 @@ $theme: mat.define-theme(
     filled-container-shape: 0,
     outlined-container-shape:0,
   ));
+
+  font-family: 'RobotoMono', sans-serif !important;
 }
 
 html {
@@ -54,7 +71,12 @@ mat-card {
   align-items: center;
 }
 
+mat-card-title {
+  font-family: 'OcrAStd', sans-serif !important;
+}
+
 mat-card-subtitle {
+  font-family: 'RobotoMono', sans-serif !important;
   color: deepskyblue;
   margin-bottom: 16px;
 }
@@ -84,7 +106,7 @@ form {
 .separateur {
   height: 10px;
   --rayure: 4px;
-  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure),  mat.get-theme-color($theme, primary, 50) var(--rayure),  mat.get-theme-color($theme, primary, 50) 7px);
+  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), mat.get-theme-color($theme, primary, 50) var(--rayure), mat.get-theme-color($theme, primary, 50) 7px);
   clip-path: var(--separateur-clip);
 }
 
@@ -102,6 +124,7 @@ form {
     opacity: 1;
   }
 }
+
 .alerte {
   animation: blink 2s infinite;
   color: var(--mat-sys-surface-container-low);

@@ -17,6 +17,6 @@ export class App implements OnInit {
 
   ngOnInit() {
     this._personnageService.synchroniser(getDonneesDeTest()); //TODO a retirer le jour quand aura un back
-    this._sessionService.connexion('letal').subscribe();
+    this._sessionService.connexion('tous').subscribe();
   }
 }

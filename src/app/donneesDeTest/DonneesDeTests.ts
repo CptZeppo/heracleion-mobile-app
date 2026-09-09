@@ -62,8 +62,8 @@ export function getDonneesDeTest() {
     archetype: 'Administrateur',
     momentManqueAlcool: new Date(newDate.getTime() + 8 * 60 * 60 * 1000),
     momentManqueDrogue: new Date(newDate.getTime() - 8 * 60 * 60 * 1000 - 59 * 60 * 1000),
-    momentManqueJeuArgent: new Date(newDate.getTime() - 8 * 60 * 60 * 1000),
-    momentManqueSexe: new Date(newDate.getTime() - 8 * 60 * 60 * 1000),
+    momentManqueJeuArgent: new Date(newDate.getTime() - 37 * 60 * 60 * 1000),
+    momentManqueSexe: new Date(newDate.getTime() - 49 * 60 * 60 * 1000),
     lastUpdate: newDate,
   } satisfies Personnage;
 
