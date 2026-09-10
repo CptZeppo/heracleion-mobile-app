@@ -2,7 +2,7 @@
 <h1>Connexion</h1>
 <body>
 <mat-card>
-  <mat-card-subtitle>Entrer votre identifiant unique</mat-card-subtitle>
+  <mat-card-subtitle>Entrer ou scanner votre identifiant unique</mat-card-subtitle>
   <mat-card-content>
     <form [formGroup]="connexion" (ngSubmit)="valider()">
       <mat-form-field>
@@ -20,6 +20,11 @@
       </span>
     </form>
   </mat-card-content>
+  <mat-card-actions>
+    <button (click)="scanCode()" matButton="filled">
+      <mat-icon svgIcon="qr_code_scanner"></mat-icon>Scan
+    </button>
+  </mat-card-actions>
 </mat-card>
 </body>
 </html>
