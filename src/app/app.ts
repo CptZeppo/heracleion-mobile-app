@@ -5,6 +5,8 @@ import { MatCardModule } from '@angular/material/card';
 import { PersonnageService } from './services/personnageService';
 import { SessionService } from './services/sessionService';
 import { getDonneesDeTest } from './donneesDeTest/DonneesDeTests';
+import { MatIconRegistry } from '@angular/material/icon';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
@@ -19,4 +21,12 @@ export class App implements OnInit {
     this._personnageService.synchroniser(getDonneesDeTest()); //TODO a retirer le jour quand aura un back
     this._sessionService.connexion('tous').subscribe();
   }
+
+  constructor() {
+    const iconRegistry = inject(MatIconRegistry);
+    const sanitizer = inject(DomSanitizer);
+
+    iconRegistry.addSvgIconResolver((name) => sanitizer.bypassSecurityTrustResourceUrl(`/icons/${name}.svg`));
+  }
+
 }

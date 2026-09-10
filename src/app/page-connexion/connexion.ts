@@ -1,11 +1,19 @@
 import { Component, inject, signal } from '@angular/core';
-import { MatCard, MatCardContent, MatCardSubtitle } from '@angular/material/card';
+import { MatCard, MatCardActions, MatCardContent, MatCardSubtitle } from '@angular/material/card';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatInputModule, MatLabel } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SessionService } from '../services/sessionService';
 import { Router } from '@angular/router';
+import {
+  CapacitorBarcodeScanner,
+  CapacitorBarcodeScannerAndroidScanningLibrary,
+  CapacitorBarcodeScannerCameraDirection,
+  CapacitorBarcodeScannerScanOrientation,
+  CapacitorBarcodeScannerTypeHint,
+} from '@capacitor/barcode-scanner';
+import { MatIcon } from '@angular/material/icon';
 import { Conteneur } from '../conteneur/conteneur';
 
 @Component({
@@ -18,6 +26,8 @@ import { Conteneur } from '../conteneur/conteneur';
     MatLabel,
     MatFormField,
     MatInputModule,
+    MatCardActions,
+    MatIcon,
     Conteneur,
   ],
   selector: 'app-connexion',
@@ -39,14 +49,7 @@ export class Connexion {
     if (this.connexion.get('identifiant')?.hasError('required') || !joueur) {
       this.afficherErreur('Womp womp');
     } else {
-      console.log(joueur);
-      this.sessionService.connexion(joueur).subscribe((p) => {
-        if (p) {
-          this._router.navigate(['/addictions']); //TODO: redirection vers fiche du joueur
-        } else {
-          this.afficherErreur('Womp womp');
-        }
-      });
+      this.connecteJoueur(joueur);
     }
   }
 
@@ -55,6 +58,36 @@ export class Connexion {
       duration: 3000,
       verticalPosition: 'bottom',
       horizontalPosition: 'center',
+    });
+  }
+
+  public scanCode() {
+    CapacitorBarcodeScanner.scanBarcode({
+      hint: CapacitorBarcodeScannerTypeHint.QR_CODE,
+      scanInstructions: "Scannez votre QrCode d'identification",
+      scanButton: false,
+      scanText: 'Scan',
+      cameraDirection: CapacitorBarcodeScannerCameraDirection.BACK,
+      scanOrientation: CapacitorBarcodeScannerScanOrientation.PORTRAIT,
+      cancelButtonAccessibilityLabel: 'Cancel scanning',
+      torchButtonOnAccessibilityLabel: 'Turn off flashlight',
+      torchButtonOffAccessibilityLabel: 'Turn on flashlight',
+      android: {
+        scanningLibrary: CapacitorBarcodeScannerAndroidScanningLibrary.ZXING,
+      },
+    }).then((result) => {
+      this.connecteJoueur(result.ScanResult);
+    });
+  }
+
+  private connecteJoueur(identifiant: string) {
+    console.log(identifiant);
+    this.sessionService.connexion(identifiant).subscribe((p) => {
+      if (p) {
+        this._router.navigate(['/addictions']); //TODO: redirection vers fiche du joueur
+      } else {
+        this.afficherErreur('Womp womp');
+      }
     });
   }
 }

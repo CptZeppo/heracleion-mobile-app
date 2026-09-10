@@ -52,3 +52,8 @@ Alternatively, to compile your app in a terminal or in CI environments, you can 
 npx cap build android
 ```
 We also suggest using tools such as Fastlane or a cloud build tool like Appflow to automate these processes for you. While every application is different, we have an example of a general release process for Capacitor projects. Go and read our publishing guides for iOS and Android for more info on how to deploy to the Apple App Store or the Google Play Store.
+
+
+
+# ICON :
+https://fonts.google.com/icons?icon.size=24&icon.color=%23e3e3e3
