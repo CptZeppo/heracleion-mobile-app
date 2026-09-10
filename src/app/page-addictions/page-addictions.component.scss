@@ -6,27 +6,26 @@
   mat-card-title {
     display: flex;
     justify-content: space-between;
-    width: 70vw;
+    width: 100%;
   }
-
   padding: 0;
 }
 
 .ok {
   .timer {
-    color: cyan;
+    color: var(--mat-sys-tertiary);
   }
 }
 
 .warn {
   .timer, .effet {
-    color: orange;
+    color: var(--mat-sys-secondary);
   }
 }
 
 .danger {
   .timer, .effet {
-    color: red;
+    color: var(--mat-sys-error);
   }
 
 }

@@ -36,7 +36,7 @@ export class PageAddictions {
     const base = 'Vous êtes en manque ';
     switch (etat) {
       case EtatManque.Satisfait:
-        return 'Votre addition est satisfaite pour le moment';
+        return 'Votre addition est satisfaite';
       case EtatManque.Leger:
         return base + 'léger';
       case EtatManque.Serieux:

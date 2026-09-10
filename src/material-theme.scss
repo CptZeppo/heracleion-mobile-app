@@ -1,38 +1,152 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
-html {
-  height: 100%;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$magenta-palette,
-        tertiary: mat.$violet-palette,
-      ),
-      typography: Roboto,
-      density: 0,
-    )
-  );
+@font-face {
+  font-family: 'OcrAStd';
+  src: url('../public/fonts/OCRAStd.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal
 }
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: dark;
+@font-face {
+  font-family: 'RobotoMono';
+  src: url('../public/fonts/RobotoMono-Regular.ttf') format(truetype);
+  font-weight: normal;
+  font-style: normal;
+}
 
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+//theme générer avec https://www.materialthemebuilder.com/builder/system/color
 
-  // Reset the user agent margin.
-  margin: 0;
-  height: 100%;
+html {
+  color-scheme: light dark;
+  @include mat.theme(
+    (
+      color: mat.$violet-palette,
+      typography: (
+        plain-family: 'RobotoMono',
+        brand-family: 'OcrAStd',
+        bold-weight: 700,
+        medium-weight: 500,
+        regular-weight: 400
+      ),
+      density: -5
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: light-dark(#aa00aa, #aa00aa),
+      'on-primary': light-dark(#fff7f9, #580058),
+      'primary-container': light-dark(#ff5af9, #ff5af9),
+      'on-primary-container': light-dark(#440044, #440044),
+      secondary: light-dark(#785b00, #f5bf29),
+      'on-secondary': light-dark(#fff8f0, #523d00),
+      'secondary-container': light-dark(#ffdf9a, #4c3800),
+      'on-secondary-container': light-dark(#684e00, #edb820),
+      tertiary: light-dark(#006593, #5ebffe),
+      'on-tertiary': light-dark(#f5f9ff, #003854),
+      'tertiary-container': light-dark(#58b9f8, #4eb1f0),
+      'on-tertiary-container': light-dark(#00344e, #002d45),
+      error: light-dark(#c20007, #c20007),
+      'on-error': light-dark(#fff7f6, #4a0001),
+      'error-container': light-dark(#fc241d, #e5070e),
+      'on-error-container': light-dark(#3c0001, #fff6f5),
+      surface: light-dark(#f9f9f9, #0e0e0e),
+      'on-surface': light-dark(#323232, #e5e5e5),
+      'on-surface-variant': light-dark(#5f5f5f, #ababab),
+      'surface-container': light-dark(#eeeeee, #191919),
+      'surface-container-high': light-dark(#e8e8e8, #1f1f1f),
+      'surface-container-highest': light-dark(#e2e2e2, #262626),
+      'surface-container-low': light-dark(#f3f3f3, #131313),
+      'surface-container-lowest': light-dark(#ffffff, #000000),
+      'surface-bright': light-dark(#f9f9f9, #2c2c2c),
+      'surface-dim': light-dark(#dadada, #0e0e0e),
+      'surface-variant': light-dark(#e2e2e2, #262626),
+      'surface-tint': light-dark(#aa00aa, #ff7cf5),
+      'inverse-surface': light-dark(#0e0e0e, #f9f9f9),
+      'inverse-on-surface': light-dark(#9d9d9d, #555555),
+      'inverse-primary': light-dark(#f837f5, #aa00aa),
+      outline: light-dark(#7b7b7b, #757575),
+      'outline-variant': light-dark(#b2b2b2, #484848),
+      background: light-dark(#f9f9f9, #0e0e0e),
+      'on-background': light-dark(#323232, #e5e5e5),
+      scrim: light-dark(#000000, #000000),
+      shadow: light-dark(#000000, #000000),
+    )
+  );
+  @include mat.button-overrides(
+    (
+      'outlined-horizontal-padding': 15px,
+      'text-container-shape': 0px,
+      'protected-container-height': 34px,
+      'tonal-horizontal-padding': 15px,
+      'outlined-container-shape': 0px,
+      'protected-container-shape': 0px,
+      'tonal-container-height': 34px,
+      'text-horizontal-padding': 15px,
+      'tonal-container-shape': 0px,
+      'protected-horizontal-padding': 15px,
+      'filled-container-shape': 0px,
+      'text-container-height': 34px,
+      'filled-container-height': 34px,
+      'outlined-container-height': 34px,
+      'filled-horizontal-padding': 15px,
+    )
+  );
+
+  @include mat.card-overrides(
+    (
+      'outlined-container-elevation': var(--mat-sys-level1),
+      'outlined-container-shape': 0px,
+      'outlined-outline-width': 2px,
+      'title-text-size': 1rem,
+      'subtitle-text-size': 0.6rem,
+    )
+  );
+
+  @include mat.chips-overrides(
+    (
+      'with-avatar-avatar-shape-radius': 0px,
+      'container-shape-radius': 0px,
+    )
+  );
+
+  @include mat.form-field-overrides(
+    (
+      'container-vertical-padding': 7px,
+      'filled-container-shape': 0px,
+      'container-height': 16px,
+      'filled-with-label-container-padding-top': 8px,
+      'filled-with-label-container-padding-bottom': 8px,
+      'outlined-container-shape': 0px,
+    )
+  );
+
+  @include mat.list-overrides(
+    (
+      'active-indicator-shape': 0px,
+      'list-item-one-line-container-height': 42px,
+      'list-item-hover-state-layer-color': var(--mat-sys-tertiary),
+      'list-item-hover-state-layer-opacity': 0.18,
+      'active-indicator-color': var(--mat-sys-primary-container),
+    )
+  );
+
+  @include mat.select-overrides(
+    (
+      'arrow-transform': 'down',
+    )
+  );
+
+  @include mat.sidenav-overrides(
+    (
+      'content-background-color': var(--mat-sys-surface-container-lowest),
+      'container-width': '250px',
+    )
+  );
+
+  @include mat.toolbar-overrides(
+    (
+      'container-background-color': var(--mat-sys-surface-container-lowest),
+    )
+  );
 }

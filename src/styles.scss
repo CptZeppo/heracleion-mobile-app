@@ -1,29 +1,5 @@
 @use '@angular/material' as mat;
 
-@font-face {
-  font-family: 'OcrAStd';
-  src: url('assets/fonts/OCRAStd.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-
-@font-face {
-  font-family: 'RobotoMono';
-  src: url('assets/fonts/RobotoMono-Regular.ttf') format(truetype);
-  font-weight: normal;
-  font-style: normal;
-}
-
-$theme: mat.define-theme(
-  (
-    color: (
-      primary: mat.$magenta-palette,
-      tertiary: mat.$violet-palette,
-    ),
-  )
-);
-
 :root {
   --tile-padding: 2px;
   --tile-edges: 20px;
@@ -37,8 +13,6 @@ $theme: mat.define-theme(
     filled-container-shape: 0,
     outlined-container-shape:0,
   ));
-
-  font-family: 'RobotoMono', sans-serif !important;
 }
 
 html {
@@ -65,26 +39,44 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  font-size: 0.6rem;
 }
 
 mat-card {
   align-items: center;
+  width: 100%;
+}
+
+mat-card-header {
+  width: 90%;
 }
 
 mat-card-title {
-  font-family: 'OcrAStd', sans-serif !important;
+  width: 100%;
 }
 
 mat-card-subtitle {
-  font-family: 'RobotoMono', sans-serif !important;
-  color: deepskyblue;
+  width: 100%;
+  color: var(--mat-sys-tertiary);
   margin-bottom: 16px;
+}
+
+mat-card-content {
+  color: var(--mat-sys-tertiary);
+}
+
+.mat-mdc-card-header-text {
+  width: 100%;
 }
 
 form {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+app-root {
+  width: 99vw;
 }
 
 .button-span {
@@ -94,7 +86,7 @@ form {
 .cyber-conteneur {
   clip-path: var(--conteneur-path);
   padding: 4px;
-  background: mat.get-theme-color($theme, primary, 50);
+  background: var(--mat-sys-primary);
   margin: 1rem;
 }
 
@@ -106,7 +98,7 @@ form {
 .separateur {
   height: 10px;
   --rayure: 4px;
-  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), mat.get-theme-color($theme, primary, 50) var(--rayure), mat.get-theme-color($theme, primary, 50) 7px);
+  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), var(--mat-sys-primary) var(--rayure), var(--mat-sys-primary) 7px);
   clip-path: var(--separateur-clip);
 }
 
@@ -130,7 +122,8 @@ form {
   color: var(--mat-sys-surface-container-low);
   font-weight: bolder;
   font-style: oblique;
-  padding: 1rem;
+  padding: 0.7rem;
+  margin: 0.2rem;
   clip-path: var(--hexagone);
-  background-color: mat.get-theme-color($theme, error, 50);
+  background-color: var(--mat-sys-error);
 }
