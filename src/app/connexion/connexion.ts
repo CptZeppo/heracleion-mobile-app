@@ -4,6 +4,8 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatInputModule, MatLabel } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SessionService } from '../services/sessionService';
+import { Router } from '@angular/router';
 import {
   CapacitorBarcodeScanner,
   CapacitorBarcodeScannerAndroidScanningLibrary,
@@ -27,28 +29,34 @@ import { MatIcon } from '@angular/material/icon';
     MatIcon,
   ],
   selector: 'app-connexion',
-  styleUrl: './connexion.css',
+  styleUrl: './connexion.scss',
   templateUrl: './connexion.html',
 })
 export class Connexion {
-  private _snackBar = inject(MatSnackBar);
+  private readonly _snackBar = inject(MatSnackBar);
+  private readonly _router = inject(Router);
   connexion = new FormGroup({
     identifiant: new FormControl('', Validators.required),
   });
   hasErrors = signal<boolean>(false);
 
+  private readonly sessionService = inject(SessionService);
+
   valider() {
     const joueur = this.connexion.value?.identifiant;
     if (this.connexion.get('identifiant')?.hasError('required') || !joueur) {
-      this._snackBar.open('Womp womp', 'Fermer', {
-        duration: 3000,
-        verticalPosition: 'bottom',
-        horizontalPosition: 'center',
-      });
+      this.afficherErreur('Womp womp');
     } else {
-      //TODO: redirection vers fiche du joueur
       this.connecteJoueur(joueur);
     }
+  }
+
+  private afficherErreur(message: string) {
+    this._snackBar.open(message, 'Fermer', {
+      duration: 3000,
+      verticalPosition: 'bottom',
+      horizontalPosition: 'center',
+    });
   }
 
   public scanCode() {
@@ -72,5 +80,12 @@ export class Connexion {
 
   private connecteJoueur(identifiant: string) {
     console.log(identifiant);
+    this.sessionService.connexion(identifiant).subscribe((p) => {
+      if (p) {
+        this._router.navigate(['/addictions']); //TODO: redirection vers fiche du joueur
+      } else {
+        this.afficherErreur('Womp womp');
+      }
+    });
   }
 }

@@ -1,0 +1,26 @@
+@for (addiction of addictions(); track addiction) {
+  <div class="cyber-conteneur">
+    <mat-card class="addiction"
+              [class.ok]="addiction.etat() <= 1"
+              [class.warn]="addiction.etat() > 1 && addiction.etat() <= 3"
+              [class.danger]="addiction.etat() > 3"
+    >
+      <mat-card-header>
+        <mat-card-title>
+          <span>{{ addiction.nom }}</span>
+          @if (addiction.active) {
+            <span class="timer">{{ this.formatTimer(addiction.timer()) }}</span>
+          }
+        </mat-card-title>
+        <mat-card-subtitle>{{ this.getTexteEtat(addiction.etat()) }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}
+
+
+
+
+
