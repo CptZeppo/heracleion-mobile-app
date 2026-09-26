@@ -2,6 +2,15 @@
   font-family: 'OcrAStd', sans-serif;
 }
 
+mat-card-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 80vw;
+  padding-left: 5vw;
+  padding-right: 5vw;
+}
+
 .addiction {
   mat-card-title {
     display: flex;
@@ -18,13 +27,13 @@
 }
 
 .warn {
-  .timer, .effet {
+  .timer, app-effet-manque {
     color: var(--mat-sys-secondary);
   }
 }
 
 .danger {
-  .timer, .effet {
+  .timer, app-effet-manque {
     color: var(--mat-sys-error);
   }
 

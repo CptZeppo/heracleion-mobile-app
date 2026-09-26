@@ -35,7 +35,7 @@ html {
   @include mat.theme-overrides(
     (
       primary: light-dark(#aa00aa, #aa00aa),
-      'on-primary': light-dark(#fff7f9, #580058),
+      'on-primary': light-dark(#fff7f9, #fff7f9),
       'primary-container': light-dark(#ff5af9, #ff5af9),
       'on-primary-container': light-dark(#440044, #440044),
       secondary: light-dark(#785b00, #f5bf29),

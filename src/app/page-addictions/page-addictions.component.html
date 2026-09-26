@@ -1,4 +1,4 @@
-@for (addiction of addictions(); track addiction) {
+@for (addiction of addictions(); track addiction.nom) {
   <app-conteneur>
     <mat-card class="addiction"
               [class.ok]="addiction.etat() <= EtatManque.Satisfait"
@@ -14,7 +14,8 @@
         </mat-card-title>
         <mat-card-subtitle>{{ this.getTexteEtat(addiction.etat()) }}</mat-card-subtitle>
       </mat-card-header>
-      <mat-card-content class="effet">
+      <mat-card-content>
+        <app-consommation [addiction]="addiction"></app-consommation>
         @if (addiction.etat() > EtatManque.Satisfait) {
           <app-effet-manque [effet]="addiction.effet()"></app-effet-manque>
         }

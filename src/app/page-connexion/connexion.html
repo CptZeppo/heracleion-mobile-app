@@ -8,9 +8,9 @@
           <mat-label>Identifiant</mat-label>
           <input matInput id="identifiant"
                  type="text"
-                 formControlName = "identifiant" />
+                 formControlName="identifiant" />
           @if (connexion.invalid
-          && connexion.dirty ) {
+          && connexion.dirty) {
             <mat-error>Entrez un identifiant valide</mat-error>
           }
         </mat-form-field>
@@ -21,7 +21,8 @@
     </mat-card-content>
     <mat-card-actions>
       <button (click)="scanCode()" matButton="filled">
-        <mat-icon svgIcon="qr_code_scanner"></mat-icon>Scan
+        <mat-icon svgIcon="qr_code_scanner"></mat-icon>
+        Scan
       </button>
     </mat-card-actions>
   </mat-card>

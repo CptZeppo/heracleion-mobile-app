@@ -3,8 +3,9 @@ import { MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle }
 import { ReactiveFormsModule } from '@angular/forms';
 import { AddictionService } from '../services/addictionService';
 import { EtatManque } from '../models/EtatManque';
-import { ComposentEffetManque } from '../effet-manque/composent-effet-manque';
+import { ComposentEffetManque } from './effet-manque/composent-effet-manque';
 import { Conteneur } from '../conteneur/conteneur';
+import { Consommation } from './consommation/consommation';
 
 @Component({
   imports: [
@@ -16,6 +17,7 @@ import { Conteneur } from '../conteneur/conteneur';
     MatCardSubtitle,
     ComposentEffetManque,
     Conteneur,
+    Consommation,
   ],
   selector: 'app-addictions',
   styleUrl: './page-addictions.component.scss',

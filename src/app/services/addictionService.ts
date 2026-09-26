@@ -3,11 +3,15 @@ import { SessionService } from './sessionService';
 import { Addiction } from '../models/Addiction';
 import { EtatManque } from '../models/EtatManque';
 import { EffetManque } from '../models/EffetManque';
+import { environment } from '../../environments/environment';
 
 @Service()
 export class AddictionService {
   private readonly _sessionService = inject(SessionService);
-  private readonly _horlogeMinute = setInterval(() => this.updateTimers(), 60000);
+  private readonly _horlogeMinute = setInterval(
+    () => this.updateTimers(),
+    environment.frequenceHorlogeEnSecondes * 1000,
+  );
 
   readonly personnage = this._sessionService.personnage;
   readonly addictions = computed<Addiction[]>(() => {
@@ -16,10 +20,10 @@ export class AddictionService {
       return [];
     }
     return [
-      this.creerAddiction('Alcool', perso.momentManqueAlcool),
-      this.creerAddiction('Drogue', perso.momentManqueDrogue),
-      this.creerAddiction("Jeu d'Argent", perso.momentManqueJeuArgent),
-      this.creerAddiction('Sexe', perso.momentManqueSexe),
+      this.creerAddiction('Alcool', perso.momentManqueAlcool, perso.surdoseAlcool),
+      this.creerAddiction('Drogue', perso.momentManqueDrogue, perso.surdoseDrogue),
+      this.creerAddiction("Jeu d'Argent", perso.momentManqueJeuArgent, perso.surdoseJeuArgent),
+      this.creerAddiction('Sexe', perso.momentManqueSexe, perso.surdoseSexe),
     ];
   });
 
@@ -41,6 +45,7 @@ export class AddictionService {
   }
 
   private updateTimers() {
+    console.debug('tick');
     this.addictions().forEach((a) => {
       if (a.active) {
         a.timer.update((v) => v - 1);
@@ -48,7 +53,11 @@ export class AddictionService {
     });
   }
 
-  private creerAddiction(nom: string, momentManque: Date | null) {
+  private creerAddiction(
+    nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe',
+    momentManque: Date | null,
+    surdose: number,
+  ) {
     const tempsTimer = this.calculerDifferenceAvecMaintenant(momentManque);
     const signalTime = signal<number>(tempsTimer);
     const signalEtat = !!momentManque
@@ -61,6 +70,7 @@ export class AddictionService {
       timer: signalTime,
       etat: signalEtat,
       effet: computed(() => this.getEffet(signalEtat())),
+      surdose: signalEtat() > EtatManque.Satisfait ? 0 : surdose,
     } satisfies Addiction;
   }
 
@@ -108,5 +118,38 @@ export class AddictionService {
       case EtatManque.Letal:
         return { pv: -3, ca: -2 } satisfies EffetManque;
     }
+  }
+
+  consommation(addiction: Addiction) {
+    const perso = this.personnage();
+    if (!perso) {
+      return;
+    }
+    const surDosage = addiction.etat() > EtatManque.Satisfait ? 1 : addiction.surdose + 1;
+    const timerMax = new Date(new Date().getTime() + 12 * 60 * 60 * 1000); //+12h
+
+    switch (addiction.nom) {
+      case 'Alcool': {
+        perso.momentManqueAlcool = timerMax;
+        perso.surdoseAlcool = surDosage;
+        break;
+      }
+      case 'Drogue': {
+        perso.momentManqueDrogue = timerMax;
+        perso.surdoseDrogue = surDosage;
+        break;
+      }
+      case "Jeu d'Argent": {
+        perso.momentManqueJeuArgent = timerMax;
+        perso.surdoseJeuArgent = surDosage;
+        break;
+      }
+      case 'Sexe': {
+        perso.momentManqueSexe = timerMax;
+        perso.surdoseSexe = surDosage;
+        break;
+      }
+    }
+    this._sessionService.update(perso);
   }
 }

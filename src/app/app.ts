@@ -19,9 +19,8 @@ export class App implements OnInit {
 
   ngOnInit() {
     const data = getDonneesDeTest();
-    console.log(JSON.stringify(data));
     this._personnageService.synchroniser(data); //TODO a retirer le jour quand aura un back
-    this._sessionService.connexion('tous').subscribe();
+    this._sessionService.connexion('surdose').subscribe();
   }
 
   constructor() {
