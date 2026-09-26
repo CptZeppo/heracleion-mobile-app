@@ -1,7 +1,12 @@
+app-conteneur {
+  max-width: 32em;
+}
+
 mat-card {
   max-width: 32em;
   padding: 32px;
 }
+
 mat-card-subtitle {
   color: var(--mat-sys-tertiary);
   margin-bottom: 16px;
@@ -14,5 +19,5 @@ form {
 }
 
 .button-span {
-  margin-top : 16px
+  margin-top: 16px
 }

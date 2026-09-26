@@ -35,7 +35,7 @@ html {
   @include mat.theme-overrides(
     (
       primary: light-dark(#aa00aa, #aa00aa),
-      'on-primary': light-dark(#fff7f9, #580058),
+      'on-primary': light-dark(#fff7f9, #fff7f9),
       'primary-container': light-dark(#ff5af9, #ff5af9),
       'on-primary-container': light-dark(#440044, #440044),
       secondary: light-dark(#785b00, #f5bf29),
@@ -73,6 +73,7 @@ html {
       shadow: light-dark(#000000, #000000),
     )
   );
+
   @include mat.button-overrides(
     (
       'outlined-horizontal-padding': 15px,
@@ -147,6 +148,15 @@ html {
   @include mat.toolbar-overrides(
     (
       'container-background-color': var(--mat-sys-surface-container-lowest),
+    )
+  );
+
+  @include mat.dialog-overrides(
+    (
+      'container-color': var(--mat-sys-primary),
+      'subhead-color':  var(--mat-sys-on-primary),
+      'supporting-text-color': var(--mat-sys-on-primary),
+      'container-shape': 0px
     )
   );
 }
