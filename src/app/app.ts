@@ -14,13 +14,14 @@ import { DomSanitizer } from '@angular/platform-browser';
   imports: [RouterOutlet, MatCardModule, MatButtonModule],
 })
 export class App implements OnInit {
-  private readonly personnageService = inject(PersonnageService);
-
-  private readonly sessionService = inject(SessionService);
+  private readonly _personnageService = inject(PersonnageService);
+  private readonly _sessionService = inject(SessionService);
 
   ngOnInit() {
-    this.personnageService.synchroniser(getDonneesDeTest()); //TODO a retirer le jour quand aura un back
-    this.sessionService.connexion('idHumain1').subscribe();
+    const data = getDonneesDeTest();
+    console.log(JSON.stringify(data));
+    this._personnageService.synchroniser(data); //TODO a retirer le jour quand aura un back
+    this._sessionService.connexion('tous').subscribe();
   }
 
   constructor() {

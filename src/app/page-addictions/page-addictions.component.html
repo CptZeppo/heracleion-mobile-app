@@ -1,9 +1,9 @@
 @for (addiction of addictions(); track addiction) {
-  <div class="cyber-conteneur">
+  <app-conteneur>
     <mat-card class="addiction"
-              [class.ok]="addiction.etat() <= 1"
-              [class.warn]="addiction.etat() > 1 && addiction.etat() <= 3"
-              [class.danger]="addiction.etat() > 3"
+              [class.ok]="addiction.etat() <= EtatManque.Satisfait"
+              [class.warn]="addiction.etat() > EtatManque.Satisfait && addiction.etat() <= EtatManque.Serieux"
+              [class.danger]="addiction.etat() > EtatManque.Serieux"
     >
       <mat-card-header>
         <mat-card-title>
@@ -14,10 +14,13 @@
         </mat-card-title>
         <mat-card-subtitle>{{ this.getTexteEtat(addiction.etat()) }}</mat-card-subtitle>
       </mat-card-header>
-      <mat-card-content>
+      <mat-card-content class="effet">
+        @if (addiction.etat() > EtatManque.Satisfait) {
+          <app-effet-manque [effet]="addiction.effet()"></app-effet-manque>
+        }
       </mat-card-content>
     </mat-card>
-  </div>
+  </app-conteneur>
 }
 
 

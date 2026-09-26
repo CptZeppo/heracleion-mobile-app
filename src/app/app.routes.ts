@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { Connexion } from './connexion/connexion';
-import { Addictions } from './addictions/addictions';
+import { Connexion } from './page-connexion/connexion';
+import { PageAddictions } from './page-addictions/page-addictions.component';
 
 export const routes: Routes = [
   {
@@ -9,6 +9,6 @@ export const routes: Routes = [
   },
   {
     path: 'addictions',
-    component: Addictions,
+    component: PageAddictions,
   },
 ];

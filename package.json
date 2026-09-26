@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "build_android": "ng build && npx cap sync && npx cap build android",
-    "run_android": "ionic cap run android -l --external"
+    "build_then_android": "ng build && npx cap sync && npx cap run android -l",
+    "run_android": "npx cap run android -l"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
@@ -32,6 +33,7 @@
     "@angular/build": "^22.1.6",
     "@angular/cli": "^22.1.6",
     "@angular/compiler-cli": "^22.1.0",
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^8.5.0",
     "@tailwindcss/postcss": "^4.1.12",
     "jsdom": "^28.0.0",

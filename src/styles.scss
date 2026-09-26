@@ -1,21 +1,12 @@
 @use '@angular/material' as mat;
 
-$theme: mat.define-theme(
-  (
-    color: (
-      primary: mat.$magenta-palette,
-      tertiary: mat.$violet-palette,
-    ),
-  )
-);
-
 :root {
   --tile-padding: 2px;
   --tile-edges: 20px;
   --label-margins: calc(var(--tile-edges) - var(--tile-padding));
   --conteneur-path: polygon(0 0, 0 calc(100% - var(--tile-edges)), var(--tile-edges) 100%, 100% 100%, 100% var(--tile-edges), calc(100% - var(--tile-edges)) 0);
   --separateur-clip: polygon(10px 0, calc(100% - 2px) 0, calc(100% - 12px) 100%, 0 100%);
-
+  --hexagone: polygon(10% 100%, 90% 100%, 100% 50%, 90% 0%, 10% 0%, 0% 50%);
 
   @include mat.card-overrides((
     elevated-container-shape: 0,
@@ -48,21 +39,44 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  font-size: 0.6rem;
 }
 
 mat-card {
   align-items: center;
+  width: 100%;
+}
+
+mat-card-header {
+  width: 90%;
+}
+
+mat-card-title {
+  width: 100%;
 }
 
 mat-card-subtitle {
-  color: deepskyblue;
+  width: 100%;
+  color: var(--mat-sys-tertiary);
   margin-bottom: 16px;
+}
+
+mat-card-content {
+  color: var(--mat-sys-tertiary);
+}
+
+.mat-mdc-card-header-text {
+  width: 100%;
 }
 
 form {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+app-root {
+  width: 99vw;
 }
 
 .button-span {
@@ -72,7 +86,7 @@ form {
 .cyber-conteneur {
   clip-path: var(--conteneur-path);
   padding: 4px;
-  background: mat.get-theme-color($theme, primary, 50);
+  background: var(--mat-sys-primary);
   margin: 1rem;
 }
 
@@ -84,6 +98,32 @@ form {
 .separateur {
   height: 10px;
   --rayure: 4px;
-  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), mat.get-theme-color($theme, primary, 50) var(--rayure), mat.get-theme-color($theme, primary, 50) 7px);
+  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), var(--mat-sys-primary) var(--rayure), var(--mat-sys-primary) 7px);
   clip-path: var(--separateur-clip);
+}
+
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.alerte {
+  animation: blink 2s infinite;
+  color: var(--mat-sys-surface-container-low);
+  font-weight: bolder;
+  font-style: oblique;
+  padding: 0.7rem;
+  margin: 0.2rem;
+  clip-path: var(--hexagone);
+  background-color: var(--mat-sys-error);
 }

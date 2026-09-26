@@ -1,5 +1,7 @@
 # HeracleionPda
 
+Avec IntelliJ, installer le plugin android et les sdk android suivantes :
+
 
 
 ## Development server
@@ -31,11 +33,18 @@ npx cap sync will copy your built web bundle expected to be found in webDir of t
 ## Testing your Capacitor app
 
 ```bash
-ionic cap run android -l --external
+npx cap run android -l
 ```
 
 ## Build APK
 
+### debug
+
+```bash
+cd android/app/build/outputs/apk/debug
+```
+
+### prod
 After sync, you are encouraged to open your target platform's IDE: Xcode for iOS or Android Studio for Android, for compiling your native app.
 
 Alternatively, to compile your app in a terminal or in CI environments, you can use the cap build command to build the native project, outputting a signed AAB, APK or IPA file ready for distribution to a device or end users.

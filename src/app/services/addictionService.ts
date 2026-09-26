@@ -2,14 +2,15 @@ import { computed, DestroyRef, inject, Service, signal } from '@angular/core';
 import { SessionService } from './sessionService';
 import { Addiction } from '../models/Addiction';
 import { EtatManque } from '../models/EtatManque';
+import { EffetManque } from '../models/EffetManque';
 
 @Service()
 export class AddictionService {
-  private readonly sessionService = inject(SessionService);
-  private readonly horlogeMinute = setInterval(() => this.updateTimers(), 60000);
+  private readonly _sessionService = inject(SessionService);
+  private readonly _horlogeMinute = setInterval(() => this.updateTimers(), 60000);
 
-  readonly personnage = this.sessionService.personnage;
-  readonly addictions = computed(() => {
+  readonly personnage = this._sessionService.personnage;
+  readonly addictions = computed<Addiction[]>(() => {
     const perso = this.personnage();
     if (!perso) {
       return [];
@@ -22,9 +23,21 @@ export class AddictionService {
     ];
   });
 
+  readonly cumulEffet = computed<EffetManque>(() => {
+    const cumul = { pv: 0, ca: 0 } satisfies EffetManque;
+    this.addictions()
+      .filter((a) => a.active)
+      .map((a) => a.effet())
+      .forEach((e) => {
+        cumul.pv += e.pv;
+        cumul.ca += e.ca;
+      });
+    return cumul;
+  });
+
   constructor() {
     const destroyRef = inject(DestroyRef);
-    destroyRef.onDestroy(() => clearInterval(this.horlogeMinute));
+    destroyRef.onDestroy(() => clearInterval(this._horlogeMinute));
   }
 
   private updateTimers() {
@@ -47,6 +60,7 @@ export class AddictionService {
       momentDeManque: momentManque,
       timer: signalTime,
       etat: signalEtat,
+      effet: computed(() => this.getEffet(signalEtat())),
     } satisfies Addiction;
   }
 
@@ -63,23 +77,36 @@ export class AddictionService {
     if (tempsEnHeure <= -48) {
       return EtatManque.Letal;
     }
-
     if (tempsEnHeure <= -36) {
       return EtatManque.Drastique;
     }
-
     if (tempsEnHeure <= -34) {
       return EtatManque.Severe;
     }
-
     if (tempsEnHeure <= -12) {
       return EtatManque.Serieux;
     }
-
     if (tempsEnHeure < 0) {
       return EtatManque.Leger;
     }
-
     return EtatManque.Satisfait;
+  }
+
+  public getEffet(etat: EtatManque) {
+    switch (etat) {
+      case EtatManque.Aucun:
+      case EtatManque.Satisfait:
+        return { pv: 0, ca: 0 } satisfies EffetManque;
+      case EtatManque.Leger:
+        return { pv: -1, ca: 0 } satisfies EffetManque;
+      case EtatManque.Serieux:
+        return { pv: -1, ca: -1 } satisfies EffetManque;
+      case EtatManque.Severe:
+        return { pv: -2, ca: -1 } satisfies EffetManque;
+      case EtatManque.Drastique:
+        return { pv: -2, ca: -2 } satisfies EffetManque;
+      case EtatManque.Letal:
+        return { pv: -3, ca: -2 } satisfies EffetManque;
+    }
   }
 }

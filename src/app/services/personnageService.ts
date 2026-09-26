@@ -25,13 +25,13 @@ export class PersonnageService {
   }
 
   private doitEtreMisAJourEnLocal(local: Personnage, distant: Personnage): boolean {
-    const dateDistant = new Date(distant.lastUpdate);
-    const dateLocal = new Date(local.lastUpdate);
+    const dateDistant = new Date(distant.dateMAJ);
+    const dateLocal = new Date(local.dateMAJ);
     return dateDistant.getTime() < dateLocal.getTime();
   }
 
   public save(personnage: Personnage) {
-    personnage.lastUpdate = new Date();
+    personnage.dateMAJ = new Date();
     Preferences.set({
       key: personnage.identifiant,
       value: JSON.stringify(personnage),

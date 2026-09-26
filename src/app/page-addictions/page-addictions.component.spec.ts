@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Addictions } from './addictions';
+import { PageAddictions } from './page-addictions.component';
 
 describe('Addictions', () => {
-  let component: Addictions;
-  let fixture: ComponentFixture<Addictions>;
+  let component: PageAddictions;
+  let fixture: ComponentFixture<PageAddictions>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Addictions],
+      imports: [PageAddictions],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Addictions);
+    fixture = TestBed.createComponent(PageAddictions);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

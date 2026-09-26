@@ -14,6 +14,7 @@ import {
   CapacitorBarcodeScannerTypeHint,
 } from '@capacitor/barcode-scanner';
 import { MatIcon } from '@angular/material/icon';
+import { Conteneur } from '../conteneur/conteneur';
 
 @Component({
   imports: [
@@ -27,6 +28,7 @@ import { MatIcon } from '@angular/material/icon';
     MatInputModule,
     MatCardActions,
     MatIcon,
+    Conteneur,
   ],
   selector: 'app-connexion',
   styleUrl: './connexion.scss',
