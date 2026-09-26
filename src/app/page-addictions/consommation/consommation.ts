@@ -2,6 +2,8 @@ import { Component, computed, inject, input } from '@angular/core';
 import { Addiction } from '../../models/Addiction';
 import { MatButton } from '@angular/material/button';
 import { AddictionService } from '../../services/addictionService';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogConfirmation, ConfirmationData } from '../../dialog-confirmation/dialog-confirmation';
 
 @Component({
   imports: [MatButton],
@@ -18,13 +20,61 @@ export class Consommation {
   readonly addiction = input<Addiction | null>(null);
   readonly dose = computed(() => this.addiction()?.surdose ?? 0);
   private readonly _service = inject(AddictionService);
+  private readonly _dialog = inject(MatDialog);
 
   conso() {
     const addiction = this.addiction();
     if (!addiction) {
       return;
     }
-    this._service.consommation(addiction);
+
+    this._dialog
+      .open(DialogConfirmation, {
+        data: {corps : this.getTexteConfirmation(addiction.nom)}
+      })
+      .afterClosed()
+      .subscribe((result) => {
+        if (result) {
+          this._service.consommation(addiction);
+        }
+      });
+  }
+
+  private getTexteConfirmation(nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe') {
+    let substance;
+    let texte;
+    switch (nom) {
+      case 'Alcool':
+      case 'Drogue': {
+        texte = `prise d'une dose`;
+        break;
+      }
+      case "Jeu d'Argent":
+      case 'Sexe': {
+        texte = `participation a une`;
+        break;
+      }
+    }
+
+    switch (nom) {
+      case 'Alcool': {
+        substance = 'alcool';
+        break;
+      }
+      case 'Drogue': {
+        substance = 'drogue';
+        break;
+      }
+      case "Jeu d'Argent": {
+        substance = 'partie';
+        break;
+      }
+      case 'Sexe': {
+        substance = 'passe';
+        break;
+      }
+    }
+    return `Confirmez-vous la ${texte} <span class='texte-secondary'>${substance}</span> ?`;
   }
 
   protected getTexteBouton() {

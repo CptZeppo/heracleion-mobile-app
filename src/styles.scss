@@ -92,6 +92,10 @@ form {
   align-items: center;
 }
 
+.mat-mdc-dialog-surface {
+  clip-path: var(--conteneur-clip);
+}
+
 .button-span {
   margin-top: 16px
 }
@@ -138,4 +142,11 @@ form {
   margin: 0.2rem;
   clip-path: var(--hexagone);
   background-color: var(--mat-sys-error);
+}
+.texte-secondary {
+  color: var(--mat-sys-secondary);
+}
+
+.texte-tertiary {
+  color: var(--mat-sys-tertiary);
 }

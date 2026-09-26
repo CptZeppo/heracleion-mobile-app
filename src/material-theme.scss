@@ -73,6 +73,7 @@ html {
       shadow: light-dark(#000000, #000000),
     )
   );
+
   @include mat.button-overrides(
     (
       'outlined-horizontal-padding': 15px,
@@ -147,6 +148,15 @@ html {
   @include mat.toolbar-overrides(
     (
       'container-background-color': var(--mat-sys-surface-container-lowest),
+    )
+  );
+
+  @include mat.dialog-overrides(
+    (
+      'container-color': var(--mat-sys-primary),
+      'subhead-color':  var(--mat-sys-on-primary),
+      'supporting-text-color': var(--mat-sys-on-primary),
+      'container-shape': 0px
     )
   );
 }
