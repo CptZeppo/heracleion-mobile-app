@@ -3,7 +3,7 @@ import { Addiction } from '../../models/Addiction';
 import { MatButton } from '@angular/material/button';
 import { AddictionService } from '../../services/addictionService';
 import { MatDialog } from '@angular/material/dialog';
-import { DialogConfirmation, ConfirmationData } from '../../dialog-confirmation/dialog-confirmation';
+import { DialogConfirmation } from '../../dialog-confirmation/dialog-confirmation';
 
 @Component({
   imports: [MatButton],
@@ -18,7 +18,7 @@ import { DialogConfirmation, ConfirmationData } from '../../dialog-confirmation/
 })
 export class Consommation {
   readonly addiction = input<Addiction | null>(null);
-  readonly dose = computed(() => this.addiction()?.surdose ?? 0);
+  readonly doses = computed(() => this.addiction()?.doses() ?? 0);
   private readonly _service = inject(AddictionService);
   private readonly _dialog = inject(MatDialog);
 
@@ -30,7 +30,7 @@ export class Consommation {
 
     this._dialog
       .open(DialogConfirmation, {
-        data: {corps : this.getTexteConfirmation(addiction.nom)}
+        data: { corps: this.getTexteConfirmation(addiction.nom), annuler: 'Annuler' },
       })
       .afterClosed()
       .subscribe((result) => {
@@ -96,7 +96,7 @@ export class Consommation {
 
   protected getTexteDose() {
     const addiction = this.addiction();
-    const dose = this.dose();
+    const dose = this.doses();
     if (!dose || !addiction) {
       return '';
     }

@@ -23,9 +23,11 @@ import { FormsModule } from '@angular/forms';
     <h2 mat-dialog-title>{{ data?.titre ?? 'Attention' }}</h2>
     <mat-dialog-content [innerHTML]="trustedHtml"></mat-dialog-content>
     <mat-dialog-actions>
-      <button matButton="tonal" [mat-dialog-close]="false" cdkFocusInitial>
-        {{ data?.annuler ?? 'Annuler' }}
-      </button>
+      @if (data?.annuler) {
+        <button matButton="tonal" [mat-dialog-close]="false" cdkFocusInitial>
+          {{ data.annuler }}
+        </button>
+      }
       <button matButton="tonal" [mat-dialog-close]="true">
         {{ data?.valider ?? 'Valider' }}
       </button>

@@ -26,6 +26,7 @@ ng build
 Once you've created your native projects, you can sync your web application to your native project by running the following command.
 ```bash
 npx cap sync
+npx capacitor-assets generate
 ```
 npx cap sync will copy your built web bundle expected to be found in webDir of the Capacitor Config file to your native project and install the native project's dependencies.
 

@@ -1,12 +1,16 @@
 import { Component, computed, input } from '@angular/core';
-import { EffetManque } from '../../models/EffetManque';
+import { EFFET_DEFAUT, EffetAddiction } from '../../models/EffetAddiction';
 
 @Component({
   imports: [],
   selector: 'app-effet-manque',
   template: `
-    <div>Effet : PV {{ effet().pv }} CA {{ effet().ca }}</div>
-    @if (effet().pv <= -3) {
+    @if (effet().pv) {
+      <div>{{  effet().pv }} PV MAX</div>
+    }
+    <div>{{ effet().texteMecanique }}</div>
+    <div>{{ effet().textRP }}</div>
+    @if (effet().agonie) {
       <h2 [class.alerte]="agonie()">AGONIE</h2>
     }
   `,
@@ -22,6 +26,6 @@ import { EffetManque } from '../../models/EffetManque';
   ],
 })
 export class ComposentEffetManque {
-  readonly effet = input<EffetManque>({ pv: 0, ca: 0 } satisfies EffetManque);
+  readonly effet = input<EffetAddiction>(EFFET_DEFAUT);
   readonly agonie = computed<boolean>(() => this.effet().pv <= -3);
 }

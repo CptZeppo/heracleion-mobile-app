@@ -1,13 +1,12 @@
 import { Signal, WritableSignal } from '@angular/core';
-import { EtatManque } from './EtatManque';
-import { EffetManque } from './EffetManque';
+import { EffetAddiction } from './EffetAddiction';
 
 export interface Addiction {
-  nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe',
+  nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe';
   active: boolean;
-  momentDeManque: Date | null;
+  momentDernierePrise: Date | null;
   timer: WritableSignal<number>;
-  etat: Signal<EtatManque>;
-  effet: Signal<EffetManque>;
-  surdose: number;
+  manque: Signal<boolean>;
+  effet: Signal<EffetAddiction>;
+  doses: Signal<number>;
 }

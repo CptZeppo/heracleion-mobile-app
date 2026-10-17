@@ -58,12 +58,12 @@ export class PersonnageService {
       return null;
     }
     const perso = JSON.parse(json) as Personnage;
-    perso.momentManqueAlcool = perso.momentManqueAlcool ? new Date(perso.momentManqueAlcool) : null;
-    perso.momentManqueDrogue = perso.momentManqueDrogue ? new Date(perso.momentManqueDrogue) : null;
-    perso.momentManqueJeuArgent = perso.momentManqueJeuArgent
-      ? new Date(perso.momentManqueJeuArgent)
+    perso.dernierePriseAlcool = perso.dernierePriseAlcool ? new Date(perso.dernierePriseAlcool) : null;
+    perso.dernierePriseDrogue = perso.dernierePriseDrogue ? new Date(perso.dernierePriseDrogue) : null;
+    perso.dernierePriseJeuArgent = perso.dernierePriseJeuArgent
+      ? new Date(perso.dernierePriseJeuArgent)
       : null;
-    perso.momentManqueSexe = perso.momentManqueSexe ? new Date(perso.momentManqueSexe) : null;
+    perso.dernierePriseSexe = perso.dernierePriseSexe ? new Date(perso.dernierePriseSexe) : null;
     return perso;
   }
 }

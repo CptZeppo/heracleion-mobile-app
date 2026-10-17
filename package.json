@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "build_android": "ng build && npx cap sync && npx cap build android",
+    "build_android": "ng build && npx cap sync && npx capacitor-assets generate && npx cap build android",
+    "build_android_debug": "ng build && npx cap sync && npx capacitor-assets generate && npx cap run android",
     "build_then_android": "ng build && npx cap sync && npx cap run android -l",
     "run_android": "npx cap run android -l"
   },

@@ -1,13 +1,21 @@
 import { computed, DestroyRef, inject, Service, signal } from '@angular/core';
 import { SessionService } from './sessionService';
 import { Addiction } from '../models/Addiction';
-import { EtatManque } from '../models/EtatManque';
-import { EffetManque } from '../models/EffetManque';
+import { EFFET_DEFAUT, EffetAddiction } from '../models/EffetAddiction';
 import { environment } from '../../environments/environment';
+import {
+  EFFETS_DROGUES_ALCOOLS,
+  EFFETS_JEUX_ARGENT,
+  EFFETS_PASSES,
+  EtatsAddiction,
+} from '../models/EtatsAddiction';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogConfirmation } from '../dialog-confirmation/dialog-confirmation';
 
 @Service()
 export class AddictionService {
   private readonly _sessionService = inject(SessionService);
+  private readonly _dialog = inject(MatDialog);
   private readonly _horlogeMinute = setInterval(
     () => this.updateTimers(),
     environment.frequenceHorlogeEnSecondes * 1000,
@@ -20,23 +28,26 @@ export class AddictionService {
       return [];
     }
     return [
-      this.creerAddiction('Alcool', perso.momentManqueAlcool, perso.surdoseAlcool),
-      this.creerAddiction('Drogue', perso.momentManqueDrogue, perso.surdoseDrogue),
-      this.creerAddiction("Jeu d'Argent", perso.momentManqueJeuArgent, perso.surdoseJeuArgent),
-      this.creerAddiction('Sexe', perso.momentManqueSexe, perso.surdoseSexe),
+      this.creerAddiction(
+        'Alcool',
+        perso.dernierePriseAlcool,
+        perso.dosesAlcool,
+        perso.addictionAlcool,
+      ),
+      this.creerAddiction(
+        'Drogue',
+        perso.dernierePriseDrogue,
+        perso.dosesDrogue,
+        perso.addictionDrogue,
+      ),
+      this.creerAddiction(
+        "Jeu d'Argent",
+        perso.dernierePriseJeuArgent,
+        perso.dosesJeuArgent,
+        perso.addictionJeuArgent,
+      ),
+      this.creerAddiction('Sexe', perso.dernierePriseSexe, perso.dosesSexe, perso.addictionSexe),
     ];
-  });
-
-  readonly cumulEffet = computed<EffetManque>(() => {
-    const cumul = { pv: 0, ca: 0 } satisfies EffetManque;
-    this.addictions()
-      .filter((a) => a.active)
-      .map((a) => a.effet())
-      .forEach((e) => {
-        cumul.pv += e.pv;
-        cumul.ca += e.ca;
-      });
-    return cumul;
   });
 
   constructor() {
@@ -56,68 +67,80 @@ export class AddictionService {
   private creerAddiction(
     nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe',
     momentManque: Date | null,
-    surdose: number,
+    doses: number,
+    active: boolean,
   ) {
-    const tempsTimer = this.calculerDifferenceAvecMaintenant(momentManque);
+    const etats = this.getEtats(nom);
+    const tempsTimer = this.calculerTimerManque(momentManque);
     const signalTime = signal<number>(tempsTimer);
-    const signalEtat = !!momentManque
-      ? computed(() => this.getEtatManque(signalTime()))
-      : signal<EtatManque>(EtatManque.Aucun);
+    const signalDose = signal<number>(doses);
+    const signalManque = computed(() => this.getEtatManque(signalTime()));
+
     return {
       nom: nom,
-      active: !!momentManque,
-      momentDeManque: momentManque,
+      active: active,
+      momentDernierePrise: momentManque,
       timer: signalTime,
-      etat: signalEtat,
-      effet: computed(() => this.getEffet(signalEtat())),
-      surdose: signalEtat() > EtatManque.Satisfait ? 0 : surdose,
+      manque: signalManque,
+      effet: computed(() => this.getEffet(etats, signalManque(), signalDose())),
+      doses: signalDose,
     } satisfies Addiction;
   }
 
-  private calculerDifferenceAvecMaintenant(momentManque: Date | null): number {
-    if (!momentManque) {
+  private getEtats(nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe'): EtatsAddiction {
+    switch (nom) {
+      case 'Alcool':
+      case 'Drogue': {
+        return EFFETS_DROGUES_ALCOOLS;
+      }
+      case "Jeu d'Argent": {
+        return EFFETS_JEUX_ARGENT;
+      }
+      case 'Sexe': {
+        return EFFETS_PASSES;
+      }
+    }
+  }
+
+  private getEffet(etats: EtatsAddiction, manque: boolean, doses: number): EffetAddiction {
+    if (manque) {
+      return etats.absenceDose;
+    }
+    if (doses === 1) {
+      return etats.uneDose;
+    }
+    if (doses === 2) {
+      return etats.deuxDose;
+    }
+    if (doses === 3) {
+      return etats.troisDose;
+    }
+    if (doses === 4) {
+      return etats.quatreDose;
+    }
+    return EFFET_DEFAUT;
+  }
+
+  private calculerDifferenceAvecMaintenant(momentPrise: Date | null): number {
+    if (!momentPrise) {
       return 0;
     }
+    const diff = new Date().getTime() - momentPrise.getTime();
+    return Math.trunc(diff / 1000 / 60);
+  }
+
+  private calculerTimerManque(momentPrise: Date | null): number {
+    if (!momentPrise) {
+      return 0;
+    }
+    const momentManque = new Date(momentPrise.getTime() + 12 * 60 * 60 * 1000); //+12h
     const diff = momentManque.getTime() - new Date().getTime();
     return Math.trunc(diff / 1000 / 60);
   }
 
   private getEtatManque(tempsEnMinute: number) {
     const tempsEnHeure = tempsEnMinute / 60;
-    if (tempsEnHeure <= -48) {
-      return EtatManque.Letal;
-    }
-    if (tempsEnHeure <= -36) {
-      return EtatManque.Drastique;
-    }
-    if (tempsEnHeure <= -34) {
-      return EtatManque.Severe;
-    }
-    if (tempsEnHeure <= -12) {
-      return EtatManque.Serieux;
-    }
-    if (tempsEnHeure < 0) {
-      return EtatManque.Leger;
-    }
-    return EtatManque.Satisfait;
-  }
-
-  public getEffet(etat: EtatManque) {
-    switch (etat) {
-      case EtatManque.Aucun:
-      case EtatManque.Satisfait:
-        return { pv: 0, ca: 0 } satisfies EffetManque;
-      case EtatManque.Leger:
-        return { pv: -1, ca: 0 } satisfies EffetManque;
-      case EtatManque.Serieux:
-        return { pv: -1, ca: -1 } satisfies EffetManque;
-      case EtatManque.Severe:
-        return { pv: -2, ca: -1 } satisfies EffetManque;
-      case EtatManque.Drastique:
-        return { pv: -2, ca: -2 } satisfies EffetManque;
-      case EtatManque.Letal:
-        return { pv: -3, ca: -2 } satisfies EffetManque;
-    }
+    return tempsEnHeure < 0;
   }
 
   consommation(addiction: Addiction) {
@@ -125,31 +148,93 @@ export class AddictionService {
     if (!perso) {
       return;
     }
-    const surDosage = addiction.etat() > EtatManque.Satisfait ? 1 : addiction.surdose + 1;
-    const timerMax = new Date(new Date().getTime() + 12 * 60 * 60 * 1000); //+12h
+
+    let newDoses = addiction.doses();
+    const tempsDepuisPrise = this.calculerDifferenceAvecMaintenant(addiction.momentDernierePrise);
+    if (tempsDepuisPrise >= 12 * 60) {
+      newDoses = 0;
+    }
+
+    newDoses = newDoses + 1;
+    const nouvelleAddiction = !addiction.active && newDoses >= 2;
+    if (nouvelleAddiction) {
+      addiction.active = true;
+    }
 
     switch (addiction.nom) {
       case 'Alcool': {
-        perso.momentManqueAlcool = timerMax;
-        perso.surdoseAlcool = surDosage;
+        perso.dernierePriseAlcool = new Date();
+        perso.dosesAlcool = newDoses;
+        perso.addictionAlcool = addiction.active;
         break;
       }
       case 'Drogue': {
-        perso.momentManqueDrogue = timerMax;
-        perso.surdoseDrogue = surDosage;
+        perso.dernierePriseDrogue = new Date();
+        perso.dosesDrogue = newDoses;
+        perso.addictionDrogue = addiction.active;
         break;
       }
       case "Jeu d'Argent": {
-        perso.momentManqueJeuArgent = timerMax;
-        perso.surdoseJeuArgent = surDosage;
+        perso.dernierePriseJeuArgent = new Date();
+        perso.dosesJeuArgent = newDoses;
+        perso.addictionJeuArgent = addiction.active;
         break;
       }
       case 'Sexe': {
-        perso.momentManqueSexe = timerMax;
-        perso.surdoseSexe = surDosage;
+        perso.dernierePriseSexe = new Date();
+        perso.dosesSexe = newDoses;
+        perso.addictionSexe = addiction.active;
         break;
       }
     }
     this._sessionService.update(perso);
+    if (nouvelleAddiction) {
+      this._dialog.open(DialogConfirmation, {
+        data: { corps: this.getTexteNouvelleAddiction(addiction.nom), annuler: 'Annuler' },
+      });
+    }
+  }
+
+  private getTexteNouvelleAddiction(nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe') {
+    let substance;
+    let article;
+    switch (nom) {
+      case 'Alcool': {
+        article = `l'`;
+        break;
+      }
+      case 'Drogue': {
+        article = `la`;
+        break;
+      }
+      case "Jeu d'Argent": {
+        article = `aux`;
+        break;
+      }
+      case 'Sexe': {
+        article = `au `;
+        break;
+      }
+    }
+
+    switch (nom) {
+      case 'Alcool': {
+        substance = 'alcool';
+        break;
+      }
+      case 'Drogue': {
+        substance = ' drogue';
+        break;
+      }
+      case "Jeu d'Argent": {
+        substance = " jeux d'argent";
+        break;
+      }
+      case 'Sexe': {
+        substance = ' sex';
+        break;
+      }
+    }
+    return `Vous êtes maintenant addicte à ${article}<span class='texte-secondary'>${substance}</span>`;
   }
 }
