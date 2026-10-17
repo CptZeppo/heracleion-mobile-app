@@ -1,6 +1,6 @@
 import { Service, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
-import { Personnage } from '../models/Personnage';
+import { Personnage, PersonnageAddiction } from '../models/Personnage';
 import { from, map, Observable } from 'rxjs';
 
 @Service()
@@ -37,9 +37,9 @@ export class PersonnageService {
       value: JSON.stringify(personnage),
     });
     if (this.horsLigne()) {
-      this.aEnvoyerAuServer.update(map => map.set(personnage.identifiant, personnage));
+      this.aEnvoyerAuServer.update((map) => map.set(personnage.identifiant, personnage));
     } else {
-      this.aEnvoyerAuServer.update(map => {
+      this.aEnvoyerAuServer.update((map) => {
         map.delete(personnage.identifiant);
         return map;
       });
@@ -58,12 +58,16 @@ export class PersonnageService {
       return null;
     }
     const perso = JSON.parse(json) as Personnage;
-    perso.dernierePriseAlcool = perso.dernierePriseAlcool ? new Date(perso.dernierePriseAlcool) : null;
-    perso.dernierePriseDrogue = perso.dernierePriseDrogue ? new Date(perso.dernierePriseDrogue) : null;
-    perso.dernierePriseJeuArgent = perso.dernierePriseJeuArgent
-      ? new Date(perso.dernierePriseJeuArgent)
-      : null;
-    perso.dernierePriseSexe = perso.dernierePriseSexe ? new Date(perso.dernierePriseSexe) : null;
+    perso.alcool = this.deserialiserPersonnageAddiction(perso.alcool);
+    perso.drogue = this.deserialiserPersonnageAddiction(perso.drogue);
+    perso.jeuArgent = this.deserialiserPersonnageAddiction(perso.jeuArgent);
+    perso.sexe = this.deserialiserPersonnageAddiction(perso.sexe);
+    perso.dateMAJ = new Date(perso.dateMAJ);
     return perso;
+  }
+
+  private deserialiserPersonnageAddiction(addiction: PersonnageAddiction) {
+    addiction.dernierePrise = addiction.dernierePrise ? new Date(addiction.dernierePrise) : null;
+    return addiction;
   }
 }

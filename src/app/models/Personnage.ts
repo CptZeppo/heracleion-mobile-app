@@ -4,17 +4,16 @@ export interface Personnage {
   type: 'Humain' | 'IA';
   famille: 'Karchenko' | 'Lancaster' | 'Maguyuk' | 'Reisenbach' | 'Scarlese' | 'Indépendant';
   archetype: 'Administrateur' | 'Chercheur' | 'Soldat' | 'Artisan' | 'Ingénieur';
-  dernierePriseAlcool: Date | null;
-  dosesAlcool: number;
-  addictionAlcool: boolean;
-  dernierePriseDrogue: Date | null;
-  dosesDrogue: number;
-  addictionDrogue: boolean;
-  dernierePriseJeuArgent: Date | null;
-  dosesJeuArgent: number;
-  addictionJeuArgent: boolean;
-  dernierePriseSexe: Date | null;
-  dosesSexe: number;
-  addictionSexe: boolean;
+  alcool: PersonnageAddiction;
+  drogue: PersonnageAddiction;
+  jeuArgent: PersonnageAddiction;
+  sexe: PersonnageAddiction;
   dateMAJ: Date;
+}
+
+export interface PersonnageAddiction {
+  active: boolean;
+  dernierePrise: Date | null;
+  doses: number;
+  nbManquePrecedent: number;
 }

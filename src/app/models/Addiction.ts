@@ -9,4 +9,5 @@ export interface Addiction {
   manque: Signal<boolean>;
   effet: Signal<EffetAddiction>;
   doses: Signal<number>;
+  nbManquePrecedent: number;
 }

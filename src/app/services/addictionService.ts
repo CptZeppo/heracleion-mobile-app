@@ -11,6 +11,7 @@ import {
 } from '../models/EtatsAddiction';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogConfirmation } from '../dialog-confirmation/dialog-confirmation';
+import { PersonnageAddiction } from '../models/Personnage';
 
 @Service()
 export class AddictionService {
@@ -28,25 +29,10 @@ export class AddictionService {
       return [];
     }
     return [
-      this.creerAddiction(
-        'Alcool',
-        perso.dernierePriseAlcool,
-        perso.dosesAlcool,
-        perso.addictionAlcool,
-      ),
-      this.creerAddiction(
-        'Drogue',
-        perso.dernierePriseDrogue,
-        perso.dosesDrogue,
-        perso.addictionDrogue,
-      ),
-      this.creerAddiction(
-        "Jeu d'Argent",
-        perso.dernierePriseJeuArgent,
-        perso.dosesJeuArgent,
-        perso.addictionJeuArgent,
-      ),
-      this.creerAddiction('Sexe', perso.dernierePriseSexe, perso.dosesSexe, perso.addictionSexe),
+      this.creerAddiction('Alcool', perso.alcool),
+      this.creerAddiction('Drogue', perso.drogue),
+      this.creerAddiction("Jeu d'Argent", perso.jeuArgent),
+      this.creerAddiction('Sexe', perso.sexe),
     ];
   });
 
@@ -66,24 +52,25 @@ export class AddictionService {
 
   private creerAddiction(
     nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe',
-    momentManque: Date | null,
-    doses: number,
-    active: boolean,
+    persoAddiction: PersonnageAddiction,
   ) {
     const etats = this.getEtats(nom);
-    const tempsTimer = this.calculerTimerManque(momentManque);
+    const tempsTimer = this.calculerTimerManque(persoAddiction.dernierePrise);
     const signalTime = signal<number>(tempsTimer);
-    const signalDose = signal<number>(doses);
+    const signalDose = signal<number>(persoAddiction.doses);
     const signalManque = computed(() => this.getEtatManque(signalTime()));
 
     return {
       nom: nom,
-      active: active,
-      momentDernierePrise: momentManque,
+      active: persoAddiction.active,
+      momentDernierePrise: persoAddiction.dernierePrise,
       timer: signalTime,
       manque: signalManque,
-      effet: computed(() => this.getEffet(etats, signalManque(), signalDose())),
+      effet: computed(() =>
+        this.getEffet(etats, signalManque(), signalDose(), persoAddiction.nbManquePrecedent),
+      ),
       doses: signalDose,
+      nbManquePrecedent: persoAddiction.nbManquePrecedent,
     } satisfies Addiction;
   }
 
@@ -102,8 +89,13 @@ export class AddictionService {
     }
   }
 
-  private getEffet(etats: EtatsAddiction, manque: boolean, doses: number): EffetAddiction {
-    if (manque) {
+  private getEffet(
+    etats: EtatsAddiction,
+    manque: boolean,
+    doses: number,
+    nbManque: number,
+  ): EffetAddiction {
+    if (manque && nbManque >= 1) {
       return etats.absenceDose;
     }
     if (doses === 1) {
@@ -149,41 +141,43 @@ export class AddictionService {
       return;
     }
 
-    let newDoses = addiction.doses();
-    const tempsDepuisPrise = this.calculerDifferenceAvecMaintenant(addiction.momentDernierePrise);
-    if (tempsDepuisPrise >= 12 * 60) {
-      newDoses = 0;
+    const newPersoAddiction: PersonnageAddiction = {
+      active: addiction.active,
+      dernierePrise: new Date(),
+      doses: addiction.doses(),
+      nbManquePrecedent: addiction.nbManquePrecedent,
+    };
+
+    if(addiction.manque()) {
+      newPersoAddiction.nbManquePrecedent ++;
     }
 
-    newDoses = newDoses + 1;
-    const nouvelleAddiction = !addiction.active && newDoses >= 2;
+    const tempsDepuisPrise = this.calculerDifferenceAvecMaintenant(addiction.momentDernierePrise);
+    if (tempsDepuisPrise >= 12 * 60) {
+      newPersoAddiction.doses = 0;
+    }
+
+    newPersoAddiction.doses = newPersoAddiction.doses + 1;
+    const nouvelleAddiction = !addiction.active && newPersoAddiction.doses >= 2;
     if (nouvelleAddiction) {
-      addiction.active = true;
+      newPersoAddiction.active = true;
     }
 
     switch (addiction.nom) {
       case 'Alcool': {
-        perso.dernierePriseAlcool = new Date();
-        perso.dosesAlcool = newDoses;
-        perso.addictionAlcool = addiction.active;
+        perso.alcool = newPersoAddiction;
         break;
       }
       case 'Drogue': {
-        perso.dernierePriseDrogue = new Date();
-        perso.dosesDrogue = newDoses;
-        perso.addictionDrogue = addiction.active;
+        perso.drogue = newPersoAddiction;
         break;
       }
       case "Jeu d'Argent": {
-        perso.dernierePriseJeuArgent = new Date();
-        perso.dosesJeuArgent = newDoses;
-        perso.addictionJeuArgent = addiction.active;
+        perso.jeuArgent = newPersoAddiction;
         break;
       }
       case 'Sexe': {
-        perso.dernierePriseSexe = new Date();
-        perso.dosesSexe = newDoses;
-        perso.addictionSexe = addiction.active;
+        perso.sexe = newPersoAddiction;
         break;
       }
     }

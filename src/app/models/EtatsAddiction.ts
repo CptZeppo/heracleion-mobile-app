@@ -12,7 +12,7 @@ export const EFFETS_DROGUES_ALCOOLS: EtatsAddiction = {
   absenceDose: {
     pv: -1,
     texteMecanique:
-      'Au deuxième effet de Manque - Vous ne pouvez plus utiliser les compétences spéciales de votre archétype',
+      'Vous ne pouvez plus utiliser les compétences spéciales de votre archétype',
     textRP: 'Vous êtes irascible',
     agonie: false,
   },
@@ -47,7 +47,7 @@ export const EFFETS_JEUX_ARGENT: EtatsAddiction = {
   absenceDose: {
     pv: -1,
     texteMecanique:
-      'Au deuxième effet de Manque - Vous ne pouvez plus utiliser les compétences spéciales de votre archétype',
+      'Vous ne pouvez plus utiliser les compétences spéciales de votre archétype',
     textRP: 'Vous êtes irascible',
     agonie: false,
   },
@@ -82,7 +82,7 @@ export const EFFETS_PASSES: EtatsAddiction = {
   absenceDose: {
     pv: -1,
     texteMecanique:
-      'Au deuxième effet de Manque - Vous ne pouvez plus utiliser les compétences spéciales de votre archétype',
+      'Vous ne pouvez plus utiliser les compétences spéciales de votre archétype',
     textRP: 'Vous êtes irascible',
     agonie: false,
   },

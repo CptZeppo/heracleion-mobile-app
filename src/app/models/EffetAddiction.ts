@@ -11,3 +11,4 @@ export const EFFET_DEFAUT: EffetAddiction = {
   textRP: '',
   agonie: false
 };
+
