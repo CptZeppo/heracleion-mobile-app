@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, Input, input } from '@angular/core';
 import { EFFET_DEFAUT, EffetAddiction } from '../../models/EffetAddiction';
 
 @Component({
@@ -6,9 +6,11 @@ import { EFFET_DEFAUT, EffetAddiction } from '../../models/EffetAddiction';
   selector: 'app-effet-manque',
   template: `
     @if (effet().pv) {
-      <div>{{  effet().pv }} PV MAX</div>
+      <div>{{ effet().pv }} PV MAX</div>
     }
-    <div>{{ effet().texteMecanique }}</div>
+    @if (effet().texteMecanique) {
+      <div>{{ effet().texteMecanique }}</div>
+    }
     <div>{{ effet().textRP }}</div>
     @if (effet().agonie) {
       <h2 [class.alerte]="agonie()">AGONIE</h2>

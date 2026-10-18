@@ -93,10 +93,14 @@ export class AddictionService {
     etats: EtatsAddiction,
     manque: boolean,
     doses: number,
-    nbManque: number,
+    nbManquePrecedent: number,
   ): EffetAddiction {
-    if (manque && nbManque >= 1) {
-      return etats.absenceDose;
+    if (manque) {
+      const effetManque = etats.absenceDose;
+      return {
+        ...effetManque,
+        texteMecanique: nbManquePrecedent === 0 ? '' : effetManque.texteMecanique,
+      };
     }
     if (doses === 1) {
       return etats.uneDose;
@@ -148,8 +152,8 @@ export class AddictionService {
       nbManquePrecedent: addiction.nbManquePrecedent,
     };
 
-    if(addiction.manque()) {
-      newPersoAddiction.nbManquePrecedent ++;
+    if (addiction.manque()) {
+      newPersoAddiction.nbManquePrecedent++;
     }
 
     const tempsDepuisPrise = this.calculerDifferenceAvecMaintenant(addiction.momentDernierePrise);
