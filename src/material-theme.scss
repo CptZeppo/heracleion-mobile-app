@@ -129,6 +129,7 @@ html {
       'list-item-hover-state-layer-color': var(--mat-sys-tertiary),
       'list-item-hover-state-layer-opacity': 0.18,
       'active-indicator-color': var(--mat-sys-primary-container),
+      'list-item-container-color': var(--mat-sys-surface-container-low),
     )
   );
 
@@ -140,14 +141,14 @@ html {
 
   @include mat.sidenav-overrides(
     (
-      'content-background-color': var(--mat-sys-surface-container-lowest),
+      'content-background-color': var(--mat-sys-surface-container-low),
       'container-width': '250px',
     )
   );
 
   @include mat.toolbar-overrides(
     (
-      'container-background-color': var(--mat-sys-surface-container-lowest),
+      'container-background-color': var(--mat-sys-surface-container-low),
     )
   );
 
