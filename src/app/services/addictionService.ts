@@ -50,10 +50,7 @@ export class AddictionService {
     });
   }
 
-  private creerAddiction(
-    nom: TypeAddiction,
-    persoAddiction: PersonnageAddiction,
-  ) {
+  private creerAddiction(nom: TypeAddiction, persoAddiction: PersonnageAddiction) {
     const etats = this.getEtats(nom);
     const tempsTimer = this.calculerTimerManque(persoAddiction.dernierePrise);
     const signalTime = signal<number>(tempsTimer);
@@ -142,6 +139,13 @@ export class AddictionService {
   consommation(addiction: Addiction) {
     const perso = this.personnage();
     if (!perso) {
+      return;
+    }
+
+    if (perso.type === 'IA' && addiction.nom === 'Drogue') {
+      this._dialog.open(DialogConfirmation, {
+        data: { corps: "Cela n'a aucun effet" },
+      });
       return;
     }
 
