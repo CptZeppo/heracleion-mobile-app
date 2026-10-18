@@ -3,7 +3,6 @@ import { RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { PersonnageService } from './services/personnageService';
-import { SessionService } from './services/sessionService';
 import { getDonneesDeTest } from './donneesDeTest/DonneesDeTests';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -15,19 +14,19 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class App implements OnInit {
   private readonly _personnageService = inject(PersonnageService);
-  private readonly _sessionService = inject(SessionService);
 
   ngOnInit() {
     const data = getDonneesDeTest();
     this._personnageService.synchroniser(data); //TODO a retirer le jour quand aura un back
-    this._sessionService.connexion('manque').subscribe();
+    // this._sessionService.connexion('manque').subscribe();
   }
 
   constructor() {
     const iconRegistry = inject(MatIconRegistry);
     const sanitizer = inject(DomSanitizer);
 
-    iconRegistry.addSvgIconResolver((name) => sanitizer.bypassSecurityTrustResourceUrl(`/icons/${name}.svg`));
+    iconRegistry.addSvgIconResolver((name) =>
+      sanitizer.bypassSecurityTrustResourceUrl(`/icons/${name}.svg`),
+    );
   }
-
 }

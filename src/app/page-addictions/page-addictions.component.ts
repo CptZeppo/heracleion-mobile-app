@@ -12,6 +12,7 @@ import { ComposentEffetManque } from './effet-manque/composent-effet-manque';
 import { Conteneur } from '../conteneur/conteneur';
 import { Consommation } from './consommation/consommation';
 import { EFFET_DEFAUT, EffetAddiction } from '../models/addiction/EffetAddiction';
+import { Header } from '../header/header';
 
 @Component({
   imports: [
@@ -24,6 +25,7 @@ import { EFFET_DEFAUT, EffetAddiction } from '../models/addiction/EffetAddiction
     ComposentEffetManque,
     Conteneur,
     Consommation,
+    Header,
   ],
   selector: 'app-addictions',
   styleUrl: './page-addictions.component.scss',

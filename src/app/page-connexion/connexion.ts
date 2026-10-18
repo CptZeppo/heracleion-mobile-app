@@ -15,6 +15,7 @@ import {
 } from '@capacitor/barcode-scanner';
 import { MatIcon } from '@angular/material/icon';
 import { Conteneur } from '../conteneur/conteneur';
+import { Header } from '../header/header';
 
 @Component({
   imports: [
@@ -29,6 +30,7 @@ import { Conteneur } from '../conteneur/conteneur';
     MatCardActions,
     MatIcon,
     Conteneur,
+    Header,
   ],
   selector: 'app-connexion',
   styleUrl: './connexion.scss',
