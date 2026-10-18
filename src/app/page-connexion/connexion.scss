@@ -1,10 +1,10 @@
-app-conteneur {
-  max-width: 32em;
-}
-
-mat-card {
-  max-width: 32em;
-  padding: 32px;
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 80vw;
+  padding-left: 5vw;
+  padding-right: 5vw;
 }
 
 mat-card-subtitle {

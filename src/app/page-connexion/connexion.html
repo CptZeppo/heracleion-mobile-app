@@ -9,8 +9,7 @@
           <input matInput id="identifiant"
                  type="text"
                  formControlName="identifiant" />
-          @if (connexion.invalid
-          && connexion.dirty) {
+          @if (connexion.invalid && connexion.dirty) {
             <mat-error>Entrez un identifiant valide</mat-error>
           }
         </mat-form-field>
