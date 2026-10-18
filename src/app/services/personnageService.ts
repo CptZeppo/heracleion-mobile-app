@@ -3,13 +3,19 @@ import { Preferences } from '@capacitor/preferences';
 import { Personnage} from '../models/personnage/Personnage';
 import { from, map, Observable } from 'rxjs';
 import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
+import { getDonneesDeTest } from '../donneesDeTest/DonneesDeTests';
 
 @Service()
 export class PersonnageService {
   readonly horsLigne = signal<boolean>(false);
   readonly aEnvoyerAuServer = signal<Map<string, Personnage>>(new Map<string, Personnage>());
 
-  public synchroniser(personnages: Personnage[]) {
+  public synchroniser() {
+    const data = getDonneesDeTest(); //TODO replacer par la récupération des infos du backend
+    this.changer(data)
+  }
+
+  public changer(personnages: Personnage[]) {
     personnages.forEach((perso) => this.update(perso));
   }
 
