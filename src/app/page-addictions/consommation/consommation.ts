@@ -1,5 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Addiction } from '../../models/Addiction';
+import { Addiction, TypeAddiction } from '../../models/addiction/Addiction';
 import { MatButton } from '@angular/material/button';
 import { AddictionService } from '../../services/addictionService';
 import { MatDialog } from '@angular/material/dialog';
@@ -40,7 +40,7 @@ export class Consommation {
       });
   }
 
-  private getTexteConfirmation(nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe') {
+  private getTexteConfirmation(nom: TypeAddiction) {
     let substance;
     let texte;
     switch (nom) {

@@ -1,17 +1,17 @@
 import { computed, DestroyRef, inject, Service, signal } from '@angular/core';
 import { SessionService } from './sessionService';
-import { Addiction } from '../models/Addiction';
-import { EFFET_DEFAUT, EffetAddiction } from '../models/EffetAddiction';
+import { Addiction, TypeAddiction } from '../models/addiction/Addiction';
+import { EFFET_DEFAUT, EffetAddiction } from '../models/addiction/EffetAddiction';
 import { environment } from '../../environments/environment';
 import {
   EFFETS_DROGUES_ALCOOLS,
   EFFETS_JEUX_ARGENT,
   EFFETS_PASSES,
   EtatsAddiction,
-} from '../models/EtatsAddiction';
+} from '../models/addiction/EtatsAddiction';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogConfirmation } from '../dialog-confirmation/dialog-confirmation';
-import { PersonnageAddiction } from '../models/Personnage';
+import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
 
 @Service()
 export class AddictionService {
@@ -51,7 +51,7 @@ export class AddictionService {
   }
 
   private creerAddiction(
-    nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe',
+    nom: TypeAddiction,
     persoAddiction: PersonnageAddiction,
   ) {
     const etats = this.getEtats(nom);
@@ -74,7 +74,7 @@ export class AddictionService {
     } satisfies Addiction;
   }
 
-  private getEtats(nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe'): EtatsAddiction {
+  private getEtats(nom: TypeAddiction): EtatsAddiction {
     switch (nom) {
       case 'Alcool':
       case 'Drogue': {
@@ -193,7 +193,7 @@ export class AddictionService {
     }
   }
 
-  private getTexteNouvelleAddiction(nom: 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe') {
+  private getTexteNouvelleAddiction(nom: TypeAddiction) {
     let substance;
     let article;
     switch (nom) {

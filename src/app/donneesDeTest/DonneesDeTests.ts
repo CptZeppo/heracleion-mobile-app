@@ -1,4 +1,4 @@
-import { Personnage } from '../models/Personnage';
+import { Personnage } from '../models/personnage/Personnage';
 
 export function getDonneesDeTest() {
   const newDate = new Date();

@@ -1,7 +1,8 @@
 import { Service, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
-import { Personnage, PersonnageAddiction } from '../models/Personnage';
+import { Personnage} from '../models/personnage/Personnage';
 import { from, map, Observable } from 'rxjs';
+import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
 
 @Service()
 export class PersonnageService {

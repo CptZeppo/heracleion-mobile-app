@@ -1,5 +1,5 @@
 import { inject, Service, signal } from '@angular/core';
-import { Personnage } from '../models/Personnage';
+import { Personnage } from '../models/personnage/Personnage';
 import { PersonnageService } from './personnageService';
 import { tap } from 'rxjs';
 

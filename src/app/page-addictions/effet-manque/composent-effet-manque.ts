@@ -1,5 +1,5 @@
 import { Component, computed, Input, input } from '@angular/core';
-import { EFFET_DEFAUT, EffetAddiction } from '../../models/EffetAddiction';
+import { EFFET_DEFAUT, EffetAddiction } from '../../models/addiction/EffetAddiction';
 
 @Component({
   imports: [],

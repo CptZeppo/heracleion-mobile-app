@@ -11,7 +11,7 @@ import { AddictionService } from '../services/addictionService';
 import { ComposentEffetManque } from './effet-manque/composent-effet-manque';
 import { Conteneur } from '../conteneur/conteneur';
 import { Consommation } from './consommation/consommation';
-import { EFFET_DEFAUT, EffetAddiction } from '../models/EffetAddiction';
+import { EFFET_DEFAUT, EffetAddiction } from '../models/addiction/EffetAddiction';
 
 @Component({
   imports: [
