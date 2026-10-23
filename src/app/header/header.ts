@@ -11,12 +11,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
   template: `
     <span>
       @if (!isHome()) {
-        <button (click)="back()" matButton="filled">
-          <mat-icon svgIcon="arrow_back"></mat-icon>
+        <button class="button-inverse" (click)="back()" matButton="filled">
+          <mat-icon svgIcon="home"></mat-icon>
         </button>
       }
     </span>
-    <h3>{{ titre() }}</h3>
+    <h2>{{ titre() }}</h2>
     <span>
       @if (connecte()) {
         <button (click)="deconnexion()" matButton="filled">
@@ -33,7 +33,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
         width: 100%;
         justify-content: space-between;
       }
-    `,
+         `,
   ],
 })
 export class Header {
@@ -44,8 +44,15 @@ export class Header {
   readonly connecte = this._sessionService.estConnecte;
   readonly titre = input<string>('');
   readonly isHome = computed(() => {
-    const urls = this.url();
-    return (!urls || urls.length === 0 || urls[0].path === '/')
+    const url = this.url();
+    console.log(url);
+    return (
+      !url ||
+      url.length === 0 ||
+      url[0].path === '/' ||
+      url[0].path === '' ||
+      url[0].path === 'accueil'
+    );
   });
 
   deconnexion() {
@@ -53,6 +60,6 @@ export class Header {
   }
 
   back() {
-    this._router.navigate(['/']);
+    this._router.navigate(['/accueil']);
   }
 }

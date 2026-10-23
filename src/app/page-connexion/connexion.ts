@@ -86,7 +86,7 @@ export class Connexion {
     console.log(identifiant);
     this.sessionService.connexion(identifiant).subscribe((p) => {
       if (p) {
-        this._router.navigate(['/addictions']); //TODO: redirection vers fiche du joueur
+        this._router.navigate(['/accueil']);
       } else {
         this.afficherErreur('Womp womp');
       }
