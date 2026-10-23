@@ -7,10 +7,12 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "build_android": "ng build && npx cap sync && npx capacitor-assets generate && npx cap build android",
+    "build_assets": "npx @capacitor/assets generate --iconBackgroundColor #111111 --iconBackgroundColorDark #111111 --splashBackgroundColor #111111 --splashBackgroundColorDark #111111",
+    "build_android": "ng build && npx cap sync && npm run build_assets && npx cap build android",
     "build_android_debug": "ng build && npx cap sync && npx capacitor-assets generate && npx cap run android",
     "build_then_android": "ng build && npx cap sync && npx cap run android -l",
-    "run_android": "npx cap run android -l"
+    "run_android_debug": "npx cap run android --live-reload --port 4200",
+    "run_front_detach": "ng serve --host 192.168.1.14"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
@@ -24,8 +26,10 @@
     "@angular/platform-browser": "^22.1.0",
     "@angular/router": "^22.1.0",
     "@capacitor/android": "^8.5.0",
+    "@capacitor/app": "^8.1.2",
     "@capacitor/barcode-scanner": "^3.1.2",
     "@capacitor/core": "^8.5.0",
+    "@capacitor/local-notifications": "^8.3.1",
     "@capacitor/preferences": "^8.0.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

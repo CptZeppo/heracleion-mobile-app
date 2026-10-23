@@ -12,7 +12,11 @@ export class PersonnageService {
 
   public synchroniser() {
     const data = getDonneesDeTest(); //TODO replacer par la récupération des infos du backend
-    this.changer(data)
+    this.changer(data);
+  }
+
+  public clearCache() {
+    Preferences.clear().then(() => console.log("cache vidé"));
   }
 
   public changer(personnages: Personnage[]) {
@@ -40,7 +44,7 @@ export class PersonnageService {
   public save(personnage: Personnage) {
     personnage.dateMAJ = new Date();
     Preferences.set({
-      key: personnage.identifiant,
+      key: personnage.identifiant.toLocaleLowerCase(),
       value: JSON.stringify(personnage),
     });
     if (this.horsLigne()) {
@@ -54,7 +58,7 @@ export class PersonnageService {
   }
 
   public findByIdentifiant(identifiant: string): Observable<Personnage | null> {
-    return from(Preferences.get({ key: identifiant })).pipe(
+    return from(Preferences.get({ key: identifiant.toLocaleLowerCase() })).pipe(
       map((ret) => ret.value ?? null),
       map((value) => this.deserialiserPersonnage(value)),
     );
@@ -74,7 +78,7 @@ export class PersonnageService {
   }
 
   private deserialiserPersonnageAddiction(addiction: PersonnageAddiction) {
-    addiction.dernierePrise = addiction.dernierePrise ? new Date(addiction.dernierePrise) : null;
+    addiction.dernierePrise = !!addiction.dernierePrise ? new Date(addiction.dernierePrise) : null;
     return addiction;
   }
 }

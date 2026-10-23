@@ -12,6 +12,7 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { DialogConfirmation } from '../dialog-confirmation/dialog-confirmation';
 import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
+import { getArticleAddiction, getNomAddiction, plus12heures } from '../util';
 
 @Service()
 export class AddictionService {
@@ -126,7 +127,7 @@ export class AddictionService {
     if (!momentPrise) {
       return 0;
     }
-    const momentManque = new Date(momentPrise.getTime() + 12 * 60 * 60 * 1000); //+12h
+    const momentManque = plus12heures(momentPrise);
     const diff = momentManque.getTime() - new Date().getTime();
     return Math.trunc(diff / 1000 / 60);
   }
@@ -198,45 +199,8 @@ export class AddictionService {
   }
 
   private getTexteNouvelleAddiction(nom: TypeAddiction) {
-    let substance;
-    let article;
-    switch (nom) {
-      case 'Alcool': {
-        article = `l'`;
-        break;
-      }
-      case 'Drogue': {
-        article = `la`;
-        break;
-      }
-      case "Jeu d'Argent": {
-        article = `aux`;
-        break;
-      }
-      case 'Sexe': {
-        article = `au `;
-        break;
-      }
-    }
-
-    switch (nom) {
-      case 'Alcool': {
-        substance = 'alcool';
-        break;
-      }
-      case 'Drogue': {
-        substance = ' drogue';
-        break;
-      }
-      case "Jeu d'Argent": {
-        substance = " jeux d'argent";
-        break;
-      }
-      case 'Sexe': {
-        substance = ' sex';
-        break;
-      }
-    }
+    const article = getArticleAddiction(nom);
+    const substance = getNomAddiction(nom);
     return `Vous êtes maintenant addicte à ${article}<span class='texte-secondary'>${substance}</span>`;
   }
 }

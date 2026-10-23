@@ -3,20 +3,45 @@ import { Personnage } from '../models/personnage/Personnage';
 import { PersonnageService } from './personnageService';
 import { tap } from 'rxjs';
 import { Router } from '@angular/router';
+import { NotificationService } from './notificationService';
+import { App } from '@capacitor/app';
+import { environment } from '../../environments/environment';
+
 
 @Service()
 export class SessionService {
   private readonly _personnage = signal<Personnage | null>(null);
   readonly personnage = this._personnage.asReadonly();
   readonly estConnecte = computed(() => !!this.personnage());
+  private pauseTime = signal<Date | null>(null)
 
   private readonly personnageService = inject(PersonnageService);
   private readonly _router = inject(Router);
+  private readonly _notificationService = inject(NotificationService);
+
+  public init() {
+    App.removeAllListeners()
+    App.addListener('resume', () => {
+      const diff = (new Date().getTime() - (this.pauseTime()?.getTime() ?? 0))/1000;
+      if(diff > environment.tempsMaxPauseAvantDecoEnSecondes) {
+       this.deconnexion();
+       return;
+      }
+      if(this.estConnecte()) {
+        this._notificationService.removeDeliveredNotifs().subscribe();
+      }
+    });
+    App.addListener('pause', () => {
+      console.log('pause');
+      this.pauseTime.set(new Date());
+    });
+  }
 
   public connexion(identifiant: string) {
-    return this.personnageService
-      .findByIdentifiant(identifiant)
-      .pipe(tap((perso) => this._personnage.set(perso)));
+    return this.personnageService.findByIdentifiant(identifiant).pipe(
+      tap((perso) => this._personnage.set(perso)),
+      tap((perso) => this._notificationService.gererNotifsManque(perso)),
+    );
   }
 
   public deconnexion() {
@@ -30,5 +55,6 @@ export class SessionService {
       ...newPerso,
     });
     this.personnageService.update(newPerso);
+    this._notificationService.gererNotifsManque(newPerso);
   }
 }
