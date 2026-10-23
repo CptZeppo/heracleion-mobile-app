@@ -3,4 +3,5 @@ export const environment = {
   frequenceHorlogeEnSecondes: 1,
   modeBorne: false,
   tempsMaxPauseAvantDecoEnSecondes: 10,
+  overideDelayNotif: 3,
 };

@@ -28,7 +28,7 @@ export class SessionService {
        return;
       }
       if(this.estConnecte()) {
-        this._notificationService.removeDeliveredNotifs();
+        this._notificationService.removeDeliveredNotifs().subscribe();
       }
     });
     App.addListener('pause', () => {

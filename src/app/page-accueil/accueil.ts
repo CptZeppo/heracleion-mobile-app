@@ -3,9 +3,10 @@ import { Header } from '../header/header';
 import { Conteneur } from '../conteneur/conteneur';
 import { MatList, MatListItem } from '@angular/material/list';
 import { Router } from '@angular/router';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [Header, Conteneur, MatList, MatListItem],
+  imports: [Header, Conteneur, MatList, MatListItem, MatButton],
   selector: 'app-accueil',
   styleUrl: './accueil.scss',
   templateUrl: './accueil.html',

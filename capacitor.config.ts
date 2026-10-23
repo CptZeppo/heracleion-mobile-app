@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
     LocalNotifications: {
       iconColor: '#111111',
       smallIcon: 'icon',
-      sound: 'beep.wav',
+      sound: 'tut_tut.wav',
       presentationOptions: ['badge', 'sound', 'banner', 'list'],
     },
     App: {

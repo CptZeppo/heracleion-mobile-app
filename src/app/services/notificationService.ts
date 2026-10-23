@@ -10,6 +10,7 @@ import { LocalNotificationSchema } from '@capacitor/local-notifications/dist/esm
 import { TypeAddiction } from '../models/addiction/Addiction';
 import { Personnage } from '../models/personnage/Personnage';
 import { plus12heures } from '../util';
+import { from, of, switchMap, tap } from 'rxjs';
 
 export enum NOTIF_ID {
   MANQUE_ALCOOL,
@@ -24,7 +25,7 @@ export class NotificationService {
     LocalNotifications.requestPermissions().then((r) => console.log('permissions', r));
     LocalNotifications.removeAllListeners();
     LocalNotifications.addListener('localNotificationActionPerformed', (action) => {
-      this.removeNotif(action.notification.id);
+      this.removeNotif(action.notification.id)
     });
   }
 
@@ -32,9 +33,6 @@ export class NotificationService {
     if (environment.modeBorne || !perso) {
       return;
     }
-
-    this.cancelPendingNotifs();
-    this.removeDeliveredNotifs();
 
     const data: LocalNotificationSchema[] = [];
     if (perso.alcool.active && !!perso.alcool.dernierePrise) {
@@ -73,7 +71,7 @@ export class NotificationService {
       );
     }
 
-    this.sendNotif(data);
+    this.clearAndSend(data);
   }
 
   private creerNotifManque(
@@ -82,7 +80,9 @@ export class NotificationService {
     momentPrise: Date,
     id: NOTIF_ID,
   ): LocalNotificationSchema {
-    const momentManque = plus12heures(momentPrise);
+    const momentManque = environment.overideDelayNotif
+      ? new Date(new Date().getTime() + environment.overideDelayNotif * 1000)
+      : plus12heures(momentPrise);
     const schedule: Schedule = {
       at: momentManque,
       allowWhileIdle: false,
@@ -93,36 +93,41 @@ export class NotificationService {
       body: `Vous êtes en manque d'${nomAddiction} !`,
       schedule: schedule,
       largeIcon: 'icon',
+      sound: 'tut_tut.wav',
     };
+  }
+
+  private clearAndSend(notifs: LocalNotificationSchema[]) {
+    this.cancelPendingNotifs().pipe(
+      switchMap(() => this.removeDeliveredNotifs()),
+      switchMap(() => this.sendNotif(notifs))
+    ).subscribe();
   }
 
   private sendNotif(notifs: LocalNotificationSchema[]) {
     const options: ScheduleOptions = {
       notifications: notifs,
     };
-    try {
-      LocalNotifications.schedule(options).then((a) =>
-        console.log(`${a.notifications.length} notifications envoyées`),
-      );
-    } catch (e) {
-      console.error(e);
-    }
+
+    return from(LocalNotifications.schedule(options)).pipe(
+      tap((r) => console.log(`${r.notifications.length} notifications envoyées`)),
+    );
   }
 
   private cancelPendingNotifs() {
-    LocalNotifications.getPending().then((pending) => {
-      if (pending.notifications.length === 0) {
-        return;
-      }
-      const cancelOptions: CancelOptions = {
-        notifications: pending.notifications,
-      };
-      try {
-        LocalNotifications.cancel(cancelOptions).then(() => 'notifs pending annulées');
-      } catch (e) {
-        console.error(e);
-      }
-    });
+    return from(LocalNotifications.getPending()).pipe(
+      switchMap((pending) => {
+        if (pending.notifications.length === 0) {
+          return of(null);
+        }
+        const cancelOptions: CancelOptions = {
+          notifications: pending.notifications,
+        };
+        return from(LocalNotifications.cancel(cancelOptions)).pipe(
+          tap(() => console.log('notifs pending annulées')),
+        );
+      }),
+    );
   }
 
   private removeNotif(id: number) {
@@ -132,8 +137,8 @@ export class NotificationService {
   }
 
   public removeDeliveredNotifs() {
-    LocalNotifications.removeAllDeliveredNotifications().then((r) =>
-      console.log('removeAllDeliveredNotifications', r),
+    return from(LocalNotifications.removeAllDeliveredNotifications()).pipe(
+      tap((r) => console.log('removeAllDeliveredNotifications', r)),
     );
   }
 }
