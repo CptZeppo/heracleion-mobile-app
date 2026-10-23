@@ -1,27 +1,32 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { PersonnageService } from './services/personnageService';
-import { getDonneesDeTest } from './donneesDeTest/DonneesDeTests';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
+import { SessionService } from './services/sessionService';
+import { NotificationService } from './services/notificationService';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
   template: ` <router-outlet /> `,
   imports: [RouterOutlet, MatCardModule, MatButtonModule],
 })
-export class App implements OnInit {
+export class App {
   private readonly _personnageService = inject(PersonnageService);
 
-  ngOnInit() {
-    this._personnageService.synchroniser()
-  }
-
   constructor() {
+    if (!environment.prod) {
+      this._personnageService.clearCache();
+      this._personnageService.synchroniser();
+    }
+
     const iconRegistry = inject(MatIconRegistry);
     const sanitizer = inject(DomSanitizer);
+    inject(NotificationService).init();
+    inject(SessionService).init();
 
     iconRegistry.addSvgIconResolver((name) =>
       sanitizer.bypassSecurityTrustResourceUrl(`/icons/${name}.svg`),
