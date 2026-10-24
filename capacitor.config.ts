@@ -4,10 +4,6 @@ const config: CapacitorConfig = {
   appId: 'fr.mocera',
   appName: 'heracleion-pda',
   webDir: 'dist/heracleion-pda/browser',
-  server: {
-    url: 'http://192.168.1.14:4200',
-    cleartext: true,
-  },
   plugins: {
     LocalNotifications: {
       iconColor: '#111111',

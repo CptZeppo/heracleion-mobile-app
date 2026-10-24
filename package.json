@@ -4,15 +4,16 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build --configuration production",
+    "build-dev": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "run_android_detach": "npx cap run android --live-reload --port 4200",
+    "run_front_detach": "ng serve --host 192.168.1.14",
+    "build_apk_prod": "npm run build && npx cap sync && npm run build_assets && npm run gradle_build_android",
+    "build_apk_dev": "npm run build-dev && npx cap sync && npm run build_assets && npm run gradle_build_android",
     "build_assets": "npx @capacitor/assets generate --iconBackgroundColor #111111 --iconBackgroundColorDark #111111 --splashBackgroundColor #111111 --splashBackgroundColorDark #111111",
-    "build_android": "ng build && npx cap sync && npm run build_assets && npx cap build android",
-    "build_android_debug": "ng build && npx cap sync && npx capacitor-assets generate && npx cap run android",
-    "build_then_android": "ng build && npx cap sync && npx cap run android -l",
-    "run_android_debug": "npx cap run android --live-reload --port 4200",
-    "run_front_detach": "ng serve --host 192.168.1.14"
+    "gradle_build_android": "cd android && gradlew app:build"
   },
   "private": true,
   "packageManager": "npm@10.9.8",

@@ -80,7 +80,7 @@ export class NotificationService {
     momentPrise: Date,
     id: NOTIF_ID,
   ): LocalNotificationSchema {
-    const momentManque = environment.overideDelayNotif
+    const momentManque = !!environment.overideDelayNotif
       ? new Date(new Date().getTime() + environment.overideDelayNotif * 1000)
       : plus12heures(momentPrise);
     const schedule: Schedule = {
