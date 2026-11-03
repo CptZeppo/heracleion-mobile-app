@@ -24,7 +24,7 @@ export class PersonnageService {
   }
 
   public update(personnage: Personnage) {
-    this.findByIdentifiant(personnage.identifiant)
+    this.findByIdentifiant(personnage.identifiantJoueur)
       .pipe(
         map((local) => {
           if (local === null || this.doitEtreMisAJourEnLocal(personnage, local)) {
@@ -44,14 +44,14 @@ export class PersonnageService {
   public save(personnage: Personnage) {
     personnage.dateMAJ = new Date();
     Preferences.set({
-      key: personnage.identifiant.toLocaleLowerCase(),
+      key: personnage.identifiantJoueur.toLocaleLowerCase(),
       value: JSON.stringify(personnage),
     });
     if (this.horsLigne()) {
-      this.aEnvoyerAuServer.update((map) => map.set(personnage.identifiant, personnage));
+      this.aEnvoyerAuServer.update((map) => map.set(personnage.identifiantJoueur, personnage));
     } else {
       this.aEnvoyerAuServer.update((map) => {
-        map.delete(personnage.identifiant);
+        map.delete(personnage.identifiantJoueur);
         return map;
       });
     }

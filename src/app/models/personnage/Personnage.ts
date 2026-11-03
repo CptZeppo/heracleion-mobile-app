@@ -1,19 +1,16 @@
 import { PersonnageAddiction } from './PersonnageAddiction';
+import { PersonnageClasse } from './PersonnageClasse';
 
 export interface Personnage {
-  identifiant: string;
+  identifiantJoueur: string;
   nom: string;
   type: TypePerso;
   famille: Famille;
-  archetype: Archetype;
-  alcool: PersonnageAddiction;
-  drogue: PersonnageAddiction;
-  jeuArgent: PersonnageAddiction;
-  sexe: PersonnageAddiction;
+  addictions: PersonnageAddiction[];
+  classes: PersonnageClasse[];
   dateMAJ: Date;
 }
 
 export type Famille =
   'Karchenko' | 'Lancaster' | 'Maguyuk' | 'Reisenbach' | 'Scarlese' | 'Indépendant';
-export type Archetype = 'Administrateur' | 'Chercheur' | 'Soldat' | 'Artisan' | 'Ingénieur';
-export type TypePerso = 'Humain' | 'IA';
+export type TypePerso = 'HUMAIN' | 'IA';

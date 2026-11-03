@@ -44,32 +44,32 @@ export class Consommation {
     let substance;
     let texte;
     switch (nom) {
-      case 'Alcool':
-      case 'Drogue': {
+      case 'ALCOOL':
+      case 'DROGUE': {
         texte = `prise d'une dose`;
         break;
       }
-      case "Jeu d'Argent":
-      case 'Sexe': {
+      case "JEUX_ARGENT":
+      case 'SEXE': {
         texte = `participation a une`;
         break;
       }
     }
 
     switch (nom) {
-      case 'Alcool': {
+      case 'ALCOOL': {
         substance = 'alcool';
         break;
       }
-      case 'Drogue': {
+      case 'DROGUE': {
         substance = 'drogue';
         break;
       }
-      case "Jeu d'Argent": {
+      case 'JEUX_ARGENT': {
         substance = 'partie';
         break;
       }
-      case 'Sexe': {
+      case 'SEXE': {
         substance = 'passe';
         break;
       }

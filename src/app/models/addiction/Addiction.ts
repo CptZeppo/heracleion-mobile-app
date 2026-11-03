@@ -2,7 +2,7 @@ import { Signal, WritableSignal } from '@angular/core';
 import { EffetAddiction } from './EffetAddiction';
 
 export interface Addiction {
-  nom: TypeAddiction;
+  type: TypeAddiction;
   active: boolean;
   momentDernierePrise: Date | null;
   timer: WritableSignal<number>;
@@ -12,4 +12,4 @@ export interface Addiction {
   nbManquePrecedent: number;
 }
 
-export type TypeAddiction = 'Alcool' | 'Drogue' | "Jeu d'Argent" | 'Sexe';
+export type TypeAddiction = 'ALCOOL' | 'DROGUE' | "JEUX_ARGENT" | 'SEXE';

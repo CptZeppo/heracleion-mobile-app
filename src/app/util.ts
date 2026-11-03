@@ -6,16 +6,16 @@ export function plus12heures(date: Date) {
 
 export function getArticleAddiction(addiction: TypeAddiction, contracte?: boolean) {
   switch (addiction) {
-    case 'Alcool': {
+    case 'ALCOOL': {
       return contracte ? `d'` : `l'`;
     }
-    case 'Drogue': {
+    case 'DROGUE': {
       return contracte ? `de` : `la `;
     }
-    case "Jeu d'Argent": {
+    case "JEUX_ARGENT": {
       return contracte ? `de` : `aux `;
     }
-    case 'Sexe': {
+    case 'SEXE': {
       return contracte ? `de` : `au `;
     }
   }
@@ -23,16 +23,16 @@ export function getArticleAddiction(addiction: TypeAddiction, contracte?: boolea
 
 export function getNomAddiction(addiction: TypeAddiction) {
   switch (addiction) {
-    case 'Alcool': {
+    case 'ALCOOL': {
       return 'alcool';
     }
-    case 'Drogue': {
+    case 'DROGUE': {
       return 'drogue';
     }
-    case "Jeu d'Argent": {
+    case "JEUX_ARGENT": {
       return "jeux d'argent";
     }
-    case 'Sexe': {
+    case 'SEXE': {
       return 'sex';
     }
   }

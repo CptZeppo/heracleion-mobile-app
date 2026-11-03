@@ -29,12 +29,7 @@ export class AddictionService {
     if (!perso) {
       return [];
     }
-    return [
-      this.creerAddiction('Alcool', perso.alcool),
-      this.creerAddiction('Drogue', perso.drogue),
-      this.creerAddiction("Jeu d'Argent", perso.jeuArgent),
-      this.creerAddiction('Sexe', perso.sexe),
-    ];
+    return perso.addictions.map((a) => this.creerAddiction(a));
   });
 
   constructor() {
@@ -51,15 +46,15 @@ export class AddictionService {
     });
   }
 
-  private creerAddiction(nom: TypeAddiction, persoAddiction: PersonnageAddiction) {
-    const etats = this.getEtats(nom);
+  private creerAddiction(persoAddiction: PersonnageAddiction) {
+    const etats = this.getEtats(persoAddiction.type);
     const tempsTimer = this.calculerTimerManque(persoAddiction.dernierePrise);
     const signalTime = signal<number>(tempsTimer);
     const signalDose = signal<number>(persoAddiction.doses);
     const signalManque = computed(() => this.getEtatManque(signalTime()));
 
     return {
-      nom: nom,
+      type: persoAddiction.type,
       active: persoAddiction.active,
       momentDernierePrise: persoAddiction.dernierePrise,
       timer: signalTime,
@@ -74,14 +69,14 @@ export class AddictionService {
 
   private getEtats(nom: TypeAddiction): EtatsAddiction {
     switch (nom) {
-      case 'Alcool':
-      case 'Drogue': {
+      case 'ALCOOL':
+      case 'DROGUE': {
         return EFFETS_DROGUES_ALCOOLS;
       }
-      case "Jeu d'Argent": {
+      case 'JEUX_ARGENT': {
         return EFFETS_JEUX_ARGENT;
       }
-      case 'Sexe': {
+      case 'SEXE': {
         return EFFETS_PASSES;
       }
     }
@@ -143,7 +138,7 @@ export class AddictionService {
       return;
     }
 
-    if (perso.type === 'IA' && addiction.nom === 'Drogue') {
+    if (perso.type === 'IA' && addiction.type === 'DROGUE') {
       this._dialog.open(DialogConfirmation, {
         data: { corps: "Cela n'a aucun effet" },
       });
@@ -151,6 +146,7 @@ export class AddictionService {
     }
 
     const newPersoAddiction: PersonnageAddiction = {
+      type: addiction.type,
       active: addiction.active,
       dernierePrise: new Date(),
       doses: addiction.doses(),
@@ -172,28 +168,17 @@ export class AddictionService {
       newPersoAddiction.active = true;
     }
 
-    switch (addiction.nom) {
-      case 'Alcool': {
-        perso.alcool = newPersoAddiction;
-        break;
+    perso.addictions = perso.addictions.map(a => {
+      if(a.type === newPersoAddiction.type) {
+        return newPersoAddiction;
       }
-      case 'Drogue': {
-        perso.drogue = newPersoAddiction;
-        break;
-      }
-      case "Jeu d'Argent": {
-        perso.jeuArgent = newPersoAddiction;
-        break;
-      }
-      case 'Sexe': {
-        perso.sexe = newPersoAddiction;
-        break;
-      }
-    }
+      return a;
+    })
+
     this._sessionService.update(perso);
     if (nouvelleAddiction) {
       this._dialog.open(DialogConfirmation, {
-        data: { corps: this.getTexteNouvelleAddiction(addiction.nom), annuler: 'Annuler' },
+        data: { corps: this.getTexteNouvelleAddiction(addiction.type), annuler: 'Annuler' },
       });
     }
   }
