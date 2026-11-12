@@ -1,30 +1,33 @@
-import { Service, signal } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
-import { Personnage} from '../models/personnage/Personnage';
-import { from, map, Observable } from 'rxjs';
+import { Personnage } from '../models/personnage/Personnage';
+import { filter, from, map, mergeAll, mergeMap, Observable, switchMap, tap, toArray } from 'rxjs';
+import { DataProvider } from './dataProvider';
 import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
-import { getDonneesDeTest } from '../donneesDeTest/DonneesDeTests';
 
 @Service()
 export class PersonnageService {
-  readonly horsLigne = signal<boolean>(false);
-  readonly aEnvoyerAuServer = signal<Map<string, Personnage>>(new Map<string, Personnage>());
+  readonly dataProvider = inject(DataProvider);
 
   public synchroniser() {
-    const data = getDonneesDeTest(); //TODO replacer par la récupération des infos du backend
-    this.changer(data);
+    return from(Preferences.keys()).pipe(
+      map((k) => k.keys),
+      mergeAll(),
+      mergeMap((k) => this.loadFromCache(k)),
+      filter(Boolean),
+      toArray(),
+      switchMap((persos) => this.dataProvider.synchro(persos)),
+      mergeAll(),
+      tap((perso) => this.save(perso)),
+    );
   }
 
   public clearCache() {
-    Preferences.clear().then(() => console.log("cache vidé"));
-  }
-
-  public changer(personnages: Personnage[]) {
-    personnages.forEach((perso) => this.update(perso));
+    Preferences.clear().then(() => console.log('cache vidé'));
   }
 
   public update(personnage: Personnage) {
-    this.findByIdentifiant(personnage.identifiantJoueur)
+    this.loadFromCache(personnage.identifiantJoueur)
       .pipe(
         map((local) => {
           if (local === null || this.doitEtreMisAJourEnLocal(personnage, local)) {
@@ -47,17 +50,9 @@ export class PersonnageService {
       key: personnage.identifiantJoueur.toLocaleLowerCase(),
       value: JSON.stringify(personnage),
     });
-    if (this.horsLigne()) {
-      this.aEnvoyerAuServer.update((map) => map.set(personnage.identifiantJoueur, personnage));
-    } else {
-      this.aEnvoyerAuServer.update((map) => {
-        map.delete(personnage.identifiantJoueur);
-        return map;
-      });
-    }
   }
 
-  public findByIdentifiant(identifiant: string): Observable<Personnage | null> {
+  public loadFromCache(identifiant: string): Observable<Personnage | null> {
     return from(Preferences.get({ key: identifiant.toLocaleLowerCase() })).pipe(
       map((ret) => ret.value ?? null),
       map((value) => this.deserialiserPersonnage(value)),
@@ -69,10 +64,7 @@ export class PersonnageService {
       return null;
     }
     const perso = JSON.parse(json) as Personnage;
-    perso.alcool = this.deserialiserPersonnageAddiction(perso.alcool);
-    perso.drogue = this.deserialiserPersonnageAddiction(perso.drogue);
-    perso.jeuArgent = this.deserialiserPersonnageAddiction(perso.jeuArgent);
-    perso.sexe = this.deserialiserPersonnageAddiction(perso.sexe);
+    perso.addictions.forEach(this.deserialiserPersonnageAddiction);
     perso.dateMAJ = new Date(perso.dateMAJ);
     return perso;
   }

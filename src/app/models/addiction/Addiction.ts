@@ -3,6 +3,7 @@ import { EffetAddiction } from './EffetAddiction';
 
 export interface Addiction {
   type: TypeAddiction;
+  nom: String;
   active: boolean;
   momentDernierePrise: Date | null;
   timer: WritableSignal<number>;

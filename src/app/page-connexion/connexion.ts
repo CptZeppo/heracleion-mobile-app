@@ -83,7 +83,6 @@ export class Connexion {
   }
 
   private connecteJoueur(identifiant: string) {
-    console.log(identifiant);
     this.sessionService.connexion(identifiant).subscribe((p) => {
       if (p) {
         this._router.navigate(['/accueil']);

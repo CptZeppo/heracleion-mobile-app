@@ -4,4 +4,5 @@ export const environment = {
   modeBorne: false,
   tempsMaxPauseAvantDecoEnSecondes: 30,
   overideDelayNotif: 0,
+  backendUrl: 'localhost:8080',
 };

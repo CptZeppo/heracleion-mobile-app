@@ -9,7 +9,7 @@ import {
 import { LocalNotificationSchema } from '@capacitor/local-notifications/dist/esm/definitions';
 import { TypeAddiction } from '../models/addiction/Addiction';
 import { Personnage } from '../models/personnage/Personnage';
-import { plus12heures } from '../util';
+import { getNomAddiction, plus12heures } from '../util';
 import { from, of, switchMap, tap } from 'rxjs';
 
 export enum NOTIF_ID {
@@ -25,7 +25,7 @@ export class NotificationService {
     LocalNotifications.requestPermissions().then((r) => console.log('permissions', r));
     LocalNotifications.removeAllListeners();
     LocalNotifications.addListener('localNotificationActionPerformed', (action) => {
-      this.removeNotif(action.notification.id)
+      this.removeNotif(action.notification.id);
     });
   }
 
@@ -35,50 +35,20 @@ export class NotificationService {
     }
 
     const data: LocalNotificationSchema[] = [];
-    if (perso.alcool.active && !!perso.alcool.dernierePrise) {
-      data.push(
-        this.creerNotifManque(
-          perso.nom,
-          'Alcool',
-          perso.alcool.dernierePrise,
-          NOTIF_ID.MANQUE_ALCOOL,
-        ),
-      );
-    }
-    if (perso.drogue.active && !!perso.drogue.dernierePrise) {
-      data.push(
-        this.creerNotifManque(
-          perso.nom,
-          'Drogue',
-          perso.drogue.dernierePrise,
-          NOTIF_ID.MANQUE_DROGUE,
-        ),
-      );
-    }
-    if (perso.jeuArgent.active && !!perso.jeuArgent.dernierePrise) {
-      data.push(
-        this.creerNotifManque(
-          perso.nom,
-          "Jeu d'Argent",
-          perso.jeuArgent.dernierePrise,
-          NOTIF_ID.MANQUE_JEU_ARGENT,
-        ),
-      );
-    }
-    if (perso.sexe.active && !!perso.sexe.dernierePrise) {
-      data.push(
-        this.creerNotifManque(perso.nom, 'Sexe', perso.sexe.dernierePrise, NOTIF_ID.MANQUE_SEX),
-      );
-    }
+    perso.addictions
+      .forEach((addiction) => {
+        if(addiction.active && !!addiction.dernierePrise) {
+          data.push(this.creerNotifManque(perso.nom, addiction.type, addiction.dernierePrise));
+        }
+      });
 
     this.clearAndSend(data);
   }
 
   private creerNotifManque(
     nomPerso: string,
-    nomAddiction: TypeAddiction,
+    typeAddiction: TypeAddiction,
     momentPrise: Date,
-    id: NOTIF_ID,
   ): LocalNotificationSchema {
     const momentManque = !!environment.overideDelayNotif
       ? new Date(new Date().getTime() + environment.overideDelayNotif * 1000)
@@ -87,10 +57,11 @@ export class NotificationService {
       at: momentManque,
       allowWhileIdle: false,
     };
+    const id = this.getIdManque(typeAddiction);
     return {
       id: 10902160 + id,
       title: nomPerso,
-      body: `Vous êtes en manque d'${nomAddiction} !`,
+      body: `Vous êtes en manque d'${getNomAddiction(typeAddiction)} !`,
       schedule: schedule,
       largeIcon: 'icon',
       sound: 'tut_tut.wav',
@@ -98,10 +69,12 @@ export class NotificationService {
   }
 
   private clearAndSend(notifs: LocalNotificationSchema[]) {
-    this.cancelPendingNotifs().pipe(
-      switchMap(() => this.removeDeliveredNotifs()),
-      switchMap(() => this.sendNotif(notifs))
-    ).subscribe();
+    this.cancelPendingNotifs()
+      .pipe(
+        switchMap(() => this.removeDeliveredNotifs()),
+        switchMap(() => this.sendNotif(notifs)),
+      )
+      .subscribe();
   }
 
   private sendNotif(notifs: LocalNotificationSchema[]) {
@@ -140,5 +113,22 @@ export class NotificationService {
     return from(LocalNotifications.removeAllDeliveredNotifications()).pipe(
       tap((r) => console.log('removeAllDeliveredNotifications', r)),
     );
+  }
+
+  private getIdManque(addiction: TypeAddiction) {
+    switch (addiction) {
+      case 'ALCOOL': {
+        return NOTIF_ID.MANQUE_ALCOOL;
+      }
+      case 'DROGUE': {
+        return NOTIF_ID.MANQUE_DROGUE;
+      }
+      case 'JEUX_ARGENT': {
+        return NOTIF_ID.MANQUE_JEU_ARGENT;
+      }
+      case 'SEXE': {
+        return NOTIF_ID.MANQUE_SEX;
+      }
+    }
   }
 }

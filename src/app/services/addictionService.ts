@@ -54,6 +54,7 @@ export class AddictionService {
     const signalManque = computed(() => this.getEtatManque(signalTime()));
 
     return {
+      nom: getNomAddiction(persoAddiction.type),
       type: persoAddiction.type,
       active: persoAddiction.active,
       momentDernierePrise: persoAddiction.dernierePrise,

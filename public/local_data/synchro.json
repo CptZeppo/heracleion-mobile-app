@@ -1,0 +1,323 @@
+{
+  "_embedded": {
+    "personnages": [
+      {
+        "addictions": [
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 0,
+            "nbManquePrecedent": 0,
+            "type": "DROGUE"
+          }
+        ],
+        "classes": [
+          {
+            "archetype": "ADMINISTRATEUR",
+            "competences": [
+              {
+                "nom": "Richesse",
+                "effet": "Permet de commencer la partie avec des crédits supplémentaires suivant le rang."
+              },
+              {
+                "nom": "Étudiant",
+                "effet": "L’Étudiant a passé du temps à chauffer les bancs de la fac. En plus de la langue\ncommune et de la langue de sa famille, il connaît une langue supplémentaire\nd'une autre famille.(Les Indépendants connaissent donc 2 langues\nsupplémentaires en plus de la langue commune)."
+              },
+              {
+                "nom": "Diplômé",
+                "effet": "Le Diplômé est fraîchement sorti des partiels. Il a le droit d'écrire et d'officialiser\n(par sa signature) des contrats (cf. Annexe Administrateur) entre deux ou plusieurs\nparties. Casser ces contrats expose à des conséquences. Il a également appris\nune langue supplémentaire."
+              }
+            ],
+            "rang": 2,
+            "type": "JURISTE"
+          }
+        ],
+        "dateMAJ": "2026-09-19T16:25:32.947569",
+        "famille": "Karchenko",
+        "identifiantJoueur": "idHumain1",
+        "nom": "humain 1",
+        "type": "Humain"
+      },
+      {
+        "addictions": [
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 0,
+            "nbManquePrecedent": 0,
+            "type": "ALCOOL"
+          }
+        ],
+        "classes": [],
+        "dateMAJ": "2026-09-19T16:25:33.029943",
+        "famille": "Lancaster",
+        "identifiantJoueur": "idIA1",
+        "nom": "IA 1",
+        "type": "IA"
+      },
+      {
+        "addictions": [
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 0,
+            "nbManquePrecedent": 0,
+            "type": "JEUX_ARGENT"
+          }
+        ],
+        "classes": [
+          {
+            "archetype": "ADMINISTRATEUR",
+            "competences": [
+              {
+                "nom": "Richesse",
+                "effet": "Permet de commencer la partie avec des crédits supplémentaires suivant le rang."
+              },
+              {
+                "nom": "Mule",
+                "effet": "La Mule est le petit nouveau de la bande. Il reçoit en début de jeu 2 ressources\nde craft (simple) et a un accès de niveau 1 aux convois de marchandises."
+              },
+              {
+                "nom": "Dealer",
+                "effet": "Le Dealer sait dissimuler ses intentions et son stock. En début de jeu il reçoit un sac\n(poche secrète) qui peut contenir 5 ressources de craft. Ces ressources ne sont ni\nvolables, ni récupérables même si le personnage est inconscient. Il a accès au\nniveau 2 des convois."
+              }
+            ],
+            "rang": 2,
+            "type": "COMMERCIAL"
+          },
+          {
+            "archetype": "CHERCHEUR",
+            "competences": [
+              {
+                "nom": "Analyse Biologique",
+                "effet": "Permet d'obtenir des informations sur des objets de type Organique."
+              },
+              {
+                "nom": "Interne",
+                "effet": "L’Interne peut arrêter des saignements, prévenir l’infection des plaies et peut\nstabiliser un patient humain tombé à 0 PV.\nTant que l’Interne est au chevet du patient, celui-ci ne peut pas mourir."
+              },
+              {
+                "nom": "Docteur",
+                "effet": "Le Docteur traite les blessures et les maladies, suture les plaies, injecte des\nproduits pharmaceutiques, etc.\nIl peut soigner 1 PV en 5 minutes de soins légers, par personne."
+              }
+            ],
+            "rang": 2,
+            "type": "MEDECIN"
+          },
+          {
+            "archetype": "CHERCHEUR",
+            "competences": [
+              {
+                "nom": "Analyse Électronique",
+                "effet": "Permet d'obtenir des informations sur des objets de type Hardware."
+              },
+              {
+                "nom": "Noob",
+                "effet": "Le Noob commence doucement à se faire un nom sur la toile.\nIl peut se connecter au réseau depuis un point d’accès et\nlancer une run sur un site."
+              }
+            ],
+            "rang": 1,
+            "type": "HACKER"
+          }
+        ],
+        "dateMAJ": "2026-09-19T16:25:33.033931",
+        "famille": "Maguyuk",
+        "identifiantJoueur": "idHumain2",
+        "nom": "humain 2",
+        "type": "Humain"
+      },
+      {
+        "addictions": [
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 0,
+            "nbManquePrecedent": 0,
+            "type": "SEXE"
+          }
+        ],
+        "classes": [
+          {
+            "archetype": "SOLDAT",
+            "competences": [
+              {
+                "nom": "Robuste",
+                "effet": "Le joueur possède 1 point de vie supplémentaire."
+              },
+              {
+                "nom": "Bourrin",
+                "effet": "Le Bourrin a appris les rudiments du combat sans arme et sait se défendre.\nIl possède un bonus de +1 dégât en pugilat."
+              },
+              {
+                "nom": "Gros Bill",
+                "effet": "Le Gros Bill ne fait pas dans la finesse.\nIl peut choisir soit de pouvoir utiliser des armes longues (>110 cm) soit de pouvoir\nporter des armures lourdes (casque CRS, kevlar, ...) et boucliers."
+              }
+            ],
+            "rang": 2,
+            "type": "INFANTERIE"
+          },
+          {
+            "archetype": "SOLDAT",
+            "competences": [
+              {
+                "nom": "Robuste",
+                "effet": "Le joueur possède 1 point de vie supplémentaire."
+              },
+              {
+                "nom": "Apprentireur",
+                "effet": "L’Apprentireur connaît parfaitement les armes à feu légères.\nIl a une arme à distance légère chouchoute qui lui donne +1 de dégât.\nCette arme possède un chargeur de 10 munitions chouchoutes que lui seul peut\nutiliser (fléchettes nerf blanches marquées, non volables)."
+              }
+            ],
+            "rang": 1,
+            "type": "TACTICIEN"
+          },
+          {
+            "archetype": "ARTISAN",
+            "competences": [
+              {
+                "nom": "Petites mains",
+                "effet": "Vous possédez une équipe technique capable de récolter à votre place."
+              },
+              {
+                "nom": "Serveur",
+                "effet": "Le Serveur commence dans le métier et doit encore faire ses preuves.\nEn perdant 1 PV pour une durée de dix minutes, vous pouvez\nidentifier un liquide ou identifier l’effet d’un alcool."
+              }
+            ],
+            "rang": 1,
+            "type": "DISTILLATION"
+          }
+        ],
+        "dateMAJ": "2026-09-19T16:25:33.03593",
+        "famille": "Independant",
+        "identifiantJoueur": "idIA2",
+        "nom": "IA 2",
+        "type": "IA"
+      },
+      {
+        "addictions": [
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 0,
+            "nbManquePrecedent": 0,
+            "type": "ALCOOL"
+          },
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 0,
+            "nbManquePrecedent": 1,
+            "type": "DROGUE"
+          },
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 0,
+            "nbManquePrecedent": 0,
+            "type": "JEUX_ARGENT"
+          },
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 0,
+            "nbManquePrecedent": 0,
+            "type": "SEXE"
+          }
+        ],
+        "classes": [
+          {
+            "archetype": "ARTISAN",
+            "competences": [
+              {
+                "nom": "Petites mains",
+                "effet": "Vous possédez une équipe technique capable de récolter à votre place."
+              },
+              {
+                "nom": "Étudiant",
+                "effet": "L’Étudiant est le larbin du labo et a encore beaucoup à apprendre.\nEn perdant 1 PV pour une durée de dix minutes,\nvous pouvez identifier une substance ou un effet chimique."
+              },
+              {
+                "nom": "Assistant",
+                "effet": "L’Assistant sait réparer les pots cassés.\nLors d’un craft, vous pourrez récupérer une ressource simple utilisée.\nCette compétence n’est utilisable qu’une fois par demi-journée."
+              }
+            ],
+            "rang": 2,
+            "type": "CHIMIE"
+          }
+        ],
+        "dateMAJ": "2026-09-19T16:25:33.039935",
+        "famille": "Karchenko",
+        "identifiantJoueur": "tous",
+        "nom": "Toutes les addictions",
+        "type": "Humain"
+      },
+      {
+        "addictions": [
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 4,
+            "nbManquePrecedent": 2,
+            "type": "ALCOOL"
+          }
+        ],
+        "classes": [
+          {
+            "archetype": "INGENIEUR",
+            "competences": [
+              {
+                "nom": "Petites mains",
+                "effet": "Vous possédez une équipe technique capable de récolter à votre place."
+              },
+              {
+                "nom": "Bricoleur",
+                "effet": "Le Bricoleur sait à peu près se servir d'un tournevis et d'un fer à souder.\nAprès 5 min de roleplay, vous pouvez poser un autocollant “Saboté” sur\nune arme ou un équipement non-cybernétique.\nCette compétence n’est utilisable qu’une fois par demi-journée."
+              },
+              {
+                "nom": "Mécano",
+                "effet": "Le Mécano n'a pas peur de plonger ses mains dans le cambouis.\nLors d’un craft, vous pourrez récupérer une ressource simple.\nCette compétence n’est utilisable qu’une fois par demi-journée.\nVous êtes aussi capable de réparer un objet ayant le trait “Léger”."
+              }
+            ],
+            "rang": 2,
+            "type": "MECANICIEN"
+          },
+          {
+            "archetype": "INGENIEUR",
+            "competences": [
+              {
+                "nom": "Petites mains",
+                "effet": "Vous possédez une équipe technique capable de récolter à votre place."
+              },
+              {
+                "nom": "Soudeur",
+                "effet": "Le Soudeur sait redresser la tôle, reconnecter les fils et poncer les plaques. Il\npeut soigner une IA d’1 PV en 5 min, par IA. Il peut également réactiver une IA\ninstantanément, au lieu d’attendre la fin des 2 minutes de désactivation par arme\nélectrique."
+              },
+              {
+                "nom": "Ferrailleur",
+                "effet": "Le Ferrailleur est le vautour de la bande.\nIl est capable de récupérer les ressources électroniques d'une IA tombée à 0 PV.\nIl peut également stabiliser l’IA tombée à 0 PV."
+              }
+            ],
+            "rang": 2,
+            "type": "ROBOTICIEN"
+          }
+        ],
+        "dateMAJ": "2026-09-19T16:25:33.042921",
+        "famille": "Karchenko",
+        "identifiantJoueur": "letal",
+        "nom": "Toutes les addictions",
+        "type": "Humain"
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "http://localhost:8081/api/personnages"
+    },
+    "profile": {
+      "href": "http://localhost:8081/api/profile/personnages"
+    },
+    "search": {
+      "href": "http://localhost:8081/api/personnages/search"
+    }
+  }
+}

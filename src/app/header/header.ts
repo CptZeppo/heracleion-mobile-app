@@ -45,7 +45,6 @@ export class Header {
   readonly titre = input<string>('');
   readonly isHome = computed(() => {
     const url = this.url();
-    console.log(url);
     return (
       !url ||
       url.length === 0 ||

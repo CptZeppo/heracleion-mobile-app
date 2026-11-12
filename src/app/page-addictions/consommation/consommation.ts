@@ -30,7 +30,7 @@ export class Consommation {
 
     this._dialog
       .open(DialogConfirmation, {
-        data: { corps: this.getTexteConfirmation(addiction.nom), annuler: 'Annuler' },
+        data: { corps: this.getTexteConfirmation(addiction.type), annuler: 'Annuler' },
       })
       .afterClosed()
       .subscribe((result) => {
@@ -82,13 +82,13 @@ export class Consommation {
     if (!addiction) {
       return '';
     }
-    switch (addiction.nom) {
-      case 'Alcool':
-      case 'Drogue': {
+    switch (addiction.type) {
+      case 'ALCOOL':
+      case 'DROGUE': {
         return 'Consommation';
       }
-      case "Jeu d'Argent":
-      case 'Sexe': {
+      case 'JEUX_ARGENT':
+      case 'SEXE': {
         return 'Prestation';
       }
     }
@@ -111,15 +111,15 @@ export class Consommation {
       ordinal = `${dose}ème`;
     }
 
-    switch (addiction.nom) {
-      case 'Alcool':
-      case 'Drogue': {
+    switch (addiction.type) {
+      case 'ALCOOL':
+      case 'DROGUE': {
         return `${ordinal} dose`;
       }
-      case "Jeu d'Argent": {
+      case 'JEUX_ARGENT': {
         return `${ordinal} partie`;
       }
-      case 'Sexe': {
+      case 'SEXE': {
         return `${ordinal} passe`;
       }
     }

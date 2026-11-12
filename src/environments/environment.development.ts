@@ -4,4 +4,5 @@ export const environment = {
   modeBorne: false,
   tempsMaxPauseAvantDecoEnSecondes: 10,
   overideDelayNotif: 3,
+  backendUrl: null,
 };
