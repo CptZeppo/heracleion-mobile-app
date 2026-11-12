@@ -17,4 +17,12 @@ export class Accueil {
   protected toAddictions() {
     this._router.navigate(['/addictions']);
   }
+
+  protected toPersonnage() {
+    this._router.navigate(['/personnage']);
+  }
+
+  protected toArgent() {
+    this._router.navigate(['/argent']);
+  }
 }

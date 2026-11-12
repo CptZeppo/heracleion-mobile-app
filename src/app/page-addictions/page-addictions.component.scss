@@ -2,24 +2,6 @@
   font-family: 'OcrAStd', sans-serif;
 }
 
-mat-card-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 80vw;
-  padding-left: 5vw;
-  padding-right: 5vw;
-}
-
-.addiction {
-  mat-card-title {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-  }
-  padding: 0;
-}
-
 .ok {
   .timer {
     color: var(--mat-sys-tertiary);

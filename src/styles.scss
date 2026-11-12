@@ -67,6 +67,7 @@ button {
 mat-card {
   align-items: center;
   width: 100%;
+  padding: 0;
 }
 
 mat-card-header {
@@ -74,6 +75,8 @@ mat-card-header {
 }
 
 mat-card-title {
+  display: flex;
+  justify-content: space-between;
   width: 100%;
 }
 
@@ -83,12 +86,18 @@ mat-card-subtitle {
   margin-bottom: 16px;
 }
 
-mat-card-content {
-  color: var(--mat-sys-tertiary);
-}
-
 .mat-mdc-card-header-text {
   width: 100%;
+}
+
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 80vw;
+  padding-left: 5vw;
+  padding-right: 5vw;
+  color: var(--mat-sys-tertiary);
 }
 
 form {

@@ -4,6 +4,8 @@ import { PageAddictions } from './page-addictions/page-addictions.component';
 import { estConnecterGuard } from './est-connecter-guard';
 import { Accueil } from './page-accueil/accueil';
 import { deconnexionGuard } from './deconnexion-guard';
+import { PagePersonnage } from './page-personnage/page-personnage';
+import { PageArgent } from './page-argent/page-argent';
 
 export const routes: Routes = [
   {
@@ -19,6 +21,16 @@ export const routes: Routes = [
   {
     path: 'addictions',
     component: PageAddictions,
+    canActivate: [estConnecterGuard],
+  },
+  {
+    path: 'personnage',
+    component: PagePersonnage,
+    canActivate: [estConnecterGuard],
+  },
+  {
+    path: 'argent',
+    component: PageArgent,
     canActivate: [estConnecterGuard],
   },
   { path: '**', redirectTo: '' },
