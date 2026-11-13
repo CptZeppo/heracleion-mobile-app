@@ -66,6 +66,10 @@ export class PersonnageService {
     const perso = JSON.parse(json) as Personnage;
     perso.addictions.forEach(this.deserialiserPersonnageAddiction);
     perso.dateMAJ = new Date(perso.dateMAJ);
+    perso.solde = perso.solde ?? 0;
+    perso.addictions = perso.addictions ?? [];
+    perso.classes = perso.classes ?? [];
+    perso.transactions = perso.transactions ?? [];
     return perso;
   }
 

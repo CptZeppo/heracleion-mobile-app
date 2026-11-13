@@ -3,7 +3,9 @@ import { Personnage } from '../models/personnage/Personnage';
 import { catchError, Observable, of } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { prodider } from './provider-interface';
-import { PersonnagesDto } from './dtos/personnagesDto';
+import { PersonnagesEmbedded } from '../models/personnage/personnagesEmbedded';
+import { Credistick } from '../models/argent/credistick';
+import { environment } from '../../environments/environment';
 
 @Service()
 export class LocalProvider implements prodider {
@@ -17,21 +19,32 @@ export class LocalProvider implements prodider {
         _embedded: {
           personnages: persos,
         },
-      } satisfies PersonnagesDto as PersonnagesDto);
+      } satisfies PersonnagesEmbedded as PersonnagesEmbedded);
     }
-    return this._http.get<PersonnagesDto>(`${this.base}/synchro.json`).pipe(
+    return this._http.get<PersonnagesEmbedded>(`${this.base}/synchro.json`).pipe(
       catchError((e) => {
         console.error(e);
         return of({
           _embedded: {
             personnages: [],
           },
-        } satisfies PersonnagesDto as PersonnagesDto);
+        } satisfies PersonnagesEmbedded as PersonnagesEmbedded);
       }),
     );
   }
 
   findByIdentifiantJoueur(identifiant: string): Observable<Personnage | null> {
+    return of(null);
+  }
+
+  findCredistickByIdentifiant(identifiant: string): Observable<Credistick | null> {
+    if (!environment.prod) {
+      return of({
+        id: '0',
+        solde: 20,
+        transactions: [],
+      } satisfies Credistick as Credistick);
+    }
     return of(null);
   }
 }

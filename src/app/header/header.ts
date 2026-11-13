@@ -33,7 +33,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
         width: 100%;
         justify-content: space-between;
       }
-         `,
+    `,
   ],
 })
 export class Header {

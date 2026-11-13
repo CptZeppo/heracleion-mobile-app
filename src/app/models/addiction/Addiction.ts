@@ -13,4 +13,4 @@ export interface Addiction {
   nbManquePrecedent: number;
 }
 
-export type TypeAddiction = 'ALCOOL' | 'DROGUE' | "JEUX_ARGENT" | 'SEXE';
+export type TypeAddiction = 'ALCOOL' | 'DROGUE' | 'JEUX_ARGENT' | 'SEXE';

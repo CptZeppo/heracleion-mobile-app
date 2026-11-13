@@ -49,7 +49,7 @@ export class Consommation {
         texte = `prise d'une dose`;
         break;
       }
-      case "JEUX_ARGENT":
+      case 'JEUX_ARGENT':
       case 'SEXE': {
         texte = `participation a une`;
         break;

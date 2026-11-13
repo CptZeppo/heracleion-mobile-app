@@ -1,9 +1,12 @@
-import { Personnage } from "../models/personnage/Personnage";
+import { Personnage } from '../models/personnage/Personnage';
 import { Observable } from 'rxjs';
-import { PersonnagesDto } from './dtos/personnagesDto';
+import { PersonnagesEmbedded } from '../models/personnage/personnagesEmbedded';
+import { Credistick } from '../models/argent/credistick';
 
 export interface prodider {
-  getPersonnagesDto(persos: Personnage[]): Observable<PersonnagesDto>;
+  getPersonnagesDto(persos: Personnage[]): Observable<PersonnagesEmbedded>;
 
   findByIdentifiantJoueur(identifiant: string): Observable<Personnage | null>;
+
+  findCredistickByIdentifiant(identifiant: string): Observable<Credistick | null>;
 }

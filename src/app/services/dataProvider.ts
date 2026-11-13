@@ -4,7 +4,8 @@ import { environment } from '../../environments/environment';
 import { DistantProvider } from '../providers/distantProvider';
 import { LocalProvider } from '../providers/localProvider';
 import { catchError, map, Observable, of, tap } from 'rxjs';
-import { PersonnagesDto } from '../providers/dtos/personnagesDto';
+import { PersonnagesEmbedded } from '../models/personnage/personnagesEmbedded';
+import { Credistick } from '../models/argent/credistick';
 
 @Service()
 export class DataProvider {
@@ -26,7 +27,7 @@ export class DataProvider {
           _embedded: {
             personnages: [],
           },
-        } satisfies PersonnagesDto as PersonnagesDto);
+        } satisfies PersonnagesEmbedded as PersonnagesEmbedded);
       }),
       map((dto) => dto._embedded.personnages),
       tap((result) => console.log('received from synchro', result)),
@@ -35,6 +36,15 @@ export class DataProvider {
 
   public findByIdentifiantJoueur(identifiant: string): Observable<Personnage | null> {
     return this.prodider.findByIdentifiantJoueur(identifiant).pipe(
+      catchError((e) => {
+        console.error(e);
+        return of(null);
+      }),
+    );
+  }
+
+  public findCredistickByIdentifiant(identifiant: string): Observable<Credistick | null> {
+    return this.prodider.findCredistickByIdentifiant(identifiant).pipe(
       catchError((e) => {
         console.error(e);
         return of(null);

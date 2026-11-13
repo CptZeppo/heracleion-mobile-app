@@ -12,7 +12,7 @@ export function getArticleAddiction(addiction: TypeAddiction, contracte?: boolea
     case 'DROGUE': {
       return contracte ? `de` : `la `;
     }
-    case "JEUX_ARGENT": {
+    case 'JEUX_ARGENT': {
       return contracte ? `de` : `aux `;
     }
     case 'SEXE': {
@@ -29,7 +29,7 @@ export function getNomAddiction(addiction: TypeAddiction) {
     case 'DROGUE': {
       return 'drogue';
     }
-    case "JEUX_ARGENT": {
+    case 'JEUX_ARGENT': {
       return "jeux d'argent";
     }
     case 'SEXE': {

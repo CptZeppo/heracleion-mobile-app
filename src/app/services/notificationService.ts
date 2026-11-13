@@ -35,12 +35,11 @@ export class NotificationService {
     }
 
     const data: LocalNotificationSchema[] = [];
-    perso.addictions
-      .forEach((addiction) => {
-        if(addiction.active && !!addiction.dernierePrise) {
-          data.push(this.creerNotifManque(perso.nom, addiction.type, addiction.dernierePrise));
-        }
-      });
+    perso.addictions.forEach((addiction) => {
+      if (addiction.active && !!addiction.dernierePrise) {
+        data.push(this.creerNotifManque(perso.nom, addiction.type, addiction.dernierePrise));
+      }
+    });
 
     this.clearAndSend(data);
   }

@@ -1,5 +1,6 @@
 import { PersonnageAddiction } from './PersonnageAddiction';
 import { PersonnageClasse } from './PersonnageClasse';
+import { Transaction } from '../argent/transaction';
 
 export interface Personnage {
   identifiantJoueur: string;
@@ -8,6 +9,8 @@ export interface Personnage {
   famille: Famille;
   addictions: PersonnageAddiction[];
   classes: PersonnageClasse[];
+  solde: number;
+  transactions: Transaction[];
   dateMAJ: Date;
 }
 

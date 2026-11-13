@@ -169,12 +169,12 @@ export class AddictionService {
       newPersoAddiction.active = true;
     }
 
-    perso.addictions = perso.addictions.map(a => {
-      if(a.type === newPersoAddiction.type) {
+    perso.addictions = perso.addictions.map((a) => {
+      if (a.type === newPersoAddiction.type) {
         return newPersoAddiction;
       }
       return a;
-    })
+    });
 
     this._sessionService.update(perso);
     if (nouvelleAddiction) {

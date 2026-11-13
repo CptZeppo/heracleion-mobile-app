@@ -8,7 +8,6 @@ import { App } from '@capacitor/app';
 import { environment } from '../../environments/environment';
 import { DataProvider } from './dataProvider';
 
-
 @Service()
 export class SessionService {
   private readonly _personnage = signal<Personnage | null>(null);
@@ -42,10 +41,10 @@ export class SessionService {
   public connexion(identifiant: string) {
     return this.dataProvider.findByIdentifiantJoueur(identifiant).pipe(
       switchMap((p) => {
-        if(p) {
-          return of(p)
+        if (p) {
+          return of(p);
         }
-        return this.personnageService.loadFromCache(identifiant)
+        return this.personnageService.loadFromCache(identifiant);
       }),
       tap((perso) => this._personnage.set(perso)),
       tap((perso) => this._notificationService.gererNotifsManque(perso)),

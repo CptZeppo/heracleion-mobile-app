@@ -34,6 +34,7 @@
         ],
         "dateMAJ": "2026-09-19T16:25:32.947569",
         "famille": "Karchenko",
+        "solde": 140,
         "identifiantJoueur": "idHumain1",
         "nom": "humain 1",
         "type": "Humain"
@@ -51,6 +52,7 @@
         "classes": [],
         "dateMAJ": "2026-09-19T16:25:33.029943",
         "famille": "Lancaster",
+        "solde": 140,
         "identifiantJoueur": "idIA1",
         "nom": "IA 1",
         "type": "IA"
@@ -122,6 +124,7 @@
         ],
         "dateMAJ": "2026-09-19T16:25:33.033931",
         "famille": "Maguyuk",
+        "solde": 140,
         "identifiantJoueur": "idHumain2",
         "nom": "humain 2",
         "type": "Humain"
@@ -189,6 +192,7 @@
         ],
         "dateMAJ": "2026-09-19T16:25:33.03593",
         "famille": "Independant",
+        "solde": 140,
         "identifiantJoueur": "idIA2",
         "nom": "IA 2",
         "type": "IA"
@@ -247,6 +251,7 @@
         ],
         "dateMAJ": "2026-09-19T16:25:33.039935",
         "famille": "Karchenko",
+        "solde": 140,
         "identifiantJoueur": "tous",
         "nom": "Toutes les addictions",
         "type": "Humain"
@@ -303,6 +308,7 @@
         ],
         "dateMAJ": "2026-09-19T16:25:33.042921",
         "famille": "Karchenko",
+        "solde": 140,
         "identifiantJoueur": "letal",
         "nom": "Toutes les addictions",
         "type": "Humain"

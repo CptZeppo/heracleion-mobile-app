@@ -1,4 +1,4 @@
-import { Component, computed, Input, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { EFFET_DEFAUT, EffetAddiction } from '../../models/addiction/EffetAddiction';
 
 @Component({

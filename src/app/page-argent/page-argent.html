@@ -1,3 +1,64 @@
-<app-header [titre]="'PageArgent'"></app-header>
+@let perso = personnage();
+@let cred = creditstick();
+<app-header [titre]="'Gestion argent'"></app-header>
+@if (perso) {
+  <app-conteneur>
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>
+          Solde disponible : {{ perso.solde }}N$
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <details>
+          <summary>Historique</summary>
+          @for (transac of perso.transactions; track transac.id) {
+            <app-transaction [transaction]="transac" [typeHisto]="'COMPTE'"></app-transaction>
+          }
+        </details>
+      </mat-card-content>
+      <mat-card-actions>
+        <button (click)="scanCreditstick()" matButton="filled">
+          <mat-icon svgIcon="qr_code_scanner"></mat-icon>
+          scanner un {{ cred ? 'nouveau ' : ' ' }}crédistick
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </app-conteneur>
 
-
+  @if (cred) {
+    <app-conteneur>
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>
+            Lecteur de Créditstick
+          </mat-card-title>
+          <mat-card-subtitle>
+            Solde actuel : {{ cred.solde }}N$
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <details>
+            <summary>Historique</summary>
+            @for (transac of cred.transactions; track transac.id) {
+              <app-transaction [transaction]="transac" [typeHisto]="'CREDISTICK'"></app-transaction>
+            }
+          </details>
+        </mat-card-content>
+        <mat-card-actions>
+          <div style="display: flex; flex-direction: column;">
+            <h4>Effectuer un mouvement</h4>
+            <div>solde compte : {{ newSoldeCompte() }}N$ | <span>solde crédistick : {{ newSoldeCredistick() }}N$</span>
+            </div>
+            <mat-slider min="{{-cred.solde}}" max="{{perso.solde}}" step="1">
+              <input matSliderThumb [(ngModel)]="montantNewTransaction">
+            </mat-slider>
+            <button (click)="sendTransaction()" [disabled]="montantNewTransaction() == 0" matButton="filled">
+              Valider mouvement
+            </button>
+          </div>
+        </mat-card-actions>
+      </mat-card>
+    </app-conteneur>
+  }
+}

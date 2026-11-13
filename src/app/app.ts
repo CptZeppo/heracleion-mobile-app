@@ -19,9 +19,9 @@ export class App {
 
   constructor() {
     if (!environment.prod) {
-      this._personnageService.clearCache()
-      this._personnageService.synchroniser().subscribe();
+      this._personnageService.clearCache();
     }
+    this._personnageService.synchroniser().subscribe();
 
     const iconRegistry = inject(MatIconRegistry);
     const sanitizer = inject(DomSanitizer);

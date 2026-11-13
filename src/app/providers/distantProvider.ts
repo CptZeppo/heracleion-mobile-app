@@ -2,16 +2,17 @@ import { inject, Service } from '@angular/core';
 import { Personnage } from '../models/personnage/Personnage';
 import { HttpClient } from '@angular/common/http';
 import { prodider } from './provider-interface';
-import { Observable } from 'rxjs';
-import { PersonnagesDto } from './dtos/personnagesDto';
+import { Observable, of } from 'rxjs';
+import { PersonnagesEmbedded } from '../models/personnage/personnagesEmbedded';
 import { environment } from '../../environments/environment';
+import { Credistick } from '../models/argent/credistick';
 
 @Service()
 export class DistantProvider implements prodider {
   private _http = inject(HttpClient);
 
-  getPersonnagesDto(persos: Personnage[]): Observable<PersonnagesDto> {
-    return this._http.post<PersonnagesDto>(
+  getPersonnagesDto(persos: Personnage[]): Observable<PersonnagesEmbedded> {
+    return this._http.post<PersonnagesEmbedded>(
       `${environment.backendUrl}/api/personnages/synchro`,
       persos,
     );
@@ -26,5 +27,9 @@ export class DistantProvider implements prodider {
         },
       },
     );
+  }
+
+  findCredistickByIdentifiant(identifiant: string): Observable<Credistick | null> {
+    return of(null);
   }
 }

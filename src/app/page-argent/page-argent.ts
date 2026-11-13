@@ -1,15 +1,92 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Header } from '../header/header';
 import { SessionService } from '../services/sessionService';
+import { Conteneur } from '../conteneur/conteneur';
+import {
+  MatCard,
+  MatCardActions,
+  MatCardContent,
+  MatCardHeader,
+  MatCardSubtitle,
+  MatCardTitle,
+} from '@angular/material/card';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { Credistick } from '../models/argent/credistick';
+import { HistoTransaction } from './transaction/histo-transaction.component';
+import { DataProvider } from '../services/dataProvider';
+import {
+  CapacitorBarcodeScanner,
+  CapacitorBarcodeScannerAndroidScanningLibrary,
+  CapacitorBarcodeScannerCameraDirection,
+  CapacitorBarcodeScannerScanOrientation,
+  CapacitorBarcodeScannerTypeHint,
+} from '@capacitor/barcode-scanner';
+import { from, switchMap, tap } from 'rxjs';
+import { MatSlider, MatSliderThumb } from '@angular/material/slider';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [Header],
+  imports: [
+    Header,
+    Conteneur,
+    MatCard,
+    MatCardContent,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardActions,
+    MatButton,
+    MatIcon,
+    MatCardSubtitle,
+    HistoTransaction,
+    MatSlider,
+    MatSliderThumb,
+    FormsModule,
+  ],
   selector: 'app-accueil',
   styleUrl: './page-argent.scss',
   templateUrl: './page-argent.html',
 })
 export class PageArgent {
   private readonly _session = inject(SessionService);
+  private readonly _dataProvider = inject(DataProvider);
 
   protected readonly personnage = this._session.personnage;
+  protected readonly creditstick = signal<Credistick | null>(null);
+  protected montantNewTransaction = signal<number>(0);
+  protected readonly newSoldeCompte = computed(
+    () => (this.personnage()?.solde ?? 0) - this.montantNewTransaction(),
+  );
+  protected readonly newSoldeCredistick = computed(
+    () => (this.creditstick()?.solde ?? 0) + this.montantNewTransaction(),
+  );
+
+  protected scanCreditstick() {
+    from(
+      CapacitorBarcodeScanner.scanBarcode({
+        hint: CapacitorBarcodeScannerTypeHint.QR_CODE,
+        scanInstructions: 'Scannez le QrCode du Crédistick',
+        scanButton: false,
+        scanText: 'Scan',
+        cameraDirection: CapacitorBarcodeScannerCameraDirection.BACK,
+        scanOrientation: CapacitorBarcodeScannerScanOrientation.PORTRAIT,
+        cancelButtonAccessibilityLabel: 'Cancel scanning',
+        torchButtonOnAccessibilityLabel: 'Turn off flashlight',
+        torchButtonOffAccessibilityLabel: 'Turn on flashlight',
+        android: {
+          scanningLibrary: CapacitorBarcodeScannerAndroidScanningLibrary.ZXING,
+        },
+      }),
+    )
+      .pipe(
+        switchMap((result) => this._dataProvider.findCredistickByIdentifiant(result.ScanResult)),
+        tap((val) => {
+          this.creditstick.set(val);
+          this.montantNewTransaction.set(0);
+        }),
+      )
+      .subscribe();
+  }
+
+  protected sendTransaction() {}
 }
