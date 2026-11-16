@@ -60,6 +60,12 @@ button {
   padding-left: 1.5rem !important;
 }
 
+button:disabled {
+  --rayure: 10px;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), var(--mat-sys-primary) var(--rayure), var(--mat-sys-primary) 20px);
+}
+
 .button-inverse {
   clip-path: var(--button-clip-inverse);
 }

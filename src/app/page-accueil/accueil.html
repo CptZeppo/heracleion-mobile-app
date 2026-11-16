@@ -12,7 +12,7 @@
       </button>
     </mat-list-item>
     <mat-list-item>
-      <button (click)="toArgent()" matButton="filled">
+      <button (click)="toArgent()" matButton="filled" [disabled]="horsLigne()">
         Gestion argent
       </button>
     </mat-list-item>

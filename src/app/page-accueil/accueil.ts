@@ -4,6 +4,7 @@ import { Conteneur } from '../conteneur/conteneur';
 import { MatList, MatListItem } from '@angular/material/list';
 import { Router } from '@angular/router';
 import { MatButton } from '@angular/material/button';
+import { NetworkService } from '../services/network-service';
 
 @Component({
   imports: [Header, Conteneur, MatList, MatListItem, MatButton],
@@ -13,6 +14,7 @@ import { MatButton } from '@angular/material/button';
 })
 export class Accueil {
   private readonly _router = inject(Router);
+  readonly horsLigne = inject(NetworkService).horsLigne;
 
   protected toAddictions() {
     this._router.navigate(['/addictions']);

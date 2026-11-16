@@ -4,6 +4,7 @@ import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { NetworkService } from '../services/network-service';
 
 @Component({
   imports: [MatButton, MatIcon],
@@ -17,6 +18,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
       }
     </span>
     <h2>{{ titre() }}</h2>
+    <span>
+      <mat-icon svgIcon="{{ horsLigne() ? 'wifi_off' : 'wifi_on' }}" color="primary" size=""></mat-icon>
+    </span>
     <span>
       @if (connecte()) {
         <button (click)="deconnexion()" matButton="filled">
@@ -42,6 +46,7 @@ export class Header {
   private readonly _activatedRoute = inject(ActivatedRoute);
   private readonly url = toSignal(this._activatedRoute.url);
   readonly connecte = this._sessionService.estConnecte;
+  readonly horsLigne = inject(NetworkService).horsLigne;
   readonly titre = input<string>('');
   readonly isHome = computed(() => {
     const url = this.url();

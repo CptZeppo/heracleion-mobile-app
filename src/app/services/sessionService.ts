@@ -7,6 +7,7 @@ import { NotificationService } from './notificationService';
 import { App } from '@capacitor/app';
 import { environment } from '../../environments/environment';
 import { DataProvider } from './dataProvider';
+import { NetworkService } from './network-service';
 
 @Service()
 export class SessionService {
@@ -19,6 +20,10 @@ export class SessionService {
   private readonly personnageService = inject(PersonnageService);
   private readonly _router = inject(Router);
   private readonly _notificationService = inject(NotificationService);
+  private readonly _networkService = inject(NetworkService);
+  readonly connexionImpossible = computed(
+    () => this.personnageService.cacheSize() == 0 && this._networkService.horsLigne(),
+  );
 
   public init() {
     App.removeAllListeners();

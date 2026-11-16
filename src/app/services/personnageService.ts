@@ -1,4 +1,4 @@
-import { inject, Service } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
 import { Personnage } from '../models/personnage/Personnage';
 import { filter, from, map, mergeAll, mergeMap, Observable, switchMap, tap, toArray } from 'rxjs';
@@ -8,6 +8,8 @@ import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
 @Service()
 export class PersonnageService {
   readonly dataProvider = inject(DataProvider);
+  private _cacheSize = signal<number>(0);
+  public readonly cacheSize = this._cacheSize.asReadonly();
 
   public synchroniser() {
     return from(Preferences.keys()).pipe(
@@ -17,6 +19,7 @@ export class PersonnageService {
       filter(Boolean),
       toArray(),
       switchMap((persos) => this.dataProvider.synchro(persos)),
+      tap((result) => this._cacheSize.set(result.length)),
       mergeAll(),
       tap((perso) => this.save(perso)),
     );

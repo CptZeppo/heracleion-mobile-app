@@ -45,6 +45,7 @@ export class Connexion {
   hasErrors = signal<boolean>(false);
 
   private readonly sessionService = inject(SessionService);
+  connexionImpossible = this.sessionService.connexionImpossible;
 
   valider() {
     const joueur = this.connexion.value?.identifiant;

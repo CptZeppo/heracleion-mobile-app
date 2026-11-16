@@ -23,11 +23,15 @@ export class DataProvider {
     return this.prodider.getPersonnagesDto(persos).pipe(
       catchError((e) => {
         console.error(e);
-        return of({
-          _embedded: {
-            personnages: [],
-          },
-        } satisfies PersonnagesEmbedded as PersonnagesEmbedded);
+        console.warn('Passage sur les données locales');
+        return this._local.getPersonnagesDto(persos).pipe(catchError(e => {
+          console.error(e);
+          return of({
+            _embedded: {
+              personnages: [],
+            },
+          } satisfies PersonnagesEmbedded as PersonnagesEmbedded);
+        }));
       }),
       map((dto) => dto._embedded.personnages),
       tap((result) => console.log('received from synchro', result)),
