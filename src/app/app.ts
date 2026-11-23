@@ -8,6 +8,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { SessionService } from './services/sessionService';
 import { NotificationService } from './services/notificationService';
 import { environment } from '../environments/environment';
+import { LoaderService } from './services/loaderService';
 
 @Component({
   selector: 'app-root',
@@ -18,6 +19,8 @@ export class App {
   private readonly _personnageService = inject(PersonnageService);
 
   constructor() {
+    const loader = inject(LoaderService);
+    loader.startLoading();
     if (!environment.prod) {
       this._personnageService.clearCache();
     }
@@ -31,5 +34,6 @@ export class App {
     iconRegistry.addSvgIconResolver((name) =>
       sanitizer.bypassSecurityTrustResourceUrl(`/icons/${name}.svg`),
     );
+    loader.stopLoading();
   }
 }

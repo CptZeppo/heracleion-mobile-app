@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
       presentationOptions: ['badge', 'sound', 'banner', 'list'],
     },
     App: {
-      disableBackButtonHandler: true,
+      disableBackButtonHandler: false,
     },
   },
 };

@@ -1,27 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { Header } from '../header/header';
-import { Conteneur } from '../conteneur/conteneur';
 import { SessionService } from '../services/sessionService';
 import { Classe } from './classe/classe';
-import {
-  MatCard,
-  MatCardContent,
-  MatCardHeader,
-  MatCardSubtitle,
-  MatCardTitle,
-} from '@angular/material/card';
+import { ResumePerso } from '../resume-perso/resumePerso';
 
 @Component({
-  imports: [
-    Header,
-    Conteneur,
-    Classe,
-    MatCard,
-    MatCardContent,
-    MatCardHeader,
-    MatCardSubtitle,
-    MatCardTitle,
-  ],
+  imports: [Header, Classe, ResumePerso],
   selector: 'app-accueil',
   styleUrl: './page-personnage.scss',
   templateUrl: './page-personnage.html',

@@ -5,4 +5,5 @@ export const environment = {
   tempsMaxPauseAvantDecoEnSecondes: 60,
   overrideDelayNotif: 0,
   backendUrl: 'localhost:8081',
+  maxTimeout: 5000,
 };

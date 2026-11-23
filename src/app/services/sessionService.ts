@@ -8,6 +8,7 @@ import { App } from '@capacitor/app';
 import { environment } from '../../environments/environment';
 import { DataProvider } from './dataProvider';
 import { NetworkService } from './network-service';
+import { LoaderService } from './loaderService';
 
 @Service()
 export class SessionService {
@@ -21,6 +22,7 @@ export class SessionService {
   private readonly _router = inject(Router);
   private readonly _notificationService = inject(NotificationService);
   private readonly _networkService = inject(NetworkService);
+  private readonly _loaderService = inject(LoaderService);
   readonly connexionImpossible = computed(
     () => this.personnageService.cacheSize() == 0 && this._networkService.horsLigne(),
   );
@@ -41,14 +43,21 @@ export class SessionService {
       console.log('pause');
       this.pauseTime.set(new Date());
     });
+    App.addListener('backButton', () => {
+      if(this.estConnecte()) {
+        this._router.navigate(['/accueil']);
+      }
+    });
   }
 
   public connexion(identifiant: string) {
+    this._loaderService.startLoading();
     return this.dataProvider.findByIdentifiantJoueur(identifiant).pipe(
       switchMap((p) => (!!p ? this.personnageService.update(p) : of(null))),
       switchMap((p) => (!!p ? of(p) : this.personnageService.loadFromCache(identifiant))),
       tap((perso) => this._personnage.set(perso)),
       tap((perso) => this._notificationService.gererNotifsManque(perso)),
+      tap(() => this._loaderService.stopLoading())
     );
   }
 
