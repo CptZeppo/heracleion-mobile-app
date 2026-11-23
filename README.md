@@ -33,8 +33,13 @@ npx cap sync will copy your built web bundle expected to be found in webDir of t
 
 ## Testing your Capacitor app
 
+### Sur un telephone et pouvoir le débrancher
 ```bash
-npx cap run android -l
+npm run run_android_detach
+```
+puis dans un autre terminal
+```bash
+npm run run_front_detach
 ```
 
 ## Build APK

@@ -45,12 +45,8 @@ export class SessionService {
 
   public connexion(identifiant: string) {
     return this.dataProvider.findByIdentifiantJoueur(identifiant).pipe(
-      switchMap((p) => {
-        if (p) {
-          return of(p);
-        }
-        return this.personnageService.loadFromCache(identifiant);
-      }),
+      switchMap((p) => (!!p ? this.personnageService.update(p) : of(null))),
+      switchMap((p) => (!!p ? of(p) : this.personnageService.loadFromCache(identifiant))),
       tap((perso) => this._personnage.set(perso)),
       tap((perso) => this._notificationService.gererNotifsManque(perso)),
     );
@@ -66,7 +62,7 @@ export class SessionService {
     this._personnage.set({
       ...newPerso,
     });
-    this.personnageService.update(newPerso);
+    this.personnageService.update(newPerso).subscribe();
     this._notificationService.gererNotifsManque(newPerso);
   }
 }

@@ -14,7 +14,6 @@ import { NetworkService } from '../services/network-service';
 })
 export class Accueil {
   private readonly _router = inject(Router);
-  readonly horsLigne = inject(NetworkService).horsLigne;
 
   protected toAddictions() {
     this._router.navigate(['/addictions']);

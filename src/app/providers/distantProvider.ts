@@ -2,7 +2,7 @@ import { inject, Service } from '@angular/core';
 import { Personnage } from '../models/personnage/Personnage';
 import { HttpClient } from '@angular/common/http';
 import { prodider } from './provider-interface';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { PersonnagesEmbedded } from '../models/personnage/personnagesEmbedded';
 import { environment } from '../../environments/environment';
 import { Credistick } from '../models/argent/credistick';
@@ -19,17 +19,10 @@ export class DistantProvider implements prodider {
   }
 
   findByIdentifiantJoueur(identifiant: string): Observable<Personnage | null> {
-    return this._http.get<Personnage>(
-      `${environment.backendUrl}/api/personnages/search/findByIdentifiantJoueur`,
-      {
-        params: {
-          identifiant: identifiant,
-        },
-      },
-    );
+    return this._http.get<Personnage>(`${environment.backendUrl}/api/personnages/${identifiant}`);
   }
 
   findCredistickByIdentifiant(identifiant: string): Observable<Credistick | null> {
-    return of(null);
+    return this._http.get<Credistick>(`${environment.backendUrl}/api/credisticks/${identifiant}`);
   }
 }

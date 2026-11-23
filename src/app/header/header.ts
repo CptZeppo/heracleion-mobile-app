@@ -19,7 +19,11 @@ import { NetworkService } from '../services/network-service';
     </span>
     <h2>{{ titre() }}</h2>
     <span>
-      <mat-icon svgIcon="{{ horsLigne() ? 'wifi_off' : 'wifi_on' }}" color="primary" size=""></mat-icon>
+      <mat-icon
+        svgIcon="{{ horsLigne() ? 'wifi_off' : 'wifi_on' }}"
+        color="primary"
+        size="4"
+      ></mat-icon>
     </span>
     <span>
       @if (connecte()) {

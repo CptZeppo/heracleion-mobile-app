@@ -39,12 +39,12 @@ import { Header } from '../header/header';
 export class Connexion {
   private readonly _snackBar = inject(MatSnackBar);
   private readonly _router = inject(Router);
+  private readonly sessionService = inject(SessionService);
+
   connexion = new FormGroup({
     identifiant: new FormControl('', Validators.required),
   });
   hasErrors = signal<boolean>(false);
-
-  private readonly sessionService = inject(SessionService);
   connexionImpossible = this.sessionService.connexionImpossible;
 
   valider() {

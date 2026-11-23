@@ -3,7 +3,7 @@ import { PersonnageClasse } from './PersonnageClasse';
 import { Transaction } from '../argent/transaction';
 
 export interface Personnage {
-  identifiantJoueur: string;
+  identifiant: string;
   nom: string;
   type: TypePerso;
   famille: Famille;

@@ -34,9 +34,10 @@
         ],
         "dateMAJ": "2026-09-19T16:25:32.947569",
         "famille": "Karchenko",
-        "solde": 140,
-        "identifiantJoueur": "idHumain1",
+        "identifiant": "idHumain1",
         "nom": "humain 1",
+        "solde": 100,
+        "transactions": [],
         "type": "Humain"
       },
       {
@@ -47,24 +48,6 @@
             "doses": 0,
             "nbManquePrecedent": 0,
             "type": "ALCOOL"
-          }
-        ],
-        "classes": [],
-        "dateMAJ": "2026-09-19T16:25:33.029943",
-        "famille": "Lancaster",
-        "solde": 140,
-        "identifiantJoueur": "idIA1",
-        "nom": "IA 1",
-        "type": "IA"
-      },
-      {
-        "addictions": [
-          {
-            "active": true,
-            "dernierePrise": "2026-11-03T21:00:00",
-            "doses": 0,
-            "nbManquePrecedent": 0,
-            "type": "JEUX_ARGENT"
           }
         ],
         "classes": [
@@ -122,12 +105,13 @@
             "type": "HACKER"
           }
         ],
-        "dateMAJ": "2026-09-19T16:25:33.033931",
-        "famille": "Maguyuk",
-        "solde": 140,
-        "identifiantJoueur": "idHumain2",
-        "nom": "humain 2",
-        "type": "Humain"
+        "dateMAJ": "2026-09-19T16:25:33.029943",
+        "famille": "Lancaster",
+        "identifiant": "idIA1",
+        "nom": "IA 1",
+        "solde": 100,
+        "transactions": [],
+        "type": "IA"
       },
       {
         "addictions": [
@@ -136,7 +120,7 @@
             "dernierePrise": "2026-11-03T21:00:00",
             "doses": 0,
             "nbManquePrecedent": 0,
-            "type": "SEXE"
+            "type": "JEUX_ARGENT"
           }
         ],
         "classes": [
@@ -190,11 +174,51 @@
             "type": "DISTILLATION"
           }
         ],
+        "dateMAJ": "2026-09-19T16:25:33.033931",
+        "famille": "Maguyuk",
+        "identifiant": "idHumain2",
+        "nom": "humain 2",
+        "solde": 100,
+        "transactions": [],
+        "type": "Humain"
+      },
+      {
+        "addictions": [
+          {
+            "active": true,
+            "dernierePrise": "2026-11-03T21:00:00",
+            "doses": 0,
+            "nbManquePrecedent": 0,
+            "type": "SEXE"
+          }
+        ],
+        "classes": [
+          {
+            "archetype": "ARTISAN",
+            "competences": [
+              {
+                "nom": "Petites mains",
+                "effet": "Vous possédez une équipe technique capable de récolter à votre place."
+              },
+              {
+                "nom": "Étudiant",
+                "effet": "L’Étudiant est le larbin du labo et a encore beaucoup à apprendre.\nEn perdant 1 PV pour une durée de dix minutes,\nvous pouvez identifier une substance ou un effet chimique."
+              },
+              {
+                "nom": "Assistant",
+                "effet": "L’Assistant sait réparer les pots cassés.\nLors d’un craft, vous pourrez récupérer une ressource simple utilisée.\nCette compétence n’est utilisable qu’une fois par demi-journée."
+              }
+            ],
+            "rang": 2,
+            "type": "CHIMIE"
+          }
+        ],
         "dateMAJ": "2026-09-19T16:25:33.03593",
-        "famille": "Independant",
-        "solde": 140,
-        "identifiantJoueur": "idIA2",
+        "famille": "Reisenbach",
+        "identifiant": "idIA2",
         "nom": "IA 2",
+        "solde": 100,
+        "transactions": [],
         "type": "IA"
       },
       {
@@ -230,30 +254,31 @@
         ],
         "classes": [
           {
-            "archetype": "ARTISAN",
+            "archetype": "INGENIEUR",
             "competences": [
               {
                 "nom": "Petites mains",
                 "effet": "Vous possédez une équipe technique capable de récolter à votre place."
               },
               {
-                "nom": "Étudiant",
-                "effet": "L’Étudiant est le larbin du labo et a encore beaucoup à apprendre.\nEn perdant 1 PV pour une durée de dix minutes,\nvous pouvez identifier une substance ou un effet chimique."
+                "nom": "Bricoleur",
+                "effet": "Le Bricoleur sait à peu près se servir d'un tournevis et d'un fer à souder.\nAprès 5 min de roleplay, vous pouvez poser un autocollant “Saboté” sur\nune arme ou un équipement non-cybernétique.\nCette compétence n’est utilisable qu’une fois par demi-journée."
               },
               {
-                "nom": "Assistant",
-                "effet": "L’Assistant sait réparer les pots cassés.\nLors d’un craft, vous pourrez récupérer une ressource simple utilisée.\nCette compétence n’est utilisable qu’une fois par demi-journée."
+                "nom": "Mécano",
+                "effet": "Le Mécano n'a pas peur de plonger ses mains dans le cambouis.\nLors d’un craft, vous pourrez récupérer une ressource simple.\nCette compétence n’est utilisable qu’une fois par demi-journée.\nVous êtes aussi capable de réparer un objet ayant le trait “Léger”."
               }
             ],
             "rang": 2,
-            "type": "CHIMIE"
+            "type": "MECANICIEN"
           }
         ],
         "dateMAJ": "2026-09-19T16:25:33.039935",
-        "famille": "Karchenko",
-        "solde": 140,
-        "identifiantJoueur": "tous",
+        "famille": "Scarlese",
+        "identifiant": "tous",
         "nom": "Toutes les addictions",
+        "solde": 100,
+        "transactions": [],
         "type": "Humain"
       },
       {
@@ -275,25 +300,6 @@
                 "effet": "Vous possédez une équipe technique capable de récolter à votre place."
               },
               {
-                "nom": "Bricoleur",
-                "effet": "Le Bricoleur sait à peu près se servir d'un tournevis et d'un fer à souder.\nAprès 5 min de roleplay, vous pouvez poser un autocollant “Saboté” sur\nune arme ou un équipement non-cybernétique.\nCette compétence n’est utilisable qu’une fois par demi-journée."
-              },
-              {
-                "nom": "Mécano",
-                "effet": "Le Mécano n'a pas peur de plonger ses mains dans le cambouis.\nLors d’un craft, vous pourrez récupérer une ressource simple.\nCette compétence n’est utilisable qu’une fois par demi-journée.\nVous êtes aussi capable de réparer un objet ayant le trait “Léger”."
-              }
-            ],
-            "rang": 2,
-            "type": "MECANICIEN"
-          },
-          {
-            "archetype": "INGENIEUR",
-            "competences": [
-              {
-                "nom": "Petites mains",
-                "effet": "Vous possédez une équipe technique capable de récolter à votre place."
-              },
-              {
                 "nom": "Soudeur",
                 "effet": "Le Soudeur sait redresser la tôle, reconnecter les fils et poncer les plaques. Il\npeut soigner une IA d’1 PV en 5 min, par IA. Il peut également réactiver une IA\ninstantanément, au lieu d’attendre la fin des 2 minutes de désactivation par arme\nélectrique."
               },
@@ -307,11 +313,98 @@
           }
         ],
         "dateMAJ": "2026-09-19T16:25:33.042921",
-        "famille": "Karchenko",
-        "solde": 140,
-        "identifiantJoueur": "letal",
+        "famille": "Independant",
+        "identifiant": "letal",
         "nom": "Toutes les addictions",
+        "solde": 100,
+        "transactions": [],
         "type": "Humain"
+      },
+      {
+        "addictions": [
+          {
+            "active": false,
+            "dernierePrise": "2026-11-22T18:32:10.665513",
+            "doses": 1,
+            "nbManquePrecedent": 0,
+            "type": "ALCOOL"
+          },
+          {
+            "active": true,
+            "dernierePrise": "2026-11-22T18:32:10.665513",
+            "doses": 1,
+            "nbManquePrecedent": 0,
+            "type": "DROGUE"
+          },
+          {
+            "active": false,
+            "dernierePrise": "2026-11-22T18:32:10.665513",
+            "doses": 1,
+            "nbManquePrecedent": 0,
+            "type": "JEUX_ARGENT"
+          },
+          {
+            "active": false,
+            "dernierePrise": "2026-11-22T18:32:10.665513",
+            "doses": 1,
+            "nbManquePrecedent": 0,
+            "type": "SEXE"
+          }
+        ],
+        "classes": [
+          {
+            "archetype": "CHERCHEUR",
+            "competences": [
+              {
+                "nom": "Analyse Électronique",
+                "effet": "Permet d'obtenir des informations sur des objets de type Hardware."
+              },
+              {
+                "nom": "Noob",
+                "effet": "Le Noob commence doucement à se faire un nom sur la toile.\nIl peut se connecter au réseau depuis un point d’accès et\nlancer une run sur un site."
+              },
+              {
+                "nom": "Doxer",
+                "effet": "Le Doxer est avide d’informations et est prêt à tout pour les obtenir.\nIl peut récolter des données de valeur et a le réseau pour les revendre."
+              }
+            ],
+            "rang": 2,
+            "type": "HACKER"
+          },
+          {
+            "archetype": "INGENIEUR",
+            "competences": [
+              {
+                "nom": "Petites mains",
+                "effet": "Vous possédez une équipe technique capable de récolter à votre place."
+              },
+              {
+                "nom": "Soudeur",
+                "effet": "Le Soudeur sait redresser la tôle, reconnecter les fils et poncer les plaques. Il\npeut soigner une IA d’1 PV en 5 min, par IA. Il peut également réactiver une IA\ninstantanément, au lieu d’attendre la fin des 2 minutes de désactivation par arme\nélectrique."
+              }
+            ],
+            "rang": 1,
+            "type": "ROBOTICIEN"
+          }
+        ],
+        "dateMAJ": "2026-11-22T00:00:00",
+        "famille": "Lancaster",
+        "identifiant": "demo",
+        "nom": "Demo McDemo",
+        "solde": 1000,
+        "transactions": [
+          {
+            "date": "2026-11-22T18:32:10.668037",
+            "montant": 1000,
+            "typeTransaction": "COMPTE_VERS_CREDISTICK"
+          },
+          {
+            "date": "2026-11-22T18:32:10.668037",
+            "montant": 1000,
+            "typeTransaction": "CREDISTICK_VERS_COMPTE"
+          }
+        ],
+        "type": "IA"
       }
     ]
   },
@@ -321,9 +414,6 @@
     },
     "profile": {
       "href": "http://localhost:8081/api/profile/personnages"
-    },
-    "search": {
-      "href": "http://localhost:8081/api/personnages/search"
     }
   }
 }

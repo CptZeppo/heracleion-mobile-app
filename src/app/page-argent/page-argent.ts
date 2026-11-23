@@ -25,6 +25,8 @@ import {
 import { from, switchMap, tap } from 'rxjs';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 import { FormsModule } from '@angular/forms';
+import { NetworkService } from '../services/network-service';
+import { MatInput } from '@angular/material/input';
 
 @Component({
   imports: [
@@ -42,6 +44,7 @@ import { FormsModule } from '@angular/forms';
     MatSlider,
     MatSliderThumb,
     FormsModule,
+    MatInput,
   ],
   selector: 'app-accueil',
   styleUrl: './page-argent.scss',
@@ -50,6 +53,7 @@ import { FormsModule } from '@angular/forms';
 export class PageArgent {
   private readonly _session = inject(SessionService);
   private readonly _dataProvider = inject(DataProvider);
+  protected readonly horsLigne = inject(NetworkService).horsLigne;
 
   protected readonly personnage = this._session.personnage;
   protected readonly creditstick = signal<Credistick | null>(null);
@@ -89,4 +93,8 @@ export class PageArgent {
   }
 
   protected sendTransaction() {}
+
+  protected getStep(total: number) {
+    return (total / 100).toFixed();
+  }
 }

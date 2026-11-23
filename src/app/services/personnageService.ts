@@ -30,15 +30,15 @@ export class PersonnageService {
   }
 
   public update(personnage: Personnage) {
-    this.loadFromCache(personnage.identifiantJoueur)
-      .pipe(
-        map((local) => {
-          if (local === null || this.doitEtreMisAJourEnLocal(personnage, local)) {
-            this.save(personnage);
-          }
-        }),
-      )
-      .subscribe();
+    return this.loadFromCache(personnage.identifiant).pipe(
+      map((local) => {
+        if (local === null || this.doitEtreMisAJourEnLocal(personnage, local)) {
+          this.save(personnage);
+          return personnage;
+        }
+        return local;
+      }),
+    );
   }
 
   private doitEtreMisAJourEnLocal(local: Personnage, distant: Personnage): boolean {
@@ -50,7 +50,7 @@ export class PersonnageService {
   public save(personnage: Personnage) {
     personnage.dateMAJ = new Date();
     Preferences.set({
-      key: personnage.identifiantJoueur.toLocaleLowerCase(),
+      key: personnage.identifiant.toLocaleLowerCase(),
       value: JSON.stringify(personnage),
     });
   }

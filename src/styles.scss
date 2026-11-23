@@ -62,8 +62,9 @@ button {
 
 button:disabled {
   --rayure: 10px;
+  --couleur-rayure: var(--mat-sys-on-secondary-container);
   background-color: transparent;
-  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), var(--mat-sys-primary) var(--rayure), var(--mat-sys-primary) 20px);
+  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), var(--couleur-rayure) var(--rayure), var(--couleur-rayure) 20px);
 }
 
 .button-inverse {
@@ -125,6 +126,14 @@ mat-list-item {
   padding-bottom: 2rem !important;
 }
 
+details {
+  color: var(--mat-sys-on-surface);
+  }
+
+summary {
+  color: var(--mat-sys-secondary);
+  }
+
 .button-span {
   margin-top: 16px
 }
@@ -143,10 +152,10 @@ mat-list-item {
 .separateur {
   height: 10px;
   --rayure: 4px;
-  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), var(--mat-sys-primary) var(--rayure), var(--mat-sys-primary) 7px);
+  --couleur-rayure: var(--mat-sys-primary);
+  background-image: repeating-linear-gradient(135deg, transparent, transparent var(--rayure), var(--couleur-rayure) var(--rayure), var(--couleur-rayure) 7px);
   clip-path: var(--separateur-clip);
 }
-
 
 @keyframes blink {
   0% {

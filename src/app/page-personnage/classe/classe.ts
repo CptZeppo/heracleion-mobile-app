@@ -12,7 +12,7 @@ import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/m
       <app-conteneur>
         <mat-card>
           <mat-card-header>
-            <mat-card-title> {{ c.type }} - rang : {{ c.rang }} </mat-card-title>
+            <mat-card-title> {{ c.type }} rang {{ c.rang }} </mat-card-title>
           </mat-card-header>
           <mat-card-content>
             @for (comp of c.competences; track comp.nom) {

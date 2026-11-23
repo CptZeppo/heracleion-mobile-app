@@ -10,17 +10,12 @@
         </mat-card-title>
       </mat-card-header>
       <mat-card-content>
-        <details>
-          <summary>Historique</summary>
-          @for (transac of perso.transactions; track transac.id) {
-            <app-transaction [transaction]="transac" [typeHisto]="'COMPTE'"></app-transaction>
-          }
-        </details>
+        <app-transaction [transactions]="perso.transactions" [typeHisto]="'COMPTE'"></app-transaction>
       </mat-card-content>
       <mat-card-actions>
-        <button (click)="scanCreditstick()" matButton="filled">
+        <button (click)="scanCreditstick()" matButton="filled" [disabled]="horsLigne()">
           <mat-icon svgIcon="qr_code_scanner"></mat-icon>
-          scanner un {{ cred ? 'nouveau ' : ' ' }}crédistick
+          scanner un {{ cred ? 'autre ' : ' ' }}crédistick
         </button>
       </mat-card-actions>
     </mat-card>
@@ -38,19 +33,16 @@
           </mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
-          <details>
-            <summary>Historique</summary>
-            @for (transac of cred.transactions; track transac.id) {
-              <app-transaction [transaction]="transac" [typeHisto]="'CREDISTICK'"></app-transaction>
-            }
-          </details>
+          <app-transaction [transactions]="cred.transactions" [typeHisto]="'CREDISTICK'"></app-transaction>
         </mat-card-content>
         <mat-card-actions>
           <div style="display: flex; flex-direction: column;">
             <h4>Effectuer un mouvement</h4>
             <div>solde compte : {{ newSoldeCompte() }}N$ | <span>solde crédistick : {{ newSoldeCredistick() }}N$</span>
             </div>
-            <mat-slider min="{{-cred.solde}}" max="{{perso.solde}}" step="1">
+            <input matInput type="number" min="{{-cred.solde}}" max="{{perso.solde}}"
+                   [(ngModel)]="montantNewTransaction">
+            <mat-slider min="{{-cred.solde}}" max="{{perso.solde}}" step="{{getStep(perso.solde + cred.solde)}}">
               <input matSliderThumb [(ngModel)]="montantNewTransaction">
             </mat-slider>
             <button (click)="sendTransaction()" [disabled]="montantNewTransaction() == 0" matButton="filled">

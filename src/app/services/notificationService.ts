@@ -49,8 +49,8 @@ export class NotificationService {
     typeAddiction: TypeAddiction,
     momentPrise: Date,
   ): LocalNotificationSchema {
-    const momentManque = !!environment.overideDelayNotif
-      ? new Date(new Date().getTime() + environment.overideDelayNotif * 1000)
+    const momentManque = !!environment.overrideDelayNotif
+      ? new Date(new Date().getTime() + environment.overrideDelayNotif * 1000)
       : plus12heures(momentPrise);
     const schedule: Schedule = {
       at: momentManque,

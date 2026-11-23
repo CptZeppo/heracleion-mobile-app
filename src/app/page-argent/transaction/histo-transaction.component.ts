@@ -1,27 +1,45 @@
 import { Component, computed, input } from '@angular/core';
 import { Transaction } from '../../models/argent/transaction';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-transaction',
-  template: ` {{ texte() }}`,
+  template: `
+    @let list = transactions();
+    @if (list && list.length > 0) {
+      <details>
+        <summary>Historique</summary>
+        @for (transaction of list; track transaction.date) {
+          # {{ transaction.date | date: 'dd/MM hh:mm' }} : {{ texte(transaction) }} <br />
+        }
+      </details>
+    }
+  `,
   styles: [``],
 })
 export class HistoTransaction {
-  readonly transaction = input<Transaction | null>(null);
+  readonly transactions = input<Transaction[]>([]);
   readonly typeHisto = input<'COMPTE' | 'CREDISTICK'>('CREDISTICK');
-  protected readonly texte = computed(() => {
-    const t = this.transaction();
-    if (!t) {
+
+  protected texte(transaction: Transaction) {
+    if (!transaction) {
       return '';
     }
-    const isCompteVersCredistick = t.type === 'COMPTE_VERS_CREDISTICK';
-    if (this.typeHisto() === 'CREDISTICK') {
-      return `${isCompteVersCredistick ? '+' : '-'} ${t.montant}`;
-    }
+    console.log(transaction);
+    const signe = this.getSigne(
+      this.typeHisto() === 'COMPTE',
+      transaction.typeTransaction === 'COMPTE_VERS_CREDISTICK',
+    );
 
-    const emeteur = isCompteVersCredistick ? t.compte : t.credistick;
-    const recepteur = isCompteVersCredistick ? t.credistick : t.compte;
-    return `${emeteur} --> ${t.montant}N$ --> ${recepteur}`;
-  });
+    return `${signe} ${transaction.montant} N$`;
+  }
+
+  private getSigne(isCompte: boolean, isCompteVersCredistick: boolean) {
+    console.log(isCompte, isCompteVersCredistick);
+    if (isCompte) {
+      return isCompteVersCredistick ? '+' : '-';
+    }
+    return isCompteVersCredistick ? '-' : '+';
+  }
 }
