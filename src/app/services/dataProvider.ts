@@ -6,6 +6,7 @@ import { LocalProvider } from '../providers/localProvider';
 import { catchError, map, Observable, of, tap } from 'rxjs';
 import { PersonnagesEmbedded } from '../models/personnage/personnagesEmbedded';
 import { Credistick } from '../models/argent/credistick';
+import { NewTransactionDto } from '../models/argent/newTransactionDto';
 
 @Service()
 export class DataProvider {
@@ -24,14 +25,16 @@ export class DataProvider {
       catchError((e) => {
         console.error(e);
         console.warn('Passage sur les données locales');
-        return this._local.getPersonnagesDto(persos).pipe(catchError(e => {
-          console.error(e);
-          return of({
-            _embedded: {
-              personnages: [],
-            },
-          } satisfies PersonnagesEmbedded as PersonnagesEmbedded);
-        }));
+        return this._local.getPersonnagesDto(persos).pipe(
+          catchError((e) => {
+            console.error(e);
+            return of({
+              _embedded: {
+                personnages: [],
+              },
+            } satisfies PersonnagesEmbedded as PersonnagesEmbedded);
+          }),
+        );
       }),
       map((dto) => dto._embedded.personnages),
       tap((result) => console.log('received from synchro', result)),
@@ -52,6 +55,24 @@ export class DataProvider {
       catchError((e) => {
         console.error(e);
         return of(null);
+      }),
+    );
+  }
+
+  public sendTransaction(dto: NewTransactionDto): Observable<string> {
+    return this.prodider.sendNewTransaction(dto).pipe(
+      catchError((error: Error) => {
+        console.error(error);
+        return of(error.message);
+      }),
+    );
+  }
+
+  updatePersonnage(personnage: Personnage) {
+    return this.prodider.updatePersonnage(personnage).pipe(
+      catchError((error: Error) => {
+        console.error(error);
+        return of(personnage);
       }),
     );
   }

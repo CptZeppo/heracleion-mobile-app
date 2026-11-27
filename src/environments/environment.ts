@@ -4,6 +4,6 @@ export const environment = {
   modeBorne: false,
   tempsMaxPauseAvantDecoEnSecondes: 60,
   overrideDelayNotif: 0,
-  backendUrl: 'localhost:8081',
+  backendUrl: 'http://192.168.1.24:8081',
   maxTimeout: 5000,
 };

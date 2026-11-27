@@ -1,7 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { Personnage } from '../models/personnage/Personnage';
 import { PersonnageService } from './personnageService';
-import { of, switchMap, tap } from 'rxjs';
+import { switchMap, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { NotificationService } from './notificationService';
 import { App } from '@capacitor/app';
@@ -44,7 +44,7 @@ export class SessionService {
       this.pauseTime.set(new Date());
     });
     App.addListener('backButton', () => {
-      if(this.estConnecte()) {
+      if (this.estConnecte()) {
         this._router.navigate(['/accueil']);
       }
     });
@@ -53,11 +53,10 @@ export class SessionService {
   public connexion(identifiant: string) {
     this._loaderService.startLoading();
     return this.dataProvider.findByIdentifiantJoueur(identifiant).pipe(
-      switchMap((p) => (!!p ? this.personnageService.update(p) : of(null))),
-      switchMap((p) => (!!p ? of(p) : this.personnageService.loadFromCache(identifiant))),
+      switchMap((p) => this.personnageService.updateCache(p, true)),
       tap((perso) => this._personnage.set(perso)),
       tap((perso) => this._notificationService.gererNotifsManque(perso)),
-      tap(() => this._loaderService.stopLoading())
+      tap(() => this._loaderService.stopLoading()),
     );
   }
 
@@ -71,7 +70,14 @@ export class SessionService {
     this._personnage.set({
       ...newPerso,
     });
-    this.personnageService.update(newPerso).subscribe();
+    this.personnageService.saveModifications(newPerso).subscribe();
     this._notificationService.gererNotifsManque(newPerso);
+  }
+
+  refreshPerso() {
+    const perso = this.personnage();
+    if (perso) {
+      this.connexion(perso.identifiant).subscribe();
+    }
   }
 }

@@ -13,7 +13,7 @@
         <app-transaction [transactions]="perso.transactions" [typeHisto]="'COMPTE'"></app-transaction>
       </mat-card-content>
       <mat-card-actions>
-        <button (click)="scanCreditstick()" matButton="filled" [disabled]="horsLigne()">
+        <button (click)="getCreditstickInfos()" matButton="filled" [disabled]="horsLigne()">
           <mat-icon svgIcon="qr_code_scanner"></mat-icon>
           scanner un {{ cred ? 'autre ' : ' ' }}crédistick
         </button>
@@ -45,7 +45,7 @@
             <mat-slider min="{{-cred.solde}}" max="{{perso.solde}}" step="{{getStep(perso.solde + cred.solde)}}">
               <input matSliderThumb [(ngModel)]="montantNewTransaction">
             </mat-slider>
-            <button (click)="sendTransaction()" [disabled]="montantNewTransaction() == 0" matButton="filled">
+            <button (click)="sendTransaction(perso.identifiant, cred.identifiant, montantNewTransaction())" [disabled]="montantNewTransaction() == 0" matButton="filled">
               Valider mouvement
             </button>
           </div>

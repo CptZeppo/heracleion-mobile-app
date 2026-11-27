@@ -6,6 +6,7 @@ import { prodider } from './provider-interface';
 import { PersonnagesEmbedded } from '../models/personnage/personnagesEmbedded';
 import { Credistick } from '../models/argent/credistick';
 import { environment } from '../../environments/environment';
+import { NewTransactionDto } from '../models/argent/newTransactionDto';
 
 @Service()
 export class LocalProvider implements prodider {
@@ -37,14 +38,22 @@ export class LocalProvider implements prodider {
     return of(null);
   }
 
+  updatePersonnage(personnage: Personnage): Observable<Personnage> {
+    return of(personnage);
+  }
+
   findCredistickByIdentifiant(identifiant: string): Observable<Credistick | null> {
     if (!environment.prod) {
       return of({
-        id: '0',
+        identifiant: '0',
         solde: 20,
         transactions: [],
       } satisfies Credistick as Credistick);
     }
     return of(null);
+  }
+
+  sendNewTransaction(newTransaction: NewTransactionDto): Observable<string> {
+    return of("impossible d'effectuer le mouvement");
   }
 }

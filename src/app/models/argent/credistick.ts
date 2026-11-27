@@ -1,7 +1,7 @@
 import { Transaction } from './transaction';
 
 export interface Credistick {
-  id: string;
+  identifiant: string;
   solde: number;
   transactions: Transaction[];
 }

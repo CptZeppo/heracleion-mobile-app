@@ -10,8 +10,7 @@
     "test": "ng test",
     "run_android_detach": "npx cap run android --live-reload --port 4200",
     "run_front_detach": "ng serve --host 192.168.1.24",
-    "build_apk_prod": "npm run build && npx cap sync && npm run build_assets && npm run gradle_build_android",
-    "build_apk_dev": "npm run build-dev && npx cap sync && npm run build_assets && npm run gradle_build_android",
+    "build_apks": "npm run build && npx cap sync && npm run build_assets && npm run gradle_build_android",
     "build_assets": "npx @capacitor/assets generate --iconBackgroundColor #111111 --iconBackgroundColorDark #111111 --splashBackgroundColor #111111 --splashBackgroundColorDark #111111",
     "gradle_build_android": "cd android && gradlew app:build"
   },
