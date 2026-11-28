@@ -38,8 +38,8 @@ export class HistoTransaction {
   private getSigne(isCompte: boolean, isCompteVersCredistick: boolean) {
     console.log(isCompte, isCompteVersCredistick);
     if (isCompte) {
-      return isCompteVersCredistick ? '+' : '-';
+      return isCompteVersCredistick ? '-' : '+';
     }
-    return isCompteVersCredistick ? '-' : '+';
+    return isCompteVersCredistick ? '+' : '-';
   }
 }

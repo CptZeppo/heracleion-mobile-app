@@ -24,7 +24,7 @@ export class DistantProvider implements prodider {
   }
 
   updatePersonnage(personnage: Personnage): Observable<Personnage> {
-    return this._http.post<Personnage>(`${environment.backendUrl}/api/personnages/`, personnage);
+    return this._http.post<Personnage>(`${environment.backendUrl}/api/personnages`, personnage);
   }
 
   findCredistickByIdentifiant(identifiant: string): Observable<Credistick | null> {
@@ -33,5 +33,9 @@ export class DistantProvider implements prodider {
 
   sendNewTransaction(newTransaction: NewTransactionDto): Observable<string> {
     return this._http.post<string>(`${environment.backendUrl}/api/transactions`, newTransaction);
+  }
+
+  ping() {
+    return this._http.get<string>(`${environment.backendUrl}/api`);
   }
 }

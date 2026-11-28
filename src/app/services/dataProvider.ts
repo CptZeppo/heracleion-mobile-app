@@ -1,4 +1,4 @@
-import { inject, Service } from '@angular/core';
+import { effect, inject, Service, signal } from '@angular/core';
 import { Personnage } from '../models/personnage/Personnage';
 import { environment } from '../../environments/environment';
 import { DistantProvider } from '../providers/distantProvider';
@@ -12,19 +12,24 @@ import { NewTransactionDto } from '../models/argent/newTransactionDto';
 export class DataProvider {
   private _distant = inject(DistantProvider);
   private _local = inject(LocalProvider);
+  private _updloadFailed = signal<boolean>(false);
+  public readonly needSynchro = this._updloadFailed.asReadonly();
 
-  readonly prodider;
+  readonly provider;
 
   constructor() {
-    this.prodider = environment.backendUrl ? this._distant : this._local;
+    this.provider = environment.backendUrl ? this._distant : this._local;
+    const test = effect(() => console.warn('_updloadFailed', this._updloadFailed()));
   }
 
   public synchro(persos: Personnage[]) {
     console.log('send for synchro', persos);
-    return this.prodider.getPersonnagesDto(persos).pipe(
+    return this.provider.getPersonnagesDto(persos).pipe(
+      tap(() => this._updloadFailed.set(false)),
       catchError((e) => {
         console.error(e);
         console.warn('Passage sur les données locales');
+        this._updloadFailed.set(true);
         return this._local.getPersonnagesDto(persos).pipe(
           catchError((e) => {
             console.error(e);
@@ -37,12 +42,14 @@ export class DataProvider {
         );
       }),
       map((dto) => dto._embedded.personnages),
-      tap((result) => console.log('received from synchro', result)),
+      tap((result) => {
+        console.log('received from synchro', result);
+      }),
     );
   }
 
   public findByIdentifiantJoueur(identifiant: string): Observable<Personnage | null> {
-    return this.prodider.findByIdentifiantJoueur(identifiant).pipe(
+    return this.provider.findByIdentifiantJoueur(identifiant).pipe(
       catchError((e) => {
         console.error(e);
         return of(null);
@@ -51,7 +58,7 @@ export class DataProvider {
   }
 
   public findCredistickByIdentifiant(identifiant: string): Observable<Credistick | null> {
-    return this.prodider.findCredistickByIdentifiant(identifiant).pipe(
+    return this.provider.findCredistickByIdentifiant(identifiant).pipe(
       catchError((e) => {
         console.error(e);
         return of(null);
@@ -60,7 +67,7 @@ export class DataProvider {
   }
 
   public sendTransaction(dto: NewTransactionDto): Observable<string> {
-    return this.prodider.sendNewTransaction(dto).pipe(
+    return this.provider.sendNewTransaction(dto).pipe(
       catchError((error: Error) => {
         console.error(error);
         return of(error.message);
@@ -69,11 +76,16 @@ export class DataProvider {
   }
 
   updatePersonnage(personnage: Personnage) {
-    return this.prodider.updatePersonnage(personnage).pipe(
+    return this.provider.updatePersonnage(personnage).pipe(
       catchError((error: Error) => {
         console.error(error);
+        this._updloadFailed.set(true);
         return of(personnage);
       }),
     );
+  }
+
+  ping() {
+    this.provider.ping().subscribe();
   }
 }

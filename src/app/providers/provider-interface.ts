@@ -14,4 +14,6 @@ export interface prodider {
   findCredistickByIdentifiant(identifiant: string): Observable<Credistick | null>;
 
   sendNewTransaction(newTransaction: NewTransactionDto): Observable<string>;
+
+  ping(): Observable<string>;
 }

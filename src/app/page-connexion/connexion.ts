@@ -6,16 +6,10 @@ import { MatFormField, MatInputModule, MatLabel } from '@angular/material/input'
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SessionService } from '../services/sessionService';
 import { Router } from '@angular/router';
-import {
-  CapacitorBarcodeScanner,
-  CapacitorBarcodeScannerAndroidScanningLibrary,
-  CapacitorBarcodeScannerCameraDirection,
-  CapacitorBarcodeScannerScanOrientation,
-  CapacitorBarcodeScannerTypeHint,
-} from '@capacitor/barcode-scanner';
 import { MatIcon } from '@angular/material/icon';
 import { Conteneur } from '../conteneur/conteneur';
 import { Header } from '../header/header';
+import { scanQrCode } from '../util';
 
 @Component({
   imports: [
@@ -65,22 +59,7 @@ export class Connexion {
   }
 
   public scanCode() {
-    CapacitorBarcodeScanner.scanBarcode({
-      hint: CapacitorBarcodeScannerTypeHint.QR_CODE,
-      scanInstructions: "Scannez votre QrCode d'identification",
-      scanButton: false,
-      scanText: 'Scan',
-      cameraDirection: CapacitorBarcodeScannerCameraDirection.BACK,
-      scanOrientation: CapacitorBarcodeScannerScanOrientation.PORTRAIT,
-      cancelButtonAccessibilityLabel: 'Cancel scanning',
-      torchButtonOnAccessibilityLabel: 'Turn off flashlight',
-      torchButtonOffAccessibilityLabel: 'Turn on flashlight',
-      android: {
-        scanningLibrary: CapacitorBarcodeScannerAndroidScanningLibrary.ZXING,
-      },
-    }).then((result) => {
-      this.connecteJoueur(result.ScanResult);
-    });
+    scanQrCode().subscribe((result) => this.connecteJoueur(result));
   }
 
   private connecteJoueur(identifiant: string) {

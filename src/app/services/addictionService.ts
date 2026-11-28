@@ -38,7 +38,6 @@ export class AddictionService {
   }
 
   private updateTimers() {
-    console.debug('tick');
     this.addictions().forEach((a) => {
       if (a.active) {
         a.timer.update((v) => v - 1);

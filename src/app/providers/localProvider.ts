@@ -56,4 +56,8 @@ export class LocalProvider implements prodider {
   sendNewTransaction(newTransaction: NewTransactionDto): Observable<string> {
     return of("impossible d'effectuer le mouvement");
   }
+
+  ping() {
+    return of("pong");
+  }
 }

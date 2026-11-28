@@ -14,11 +14,13 @@ import {
   toArray,
 } from 'rxjs';
 import { DataProvider } from './dataProvider';
-import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
+import { NetworkService } from './network-service';
+import { deserialiserPersonnage } from '../util';
 
 @Service()
 export class PersonnageService {
   readonly dataProvider = inject(DataProvider);
+  private _networkService = inject(NetworkService);
   private _cacheSize = signal<number>(0);
   public readonly cacheSize = this._cacheSize.asReadonly();
 
@@ -43,21 +45,30 @@ export class PersonnageService {
   public saveModifications(personnage: Personnage) {
     return this.dataProvider
       .updatePersonnage(personnage)
-      .pipe(tap((updated) => this.updateCache(updated)));
+      .pipe(tap((updated) => this.updateCache(updated, true)));
   }
 
   public updateCache(personnage: Personnage | null, fromDistant?: boolean) {
     if (personnage == null) {
       return of(null);
     }
-    if (fromDistant) {
-      this.save(personnage);
-      return of(this.deserialiserPersonnage(personnage));
+    if (!fromDistant) {
+      personnage.dateMAJ = new Date();
+      return from(this.save(personnage)).pipe(
+        switchMap(() => this.loadFromCache(personnage.identifiant)),
+      );
     }
-    personnage.dateMAJ = new Date();
-    return from(this.save(personnage)).pipe(
-      switchMap(() => this.loadFromCache(personnage.identifiant)),
-    );
+
+    if (this.dataProvider.needSynchro() && !this._networkService.horsLigne()) {
+      console.warn('new synchro');
+      return this.synchroniser().pipe(
+        filter((p) => p.identifiant == personnage.identifiant),
+        map((p) => deserialiserPersonnage(p)),
+      );
+    }
+
+    this.save(personnage);
+    return of(deserialiserPersonnage(personnage));
   }
 
   private save(personnage: Personnage) {
@@ -76,25 +87,7 @@ export class PersonnageService {
         }
         return JSON.parse(json) as Personnage;
       }),
-      map((value) => this.deserialiserPersonnage(value)),
+      map((value) => deserialiserPersonnage(value)),
     );
-  }
-
-  private deserialiserPersonnage(perso: Personnage | null) {
-    if (!perso) {
-      return null;
-    }
-    perso.addictions.forEach(this.deserialiserPersonnageAddiction);
-    perso.dateMAJ = new Date(perso.dateMAJ);
-    perso.solde = perso.solde ?? 0;
-    perso.addictions = perso.addictions ?? [];
-    perso.classes = perso.classes ?? [];
-    perso.transactions = perso.transactions ?? [];
-    return perso;
-  }
-
-  private deserialiserPersonnageAddiction(addiction: PersonnageAddiction) {
-    addiction.dernierePrise = !!addiction.dernierePrise ? new Date(addiction.dernierePrise) : null;
-    return addiction;
   }
 }

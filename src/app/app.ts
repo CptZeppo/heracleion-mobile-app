@@ -19,6 +19,7 @@ export class App {
   private readonly _personnageService = inject(PersonnageService);
 
   constructor() {
+    console.warn("prod : ", environment.prod);
     const loader = inject(LoaderService);
     loader.startLoading();
     if (!environment.prod) {

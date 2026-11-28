@@ -53,8 +53,15 @@ export class SessionService {
   public connexion(identifiant: string) {
     this._loaderService.startLoading();
     return this.dataProvider.findByIdentifiantJoueur(identifiant).pipe(
-      switchMap((p) => this.personnageService.updateCache(p, true)),
+      switchMap((p) => {
+        if (p) {
+          return this.personnageService.updateCache(p, true);
+        }
+        console.warn('Impossible de joindre le serveur on passe sur le cache');
+        return this.personnageService.loadFromCache(identifiant);
+      }),
       tap((perso) => this._personnage.set(perso)),
+      tap((perso) => console.warn(perso)),
       tap((perso) => this._notificationService.gererNotifsManque(perso)),
       tap(() => this._loaderService.stopLoading()),
     );

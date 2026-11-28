@@ -15,19 +15,13 @@ import { MatIcon } from '@angular/material/icon';
 import { Credistick } from '../models/argent/credistick';
 import { HistoTransaction } from './transaction/histo-transaction.component';
 import { DataProvider } from '../services/dataProvider';
-import {
-  CapacitorBarcodeScanner,
-  CapacitorBarcodeScannerAndroidScanningLibrary,
-  CapacitorBarcodeScannerCameraDirection,
-  CapacitorBarcodeScannerScanOrientation,
-  CapacitorBarcodeScannerTypeHint,
-} from '@capacitor/barcode-scanner';
-import { from, map, of, switchMap, tap } from 'rxjs';
+import { of, switchMap, tap } from 'rxjs';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 import { FormsModule } from '@angular/forms';
 import { NetworkService } from '../services/network-service';
 import { MatInput } from '@angular/material/input';
 import { NewTransactionDto } from '../models/argent/newTransactionDto';
+import { scanQrCode } from '../util';
 
 @Component({
   imports: [
@@ -67,7 +61,7 @@ export class PageArgent {
   );
 
   protected getCreditstickInfos(identifiant?: string) {
-    const source = identifiant ? of(identifiant) : this.scanCreditstickId();
+    const source = identifiant ? of(identifiant) : scanQrCode();
     source
       .pipe(
         switchMap((id) => this._dataProvider.findCredistickByIdentifiant(id)),
@@ -77,25 +71,6 @@ export class PageArgent {
         }),
       )
       .subscribe();
-  }
-
-  private scanCreditstickId() {
-    return from(
-      CapacitorBarcodeScanner.scanBarcode({
-        hint: CapacitorBarcodeScannerTypeHint.QR_CODE,
-        scanInstructions: 'Scannez le QrCode du Crédistick',
-        scanButton: false,
-        scanText: 'Scan',
-        cameraDirection: CapacitorBarcodeScannerCameraDirection.BACK,
-        scanOrientation: CapacitorBarcodeScannerScanOrientation.PORTRAIT,
-        cancelButtonAccessibilityLabel: 'Cancel scanning',
-        torchButtonOnAccessibilityLabel: 'Turn off flashlight',
-        torchButtonOffAccessibilityLabel: 'Turn on flashlight',
-        android: {
-          scanningLibrary: CapacitorBarcodeScannerAndroidScanningLibrary.ZXING,
-        },
-      }),
-    ).pipe(map((result) => result.ScanResult));
   }
 
   protected sendTransaction(

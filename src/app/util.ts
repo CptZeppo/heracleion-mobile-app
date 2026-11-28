@@ -1,4 +1,14 @@
 import { TypeAddiction } from './models/addiction/Addiction';
+import {
+  CapacitorBarcodeScanner,
+  CapacitorBarcodeScannerAndroidScanningLibrary,
+  CapacitorBarcodeScannerCameraDirection,
+  CapacitorBarcodeScannerScanOrientation,
+  CapacitorBarcodeScannerTypeHint,
+} from '@capacitor/barcode-scanner';
+import { from, map } from 'rxjs';
+import { Personnage } from './models/personnage/Personnage';
+import { PersonnageAddiction } from './models/personnage/PersonnageAddiction';
 
 export function plus12heures(date: Date) {
   return new Date(date.getTime() + 12 * 60 * 60 * 1000); //+12h
@@ -36,4 +46,41 @@ export function getNomAddiction(addiction: TypeAddiction) {
       return 'sex';
     }
   }
+}
+
+export function scanQrCode() {
+  return from(
+    CapacitorBarcodeScanner.scanBarcode({
+      hint: CapacitorBarcodeScannerTypeHint.QR_CODE,
+      scanInstructions: 'Scannez un QrCode',
+      scanButton: false,
+      scanText: 'Scan',
+      cameraDirection: CapacitorBarcodeScannerCameraDirection.BACK,
+      scanOrientation: CapacitorBarcodeScannerScanOrientation.PORTRAIT,
+      cancelButtonAccessibilityLabel: 'Cancel scanning',
+      torchButtonOnAccessibilityLabel: 'Turn off flashlight',
+      torchButtonOffAccessibilityLabel: 'Turn on flashlight',
+      android: {
+        scanningLibrary: CapacitorBarcodeScannerAndroidScanningLibrary.ZXING,
+      },
+    }),
+  ).pipe(map((result) => result.ScanResult));
+}
+
+export function deserialiserPersonnage(perso: Personnage | null) {
+  if (!perso) {
+    return null;
+  }
+  perso.addictions.forEach(deserialiserPersonnageAddiction);
+  perso.dateMAJ = new Date(perso.dateMAJ);
+  perso.solde = perso.solde ?? 0;
+  perso.addictions = perso.addictions ?? [];
+  perso.classes = perso.classes ?? [];
+  perso.transactions = perso.transactions ?? [];
+  return perso;
+}
+
+export function deserialiserPersonnageAddiction(addiction: PersonnageAddiction) {
+  addiction.dernierePrise = !!addiction.dernierePrise ? new Date(addiction.dernierePrise) : null;
+  return addiction;
 }
