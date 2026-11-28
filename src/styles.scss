@@ -71,6 +71,15 @@ button:disabled {
   clip-path: var(--button-clip-inverse);
 }
 
+.button-invisible {
+  border: none;
+  background: transparent !important;
+  color: transparent !important;
+  width: 24px;
+  height: 24px;
+  clip-path: none;
+}
+
 mat-card {
   align-items: center;
   width: 100%;
@@ -180,6 +189,7 @@ summary {
   margin: 0.2rem;
   clip-path: var(--hexagone);
   background-color: var(--mat-sys-error);
+  text-align: center;
 }
 .texte-secondary {
   color: var(--mat-sys-secondary);

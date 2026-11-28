@@ -13,7 +13,7 @@ import { EFFET_DEFAUT, EffetAddiction } from '../../models/addiction/EffetAddict
     }
     <div>{{ effet().textRP }}</div>
     @if (effet().agonie) {
-      <h2 [class.alerte]="agonie()">AGONIE</h2>
+      <h2 class="alerte">AGONIE</h2>
     }
   `,
   styles: [

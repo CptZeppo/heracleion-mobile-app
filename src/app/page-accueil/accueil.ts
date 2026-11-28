@@ -6,16 +6,21 @@ import { Router } from '@angular/router';
 import { MatButton } from '@angular/material/button';
 import { ResumePerso } from '../resume-perso/resumePerso';
 import { SessionService } from '../services/sessionService';
+import { MatIcon } from '@angular/material/icon';
+import { AddictionService } from '../services/addictionService';
 
 @Component({
-  imports: [Header, Conteneur, MatList, MatListItem, MatButton, ResumePerso],
+  imports: [Header, Conteneur, MatList, MatListItem, MatButton, ResumePerso, MatIcon],
   selector: 'app-accueil',
   styleUrl: './accueil.scss',
   templateUrl: './accueil.html',
 })
 export class Accueil {
   private readonly _router = inject(Router);
+  private readonly _addictionService = inject(AddictionService);
   readonly perso = inject(SessionService).personnage;
+  readonly hasManque = this._addictionService.hasManque;
+  readonly resumePerso = this._addictionService.getResumePerso();
 
   protected toAddictions() {
     this._router.navigate(['/addictions']);
