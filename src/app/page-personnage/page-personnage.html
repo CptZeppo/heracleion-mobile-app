@@ -1,7 +1,7 @@
 <app-header [titre]="'personnage'"></app-header>
 @let perso = personnage();
 @if (perso) {
-  <app-resume-perso [resumePersonnage]="getResume(perso)"></app-resume-perso>
+  <app-resume-perso [resumePersonnage]="perso"></app-resume-perso>
   @for (classe of perso.classes; track classe.type) {
     <app-classe [classe]="classe"></app-classe>
   }

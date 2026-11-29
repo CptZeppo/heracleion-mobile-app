@@ -1,29 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { Header } from '../header/header';
 import { SessionService } from '../services/sessionService';
-import { Conteneur } from '../conteneur/conteneur';
-import {
-  MatCard,
-  MatCardActions,
-  MatCardContent,
-  MatCardHeader,
-  MatCardTitle,
-} from '@angular/material/card';
 import { FormsModule } from '@angular/forms';
 import { Soins } from './soins/soins';
+import { Convalescence } from './convalescence/convalescence';
 
 @Component({
-  imports: [
-    Header,
-    Conteneur,
-    MatCard,
-    MatCardContent,
-    MatCardHeader,
-    MatCardTitle,
-    MatCardActions,
-    FormsModule,
-    Soins,
-  ],
+  imports: [Header, FormsModule, Soins, Convalescence],
   selector: 'app-page-soins',
   styleUrl: './page-soins.scss',
   templateUrl: './page-soins.html',

@@ -8,6 +8,7 @@ import { ResumePerso } from '../resume-perso/resumePerso';
 import { SessionService } from '../services/sessionService';
 import { MatIcon } from '@angular/material/icon';
 import { AddictionService } from '../services/addictionService';
+import { ModificateursService } from '../services/modificateursService';
 
 @Component({
   imports: [Header, Conteneur, MatList, MatListItem, MatButton, ResumePerso, MatIcon],
@@ -17,10 +18,10 @@ import { AddictionService } from '../services/addictionService';
 })
 export class Accueil {
   private readonly _router = inject(Router);
-  private readonly _addictionService = inject(AddictionService);
-  readonly perso = inject(SessionService).personnage;
-  readonly hasManque = this._addictionService.hasManque;
-  readonly resumePerso = this._addictionService.getResumePerso();
+  private readonly _modificateursService = inject(ModificateursService);
+  readonly personnage = inject(SessionService).personnage;
+  readonly hasManque = this._modificateursService.hasManque;
+  readonly modificateurs = this._modificateursService.modificateurs;
 
   protected toAddictions() {
     this._router.navigate(['/addictions']);

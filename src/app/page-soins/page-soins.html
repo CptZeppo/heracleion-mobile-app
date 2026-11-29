@@ -1,21 +1,11 @@
 @let perso = personnage();
 <app-header [titre]="'Gestion soins'"></app-header>
 @if (perso) {
-  <app-conteneur>
-    <mat-card>
-      <mat-card-header>
-        <mat-card-title>
+  <app-convalescence></app-convalescence>
 
-        </mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
+  <app-soins [typePerso]="perso.type" [rangMedecin]="0" [rangRoboticien]="0" [recevoirSoins]="true"></app-soins>
 
-      </mat-card-content>
-      <mat-card-actions>
-      </mat-card-actions>
-    </mat-card>
-  </app-conteneur>
   @if (peutSoigner()) {
-    <app-soins [rangMedecin]="rangMedecin()" [rangRoboticien]="rangRoboticien()"></app-soins>
+    <app-soins [rangMedecin]="rangMedecin()" [rangRoboticien]="rangRoboticien()" [recevoirSoins]="false"></app-soins>
   }
 }

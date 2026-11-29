@@ -7,7 +7,8 @@ import {
   MatCardTitle,
 } from '@angular/material/card';
 import { Conteneur } from '../conteneur/conteneur';
-import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
+import { ResumePersonnageDto } from '../models/personnage/ResumePersonnageDto';
+import { Modificateurs } from '../models/Modificateurs';
 
 @Component({
   imports: [
@@ -31,18 +32,14 @@ import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
           <mat-card-subtitle>{{ resume.type }} - {{ resume.famille }}</mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
-          @let resumeAddictions = resume.resumeAddictions;
-          @if (resumeAddictions) {
-            @if (resumeAddictions.agonie) {
+          @let modif = modificateurs();
+          @if (modif) {
+            @if (modif.agonie) {
               <div class="alerte">Vous êtes a l'agonie !</div>
             }
-            {{
-              getTexteAddictions(resumeAddictions.nbAddictions) +
-              ' ' +
-              getTexteManque(resumeAddictions.nbManques)
-            }}
+            {{ getTexteAddictions(modif.nbAddictions) + ' ' + getTexteManque(modif.nbManques) }}
             <div class="texte-secondary">
-              {{ getTexteEffet(resumeAddictions.malusPv) }}
+              {{ getTexteEffet(modif.malusPv) }}
             </div>
           }
         </mat-card-content>
@@ -53,6 +50,7 @@ import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
 })
 export class ResumePerso {
   readonly resumePersonnage = input.required<ResumePersonnageDto>();
+  readonly modificateurs = input<Modificateurs | null>(null);
   readonly t = effect(() => console.log(this.resumePersonnage()));
 
   protected getTexteAddictions(nbAddictions: number): string {

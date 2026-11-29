@@ -1,6 +1,7 @@
 <app-header [titre]="'Acceuil'"></app-header>
-@if(resumePerso) {
-  <app-resume-perso [resumePersonnage]="resumePerso"></app-resume-perso>
+@let perso = personnage();
+@if(perso) {
+  <app-resume-perso [resumePersonnage]="perso" [modificateurs]="modificateurs()"></app-resume-perso>
 }
 
 <app-conteneur>
