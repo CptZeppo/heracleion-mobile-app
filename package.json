@@ -13,7 +13,8 @@
     "run_front_detach": "ng serve --host 192.168.1.24",
     "build_apks": "npm run build && npx cap sync && npm run build_assets && npm run gradle_build_android",
     "build_assets": "npx @capacitor/assets generate --iconBackgroundColor #111111 --iconBackgroundColorDark #111111 --splashBackgroundColor #111111 --splashBackgroundColorDark #111111",
-    "gradle_build_android": "cd android && gradlew app:clean && gradlew app:build"
+    "gradle_build_android": "cd android && gradlew app:clean && gradlew app:build",
+    "deploy_github_pages": "ng deploy --build-target=heracleion-pda:build:github"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
@@ -42,6 +43,7 @@
     "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^8.5.0",
     "@tailwindcss/postcss": "^4.1.12",
+    "angular-cli-ghpages": "^3.1.2",
     "jsdom": "^28.0.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",

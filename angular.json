@@ -58,6 +58,15 @@
                   "with": "src/environments/environment.development.ts"
                 }
               ]
+            },
+            "github": {
+              "baseHref": "/heracleion-mobile-app/",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.github.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -70,12 +79,18 @@
             },
             "development": {
               "buildTarget": "heracleion-pda:build:development"
+            },
+            "github": {
+              "buildTarget": "heracleion-pda:build:github"
             }
           },
           "defaultConfiguration": "development"
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "deploy": {
+          "builder": "angular-cli-ghpages:deploy"
         }
       }
     }

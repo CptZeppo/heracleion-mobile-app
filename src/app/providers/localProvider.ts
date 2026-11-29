@@ -12,7 +12,7 @@ import { NewTransactionDto } from '../models/argent/newTransactionDto';
 export class LocalProvider implements prodider {
   private _http = inject(HttpClient);
 
-  private readonly base = '/local_data';
+  private readonly base = `${environment.baseHref}/local_data`;
 
   getPersonnagesDto(persos: Personnage[]) {
     if (persos && persos.length > 0) {

@@ -6,4 +6,5 @@ export const environment = {
   overrideDelayNotif: 0,
   backendUrl: 'http://192.168.1.24:8081',
   maxTimeout: 5000,
+  baseHref: ''
 };

@@ -33,7 +33,7 @@ export class App {
     inject(SessionService).init();
 
     iconRegistry.addSvgIconResolver((name) =>
-      sanitizer.bypassSecurityTrustResourceUrl(`/icons/${name}.svg`),
+      sanitizer.bypassSecurityTrustResourceUrl(`${environment.baseHref}/icons/${name}.svg`),
     );
     loader.stopLoading();
   }
