@@ -1,4 +1,4 @@
-import { Famille, TypePerso } from '../models/personnage/Personnage';
+import { Famille, TypePerso } from './personnage/Personnage';
 
 export interface ResumePersonnageDto {
   nom: string;

@@ -7,7 +7,7 @@ import {
   MatCardTitle,
 } from '@angular/material/card';
 import { Conteneur } from '../conteneur/conteneur';
-import { ResumePersonnageDto } from './ResumePersonnageDto';
+import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
 
 @Component({
   imports: [

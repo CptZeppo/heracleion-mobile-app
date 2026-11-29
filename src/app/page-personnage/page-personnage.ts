@@ -3,7 +3,7 @@ import { Header } from '../header/header';
 import { SessionService } from '../services/sessionService';
 import { Classe } from './classe/classe';
 import { ResumePerso } from '../resume-perso/resumePerso';
-import { ResumePersonnageDto } from '../resume-perso/ResumePersonnageDto';
+import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
 
 @Component({
   imports: [Header, Classe, ResumePerso],

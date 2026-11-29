@@ -13,7 +13,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { DialogConfirmation } from '../dialog-confirmation/dialog-confirmation';
 import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
 import { getArticleAddiction, getNomAddiction, plus12heures } from '../util';
-import { ResumePersonnageDto } from '../resume-perso/ResumePersonnageDto';
+import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
 
 @Service()
 export class AddictionService {
