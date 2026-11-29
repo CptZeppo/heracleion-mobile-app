@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { EFFET_DEFAUT, EffetAddiction } from '../../models/addiction/EffetAddiction';
+import { EffetAddiction } from '../../models/addiction/EffetAddiction';
 
 @Component({
   imports: [],
@@ -28,6 +28,6 @@ import { EFFET_DEFAUT, EffetAddiction } from '../../models/addiction/EffetAddict
   ],
 })
 export class ComposentEffetManque {
-  readonly effet = input<EffetAddiction>(EFFET_DEFAUT);
+  readonly effet = input.required<EffetAddiction>();
   readonly agonie = computed<boolean>(() => this.effet().pv <= -3);
 }

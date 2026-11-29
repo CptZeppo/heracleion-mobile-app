@@ -73,7 +73,7 @@ export class Header {
   private readonly url = toSignal(this._activatedRoute.url);
   readonly connecte = this._sessionService.estConnecte;
   readonly horsLigne = inject(NetworkService).horsLigne;
-  readonly titre = input<string>('');
+  readonly titre = input.required<string>();
   readonly isHome = computed(() => {
     const url = this.url();
     return (

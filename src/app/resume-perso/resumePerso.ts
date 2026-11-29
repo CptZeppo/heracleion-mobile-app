@@ -22,39 +22,37 @@ import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
   selector: 'app-resume-perso',
   template: `
     @let resume = resumePersonnage();
-    @if (resume) {
-      <app-conteneur>
-        <mat-card>
-          <mat-card-header>
-            <mat-card-title>
-              {{ resume.nom }}
-            </mat-card-title>
-            <mat-card-subtitle>{{ resume.type }} - {{ resume.famille }}</mat-card-subtitle>
-          </mat-card-header>
-          <mat-card-content>
-            @let resumeAddictions = resume.resumeAddictions;
-            @if (resumeAddictions) {
-              @if (resumeAddictions.agonie) {
-                <div class="alerte">Vous êtes a l'agonie !</div>
-              }
-              {{
-                getTexteAddictions(resumeAddictions.nbAddictions) +
-                  ' ' +
-                  getTexteManque(resumeAddictions.nbManques)
-              }}
-              <div class="texte-secondary">
-                {{ getTexteEffet(resumeAddictions.malusPv) }}
-              </div>
+    <app-conteneur>
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>
+            {{ resume.nom }}
+          </mat-card-title>
+          <mat-card-subtitle>{{ resume.type }} - {{ resume.famille }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          @let resumeAddictions = resume.resumeAddictions;
+          @if (resumeAddictions) {
+            @if (resumeAddictions.agonie) {
+              <div class="alerte">Vous êtes a l'agonie !</div>
             }
-          </mat-card-content>
-        </mat-card>
-      </app-conteneur>
-    }
+            {{
+              getTexteAddictions(resumeAddictions.nbAddictions) +
+              ' ' +
+              getTexteManque(resumeAddictions.nbManques)
+            }}
+            <div class="texte-secondary">
+              {{ getTexteEffet(resumeAddictions.malusPv) }}
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+    </app-conteneur>
   `,
   styles: [``],
 })
 export class ResumePerso {
-  readonly resumePersonnage = input<ResumePersonnageDto | null>(null);
+  readonly resumePersonnage = input.required<ResumePersonnageDto>();
   readonly t = effect(() => console.log(this.resumePersonnage()));
 
   protected getTexteAddictions(nbAddictions: number): string {

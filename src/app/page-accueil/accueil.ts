@@ -33,4 +33,7 @@ export class Accueil {
   protected toArgent() {
     this._router.navigate(['/argent']);
   }
+  protected toSoins() {
+    this._router.navigate(['/soins']);
+  }
 }

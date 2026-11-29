@@ -29,5 +29,5 @@ import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/m
   styles: [``],
 })
 export class Classe {
-  readonly classe = input<PersonnageClasse | null>(null);
+  readonly classe = input.required<PersonnageClasse>();
 }

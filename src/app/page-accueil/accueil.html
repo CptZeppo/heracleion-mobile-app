@@ -1,6 +1,7 @@
 <app-header [titre]="'Acceuil'"></app-header>
-
-<app-resume-perso [resumePersonnage]="resumePerso"></app-resume-perso>
+@if(resumePerso) {
+  <app-resume-perso [resumePersonnage]="resumePerso"></app-resume-perso>
+}
 
 <app-conteneur>
   <mat-list>
@@ -20,6 +21,11 @@
     <mat-list-item>
       <button (click)="toArgent()" matButton="filled">
         Gestion argent
+      </button>
+    </mat-list-item>
+    <mat-list-item>
+      <button (click)="toSoins()" matButton="filled">
+        Gestion soins
       </button>
     </mat-list-item>
   </mat-list>

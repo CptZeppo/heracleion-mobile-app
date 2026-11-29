@@ -369,7 +369,7 @@
               }
             ],
             "rang": 2,
-            "type": "HACKER"
+            "type": "MEDECIN"
           },
           {
             "archetype": "INGENIEUR",
@@ -383,7 +383,7 @@
                 "effet": "Le Soudeur sait redresser la tôle, reconnecter les fils et poncer les plaques. Il\npeut soigner une IA d’1 PV en 5 min, par IA. Il peut également réactiver une IA\ninstantanément, au lieu d’attendre la fin des 2 minutes de désactivation par arme\nélectrique."
               }
             ],
-            "rang": 1,
+            "rang": 5,
             "type": "ROBOTICIEN"
           }
         ],

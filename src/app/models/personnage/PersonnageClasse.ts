@@ -10,5 +10,15 @@ export interface Competence {
   effet: string;
 }
 
-export type Archetype = 'ADMINISTRATEUR' | 'Chercheur' | 'Soldat' | 'Artisan' | 'Ingénieur';
-export type TypeClasse = 'ADMINISTRATEUR' | 'Chercheur' | 'Soldat' | 'Artisan' | 'Ingénieur';
+export type Archetype = 'ADMINISTRATEUR' | 'CHERCHEUR' | 'SOLDAT' | 'ARTISAN' | 'INGENIEUR';
+export type TypeClasse =
+  | 'JURISTE'
+  | 'COMMERCIAL'
+  | 'MEDECIN'
+  | 'HACKER'
+  | 'INFANTERIE'
+  | 'TACTICIEN'
+  | 'DISTILLATION'
+  | 'CHIMIE'
+  | 'MECANICIEN'
+  | 'ROBOTICIEN';

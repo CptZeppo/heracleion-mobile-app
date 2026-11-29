@@ -6,6 +6,7 @@ import { Accueil } from './page-accueil/accueil';
 import { deconnexionGuard } from './deconnexion-guard';
 import { PagePersonnage } from './page-personnage/page-personnage';
 import { PageArgent } from './page-argent/page-argent';
+import { PageSoins } from './page-soins/page-soins';
 
 export const routes: Routes = [
   {
@@ -31,6 +32,11 @@ export const routes: Routes = [
   {
     path: 'argent',
     component: PageArgent,
+    canActivate: [estConnecterGuard],
+  },
+  {
+    path: 'soins',
+    component: PageSoins,
     canActivate: [estConnecterGuard],
   },
   { path: '**', redirectTo: '' },
