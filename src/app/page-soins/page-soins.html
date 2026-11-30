@@ -1,0 +1,35 @@
+@let perso = personnage();
+<app-header [titre]="'Gestion soins'"></app-header>
+@if (perso) {
+
+  @let conval = convalescence();
+  @let s = sequelles();
+  @if(conval || s.length > 0) {
+    <app-conteneur>
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Séquelles</mat-card-title>
+
+          @if(conval > 0) {
+            <mat-card-subtitle>Encore {{conval}} minutes de convalescence</mat-card-subtitle>
+          }
+        </mat-card-header>
+        <mat-card-content>
+          @for (consequence of s; track consequence.nom) {
+            <details>
+              <summary>{{ consequence.nom }}</summary>
+              {{ consequence.description }}
+            </details>
+          }
+        </mat-card-content>
+      </mat-card>
+    </app-conteneur>
+  }
+
+
+  <app-soins [typePerso]="perso.type" [rangMedecin]="0" [rangRoboticien]="0" [recevoirSoins]="true"></app-soins>
+
+  @if (peutSoigner()) {
+    <app-soins [rangMedecin]="rangMedecin()" [rangRoboticien]="rangRoboticien()" [recevoirSoins]="false"></app-soins>
+  }
+}

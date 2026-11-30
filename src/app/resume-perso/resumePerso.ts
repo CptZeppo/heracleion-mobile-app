@@ -7,7 +7,8 @@ import {
   MatCardTitle,
 } from '@angular/material/card';
 import { Conteneur } from '../conteneur/conteneur';
-import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
+import { ResumePersonnageDto } from '../models/personnage/ResumePersonnageDto';
+import { Modificateurs } from '../models/Modificateurs';
 
 @Component({
   imports: [
@@ -22,39 +23,42 @@ import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
   selector: 'app-resume-perso',
   template: `
     @let resume = resumePersonnage();
-    @if (resume) {
-      <app-conteneur>
-        <mat-card>
-          <mat-card-header>
-            <mat-card-title>
-              {{ resume.nom }}
-            </mat-card-title>
-            <mat-card-subtitle>{{ resume.type }} - {{ resume.famille }}</mat-card-subtitle>
-          </mat-card-header>
-          <mat-card-content>
-            @let resumeAddictions = resume.resumeAddictions;
-            @if (resumeAddictions) {
-              @if (resumeAddictions.agonie) {
-                <div class="alerte">Vous êtes a l'agonie !</div>
-              }
-              {{
-                getTexteAddictions(resumeAddictions.nbAddictions) +
-                  ' ' +
-                  getTexteManque(resumeAddictions.nbManques)
-              }}
-              <div class="texte-secondary">
-                {{ getTexteEffet(resumeAddictions.malusPv) }}
-              </div>
+    <app-conteneur>
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>
+            {{ resume.nom }}
+          </mat-card-title>
+          <mat-card-subtitle>{{ resume.type }} - {{ resume.famille }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          @let modif = modificateurs();
+          @if (modif) {
+            @if (modif.agonie) {
+              <div class="alerte">Vous êtes a l'agonie !</div>
             }
-          </mat-card-content>
-        </mat-card>
-      </app-conteneur>
-    }
+            @if (modif.convalescence) {
+              <div class="texte-secondary">Vous êtes êtes en convalescence</div>
+            }
+            <div class="texte-secondary">
+              {{ getTexteEffet(modif.malusPv) }}
+            </div>
+            <div>
+              {{ getTexteAddictions(modif.nbAddictions) + ' ' + getTexteManque(modif.nbManques) }}
+            </div>
+            <div>
+              {{ getTexteSequelles(modif.nbSequelles) }}
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+    </app-conteneur>
   `,
   styles: [``],
 })
 export class ResumePerso {
-  readonly resumePersonnage = input<ResumePersonnageDto | null>(null);
+  readonly resumePersonnage = input.required<ResumePersonnageDto>();
+  readonly modificateurs = input<Modificateurs | null>(null);
   readonly t = effect(() => console.log(this.resumePersonnage()));
 
   protected getTexteAddictions(nbAddictions: number): string {
@@ -79,5 +83,13 @@ export class ResumePerso {
     }
     const pluriel = malusPv > 1 ? 's' : '';
     return `Santé max ${malusPv} PV${pluriel}`;
+  }
+
+  protected getTexteSequelles(nbSequelles: number): string {
+    if (nbSequelles <= 0) {
+      return '';
+    }
+    const pluriel = nbSequelles > 1 ? 's' : '';
+    return `${nbSequelles} séquelle${pluriel}`;
   }
 }

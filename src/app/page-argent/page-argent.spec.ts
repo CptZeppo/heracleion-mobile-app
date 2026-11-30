@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PageArgent } from './page-argent';
 
-describe('PageArgent', () => {
+describe('PageSoins', () => {
   let component: PageArgent;
   let fixture: ComponentFixture<PageArgent>;
 

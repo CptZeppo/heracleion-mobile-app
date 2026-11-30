@@ -32,10 +32,12 @@
             "type": "JURISTE"
           }
         ],
+        "dateFinConvalescence": null,
         "dateMAJ": "2026-09-19T16:25:32.947569",
         "famille": "Karchenko",
         "identifiant": "idHumain1",
         "nom": "humain 1",
+        "sequelles": [],
         "solde": 100,
         "transactions": [],
         "type": "Humain"
@@ -105,10 +107,12 @@
             "type": "HACKER"
           }
         ],
+        "dateFinConvalescence": null,
         "dateMAJ": "2026-09-19T16:25:33.029943",
         "famille": "Lancaster",
         "identifiant": "idIA1",
         "nom": "IA 1",
+        "sequelles": [],
         "solde": 100,
         "transactions": [],
         "type": "IA"
@@ -174,10 +178,12 @@
             "type": "DISTILLATION"
           }
         ],
+        "dateFinConvalescence": null,
         "dateMAJ": "2026-09-19T16:25:33.033931",
         "famille": "Maguyuk",
         "identifiant": "idHumain2",
         "nom": "humain 2",
+        "sequelles": [],
         "solde": 100,
         "transactions": [],
         "type": "Humain"
@@ -213,10 +219,12 @@
             "type": "CHIMIE"
           }
         ],
+        "dateFinConvalescence": null,
         "dateMAJ": "2026-09-19T16:25:33.03593",
         "famille": "Reisenbach",
         "identifiant": "idIA2",
         "nom": "IA 2",
+        "sequelles": [],
         "solde": 100,
         "transactions": [],
         "type": "IA"
@@ -273,10 +281,12 @@
             "type": "MECANICIEN"
           }
         ],
+        "dateFinConvalescence": null,
         "dateMAJ": "2026-09-19T16:25:33.039935",
         "famille": "Scarlese",
         "identifiant": "tous",
         "nom": "Toutes les addictions",
+        "sequelles": [],
         "solde": 100,
         "transactions": [],
         "type": "Humain"
@@ -312,10 +322,12 @@
             "type": "ROBOTICIEN"
           }
         ],
+        "dateFinConvalescence": null,
         "dateMAJ": "2026-09-19T16:25:33.042921",
         "famille": "Independant",
         "identifiant": "letal",
         "nom": "Toutes les addictions",
+        "sequelles": [],
         "solde": 100,
         "transactions": [],
         "type": "Humain"
@@ -323,29 +335,29 @@
       {
         "addictions": [
           {
-            "active": false,
-            "dernierePrise": "2026-11-22T18:32:10.665513",
+            "active": true,
+            "dernierePrise": "2026-11-30T22:29:32.862568",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "ALCOOL"
           },
           {
-            "active": true,
-            "dernierePrise": "2026-11-22T18:32:10.665513",
+            "active": false,
+            "dernierePrise": "2026-11-30T22:29:32.862568",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "DROGUE"
           },
           {
             "active": false,
-            "dernierePrise": "2026-11-22T18:32:10.665513",
+            "dernierePrise": "2026-11-30T22:29:32.862568",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "JEUX_ARGENT"
           },
           {
             "active": false,
-            "dernierePrise": "2026-11-22T18:32:10.665513",
+            "dernierePrise": "2026-11-30T22:29:32.862568",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "SEXE"
@@ -387,24 +399,101 @@
             "type": "ROBOTICIEN"
           }
         ],
+        "dateFinConvalescence": null,
         "dateMAJ": "2026-11-22T00:00:00",
         "famille": "Lancaster",
         "identifiant": "demo",
         "nom": "Demo McDemo",
+        "sequelles": [
+          {
+            "type": "PARALYSE"
+          },
+          {
+            "type": "NECROSE_CORRUPTION"
+          }
+        ],
         "solde": 1000,
         "transactions": [
           {
-            "date": "2026-11-22T18:32:10.668037",
+            "date": "2026-11-30T22:29:32.865562",
             "montant": 1000,
             "typeTransaction": "COMPTE_VERS_CREDISTICK"
           },
           {
-            "date": "2026-11-22T18:32:10.668037",
+            "date": "2026-11-30T22:29:32.865562",
             "montant": 1000,
             "typeTransaction": "CREDISTICK_VERS_COMPTE"
           }
         ],
         "type": "IA"
+      },
+      {
+        "addictions": [
+          {
+            "active": true,
+            "dernierePrise": "2026-11-30T22:29:32.862568",
+            "doses": 0,
+            "nbManquePrecedent": 0,
+            "type": "DROGUE"
+          }
+        ],
+        "classes": [
+          {
+            "archetype": "CHERCHEUR",
+            "competences": [
+              {
+                "nom": "Analyse Biologique",
+                "effet": "Permet d'obtenir des informations sur des objets de type Organique."
+              },
+              {
+                "nom": "Interne",
+                "effet": "L’Interne peut arrêter des saignements, prévenir l’infection des plaies et peut\nstabiliser un patient humain tombé à 0 PV.\nTant que l’Interne est au chevet du patient, celui-ci ne peut pas mourir."
+              },
+              {
+                "nom": "Docteur",
+                "effet": "Le Docteur traite les blessures et les maladies, suture les plaies, injecte des\nproduits pharmaceutiques, etc.\nIl peut soigner 1 PV en 5 minutes de soins légers, par personne."
+              },
+              {
+                "nom": "Urgentiste",
+                "effet": "L’Urgentiste peut travailler dans les pires conditions et se débrouiller avec les\nmoyens du bord. Il peut utiliser une dose d’alcool pur ou une dose d’alcool fort\n(vodka, tequila, etc.) au lieu d’un antiseptique.\nIl peut également soigner un blessé en dehors des zones stériles en réduisant les\nconséquences négatives (voir avec orga)."
+              },
+              {
+                "nom": "Chirurgien",
+                "effet": "Le Chirurgien est entraîné à réaliser des opérations, des greffes d’organes ou\nd’implants, s’il possède les produits et le matériel nécessaires.\nIl peut soigner 2 PV/10 min ou 3 PV/15 min de soins lourds, par personne."
+              }
+            ],
+            "rang": 4,
+            "type": "MEDECIN"
+          },
+          {
+            "archetype": "INGENIEUR",
+            "competences": [
+              {
+                "nom": "Petites mains",
+                "effet": "Vous possédez une équipe technique capable de récolter à votre place."
+              },
+              {
+                "nom": "Soudeur",
+                "effet": "Le Soudeur sait redresser la tôle, reconnecter les fils et poncer les plaques. Il\npeut soigner une IA d’1 PV en 5 min, par IA. Il peut également réactiver une IA\ninstantanément, au lieu d’attendre la fin des 2 minutes de désactivation par arme\nélectrique."
+              },
+              {
+                "nom": "Ferrailleur",
+                "effet": "Le Ferrailleur est le vautour de la bande.\nIl est capable de récupérer les ressources électroniques d'une IA tombée à 0 PV.\nIl peut également stabiliser l’IA tombée à 0 PV."
+              }
+            ],
+            "rang": 2,
+            "type": "ROBOTICIEN"
+          }
+        ],
+        "dateFinConvalescence": null,
+        "dateMAJ": "2026-11-22T00:00:00",
+        "famille": "Maguyuk",
+        "identifiant": "maguyuk",
+        "nom": "Chena Maguyuk",
+        "sequelles": [],
+        "solde": 1000,
+        "transactions": [],
+        "type": "Humain"
       }
     ]
   },

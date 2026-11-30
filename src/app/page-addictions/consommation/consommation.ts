@@ -10,14 +10,12 @@ import { DialogConfirmation } from '../../dialog-confirmation/dialog-confirmatio
   selector: 'app-consommation',
   template: `
     <p>{{ getTexteDose() }}</p>
-    @if (addiction()) {
-      <button (click)="conso()" matButton="filled">{{ getTexteBouton() }}</button>
-    }
+    <button (click)="conso()" matButton="filled">{{ getTexteBouton() }}</button>
   `,
   styles: [``],
 })
 export class Consommation {
-  readonly addiction = input<Addiction | null>(null);
+  readonly addiction = input.required<Addiction>();
   readonly doses = computed(() => this.addiction()?.doses() ?? 0);
   private readonly _service = inject(AddictionService);
   private readonly _dialog = inject(MatDialog);

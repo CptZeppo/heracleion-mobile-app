@@ -41,7 +41,7 @@ import { scanQrCode } from '../util';
     FormsModule,
     MatInput,
   ],
-  selector: 'app-accueil',
+  selector: 'app-argent',
   styleUrl: './page-argent.scss',
   templateUrl: './page-argent.html',
 })

@@ -7,7 +7,7 @@ import { DatePipe } from '@angular/common';
   selector: 'app-transaction',
   template: `
     @let list = transactions();
-    @if (list && list.length > 0) {
+    @if (list.length > 0) {
       <details>
         <summary>Historique</summary>
         @for (transaction of list; track transaction.date) {
@@ -19,7 +19,7 @@ import { DatePipe } from '@angular/common';
   styles: [``],
 })
 export class HistoTransaction {
-  readonly transactions = input<Transaction[]>([]);
+  readonly transactions = input.required<Transaction[]>();
   readonly typeHisto = input<'COMPTE' | 'CREDISTICK'>('CREDISTICK');
 
   protected texte(transaction: Transaction) {

@@ -1,17 +1,18 @@
 import { PersonnageAddiction } from './PersonnageAddiction';
 import { PersonnageClasse } from './PersonnageClasse';
 import { Transaction } from '../argent/transaction';
+import { ResumePersonnageDto } from './ResumePersonnageDto';
+import { PersonnageSequelle } from './PersonnageSequelle';
 
-export interface Personnage {
+export interface Personnage extends ResumePersonnageDto {
   identifiant: string;
-  nom: string;
-  type: TypePerso;
-  famille: Famille;
   addictions: PersonnageAddiction[];
   classes: PersonnageClasse[];
   solde: number;
   transactions: Transaction[];
   dateMAJ: Date;
+  dateFinConvalescence: Date | null;
+  sequelles: PersonnageSequelle[];
 }
 
 export type Famille =

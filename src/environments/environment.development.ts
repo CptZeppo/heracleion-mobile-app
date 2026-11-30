@@ -1,6 +1,6 @@
 export const environment = {
   prod: false,
-  frequenceHorlogeEnSecondes: 160,
+  frequenceHorlogeEnSecondes: 1,
   modeBorne: false,
   tempsMaxPauseAvantDecoEnSecondes: 60,
   overrideDelayNotif: 0,

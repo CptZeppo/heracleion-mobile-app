@@ -1,8 +1,7 @@
-import { computed, DestroyRef, inject, Service, signal } from '@angular/core';
+import { computed, inject, Service, signal } from '@angular/core';
 import { SessionService } from './sessionService';
 import { Addiction, TypeAddiction } from '../models/addiction/Addiction';
 import { EFFET_DEFAUT, EffetAddiction } from '../models/addiction/EffetAddiction';
-import { environment } from '../../environments/environment';
 import {
   EFFETS_DROGUES_ALCOOLS,
   EFFETS_JEUX_ARGENT,
@@ -12,16 +11,16 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { DialogConfirmation } from '../dialog-confirmation/dialog-confirmation';
 import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
-import { getArticleAddiction, getNomAddiction, plus12heures } from '../util';
-import { ResumePersonnageDto } from '../models/ResumePersonnageDto';
+import { getArticleAddiction, getNomAddiction, milliSecsToMinutes, plus12heures } from '../util';
+import { HorlogeService } from './horlogeService';
+import { tap } from 'rxjs';
 
 @Service()
 export class AddictionService {
   private readonly _sessionService = inject(SessionService);
   private readonly _dialog = inject(MatDialog);
-  private readonly _horlogeMinute = setInterval(
-    () => this.updateTimers(),
-    environment.frequenceHorlogeEnSecondes * 1000,
+  private readonly _horlogeMinute = inject(HorlogeService).horloge.pipe(
+    tap(() => this.updateTimers()),
   );
 
   readonly personnage = this._sessionService.personnage;
@@ -32,11 +31,9 @@ export class AddictionService {
     }
     return perso.addictions.map((a) => this.creerAddiction(a));
   });
-  public readonly hasManque = computed(() => this.addictions().filter((addiction) => addiction.manque()).length > 0);
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
-    destroyRef.onDestroy(() => clearInterval(this._horlogeMinute));
+    this._horlogeMinute.subscribe();
   }
 
   private updateTimers() {
@@ -126,7 +123,7 @@ export class AddictionService {
     }
     const momentManque = plus12heures(momentPrise);
     const diff = momentManque.getTime() - new Date().getTime();
-    return Math.trunc(diff / 1000 / 60);
+    return milliSecsToMinutes(diff);
   }
 
   private getEtatManque(tempsEnMinute: number) {
@@ -189,32 +186,5 @@ export class AddictionService {
     const article = getArticleAddiction(nom);
     const substance = getNomAddiction(nom);
     return `Vous êtes maintenant addicte à ${article}<span class='texte-secondary'>${substance}</span>`;
-  }
-
-  public getResumePerso() {
-    const perso = this.personnage();
-    if (perso == null) {
-      return null;
-    }
-    return {
-      nom: perso.nom,
-      type: perso.type,
-      famille: perso.famille,
-      resumeAddictions: this.mapToResumeAdiction(),
-    } satisfies ResumePersonnageDto as ResumePersonnageDto;
-  }
-
-  protected mapToResumeAdiction() {
-    const addiction = this.addictions();
-    const addictionsActives = this.addictions().filter(a => a.active);
-    if(!addictionsActives.length) {
-      return null;
-    }
-    return {
-      nbAddictions: addictionsActives.length,
-      nbManques: addiction.filter((a) => a.manque()).length,
-      malusPv: addiction.map((addiction) => addiction.effet().pv).reduce((a, b) => a + b),
-      agonie: addiction.filter((addiction) => addiction.effet().agonie).length > 0,
-    };
   }
 }
