@@ -1,12 +1,13 @@
 import { computed, effect, inject, Service, signal } from '@angular/core';
 import { HorlogeService } from './horlogeService';
 import { tap } from 'rxjs';
-import { Consequence, CONSEQUENCES_HUMAIN, CONSEQUENCES_IA } from '../models/soins/consequence';
+import { Consequence, CONSEQUENCES_HUMAIN, CONSEQUENCES_IA, MORT } from '../models/soins/consequence';
 import { DialogConfirmation } from '../dialog-confirmation/dialog-confirmation';
 import { MatDialog } from '@angular/material/dialog';
 import { SessionService } from './sessionService';
 import { TypePerso } from '../models/personnage/Personnage';
 import { milliSecsToMinutes, plusXMinutes } from '../util';
+import { PersonnageSequelle, TypeSequelle } from '../models/personnage/PersonnageSequelle';
 
 @Service()
 export class SoinsService {
@@ -21,13 +22,12 @@ export class SoinsService {
 
   public sequelles = computed(() => {
     const perso = this.perso();
-    console.warn(perso?.sequelles, perso?.dateFinConvalescence)
     if (!perso) {
       return [];
     }
     const consequences = this.getConsequences(perso.type);
     return perso.sequelles
-      .map((enumNumber) => consequences.find((c) => c.enumNumber === enumNumber))
+      .map((seq) => consequences.find((c) => c.typeSequelle === seq.type))
       .filter((c) => !!c);
   });
 
@@ -49,7 +49,7 @@ export class SoinsService {
   }
 
   public getConsequences(typePerso: TypePerso | null) {
-    return (typePerso === 'HUMAIN' ? CONSEQUENCES_HUMAIN : CONSEQUENCES_IA).sort((a, b) => a.enumNumber - b.enumNumber);
+    return typePerso === 'HUMAIN' ? CONSEQUENCES_HUMAIN : CONSEQUENCES_IA;
   }
 
   public afficherConsequence(nbConsequence: number, consequences: Consequence[]) {
@@ -68,7 +68,7 @@ export class SoinsService {
     for (let i = 0; i < nbConsequence; i++) {
       const ind = Math.floor(Math.random() * consequences.length);
       const spliceResult = consequences.splice(ind, 1);
-      if (spliceResult[0].enumNumber === 5) {
+      if (spliceResult[0] === MORT) {
         return spliceResult;
       }
       result = [...result, ...spliceResult];
@@ -89,7 +89,7 @@ export class SoinsService {
     this.convalescence.set(diff);
   }
 
-  newConvalescence(sequelles: number[], isChirurgie: boolean) {
+  newConvalescence(sequelles: TypeSequelle[], isChirurgie: boolean) {
     console.warn(sequelles);
     const perso = this.perso();
     if (!perso) {
@@ -97,8 +97,11 @@ export class SoinsService {
     }
     const minutes = isChirurgie ? 60 : 5;
     const dateFinConvalescence = new Date(plusXMinutes(minutes));
-
-    perso.sequelles = sequelles;
+    perso.sequelles = sequelles.map((type) => {
+      return {
+        type: type,
+      } satisfies PersonnageSequelle as PersonnageSequelle;
+    });
     perso.dateFinConvalescence = dateFinConvalescence;
     this._sessionService.update(perso);
   }

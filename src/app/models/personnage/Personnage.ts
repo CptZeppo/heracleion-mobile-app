@@ -2,6 +2,7 @@ import { PersonnageAddiction } from './PersonnageAddiction';
 import { PersonnageClasse } from './PersonnageClasse';
 import { Transaction } from '../argent/transaction';
 import { ResumePersonnageDto } from './ResumePersonnageDto';
+import { PersonnageSequelle } from './PersonnageSequelle';
 
 export interface Personnage extends ResumePersonnageDto {
   identifiant: string;
@@ -11,7 +12,7 @@ export interface Personnage extends ResumePersonnageDto {
   transactions: Transaction[];
   dateMAJ: Date;
   dateFinConvalescence: Date | null;
-  sequelles: number[];
+  sequelles: PersonnageSequelle[];
 }
 
 export type Famille =

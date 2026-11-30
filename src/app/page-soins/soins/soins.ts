@@ -13,6 +13,7 @@ import { MatCheckbox } from '@angular/material/checkbox';
 import { TypePerso } from '../../models/personnage/Personnage';
 import { MatButton } from '@angular/material/button';
 import { SoinsService } from '../../services/soinsService';
+import { TypeSequelle } from '../../models/personnage/PersonnageSequelle';
 
 @Component({
   imports: [
@@ -40,7 +41,7 @@ import { SoinsService } from '../../services/soinsService';
           @if (!recevoir) {
             <section>
               <label>Type de patient : </label>
-              <mat-radio-group [(ngModel)]="typePatient">
+              <mat-radio-group [(ngModel)]="typePatient" (change)="updateTypeSoins()">
                 <mat-radio-button value="HUMAIN" [disabled]="rangMedecin() < 2">
                   Humain
                 </mat-radio-button>
@@ -59,7 +60,8 @@ import { SoinsService } from '../../services/soinsService';
               </mat-radio-button>
             </mat-radio-group>
           </section>
-          @if (isChirurgie()) {
+          @let chir = isChirurgie();
+          @if (chir) {
             <section>
               <label>Type de chirurgie : </label>
               <mat-radio-group [(ngModel)]="typeChirurgie">
@@ -70,8 +72,8 @@ import { SoinsService } from '../../services/soinsService';
             <section>
               @if (recevoir) {
                 <label>Séquelles : </label>
-                @for (consequence of sequellesPossibles(); track consequence.enumNumber) {
-                  <mat-checkbox (change)="addSequelle($event.checked, consequence.enumNumber)">{{
+                @for (consequence of sequellesPossibles(); track consequence.typeSequelle) {
+                  <mat-checkbox (change)="addSequelle($event.checked, consequence.typeSequelle)">{{
                     consequence.nom
                   }}</mat-checkbox>
                 }
@@ -85,10 +87,10 @@ import { SoinsService } from '../../services/soinsService';
         <mat-card-actions class="texte-secondary">
           @if (recevoir) {
             <button (click)="newConvalescence()" matButton="filled">Recevoir le soins</button>
-          } @else {
+          } @else if (chir) {
             RP de {{ tempsRP() }} minutes pour rendre {{ pvSoigne() }} PV après une convalescence de
             {{ convalescence() }}. <br />
-            <button (click)="afficherConsequence()" matButton="filled">Pratiquer le soins</button>
+            <button (click)="afficherConsequence()" matButton="filled">Conséquences</button>
           }
         </mat-card-actions>
       </mat-card>
@@ -129,7 +131,7 @@ export class Soins {
   });
 
   protected readonly sequellesPossibles = computed(() =>
-    this.consequencesPossibles().filter((c) => c.enumNumber !== 0 && c.enumNumber !== 5),
+    this.consequencesPossibles().filter((c) => c.typeSequelle !== null),
   );
 
   protected typeSoins = signal<'premier_soins' | 'chirurgie'>('premier_soins');
@@ -154,7 +156,13 @@ export class Soins {
   protected sterile = signal<boolean>(false);
   protected morphine = signal<boolean>(false);
 
-  protected sequelles = signal<number[]>([]);
+  protected sequelles = signal<TypeSequelle[]>([]);
+
+  protected updateTypeSoins(): void {
+    if (this.isChirurgie() && !this.peutFaireChirurgie()) {
+      this.typeSoins.set('premier_soins');
+    }
+  }
 
   protected getNbConsequences() {
     if (!this.isChirurgie()) {
@@ -170,13 +178,16 @@ export class Soins {
     return nbConsequence;
   }
 
-  protected addSequelle(ajout: boolean, enumNumber: number) {
-    const sequelles = this.sequelles();
-    if (ajout) {
-      this.sequelles.set([...sequelles, enumNumber]);
+  protected addSequelle(ajout: boolean, typeSequelle: TypeSequelle | null) {
+    if (typeSequelle == null) {
       return;
     }
-    this.sequelles.set([...sequelles.filter((s) => s !== enumNumber)]);
+    const sequelles = this.sequelles();
+    if (ajout) {
+      this.sequelles.set([...sequelles, typeSequelle]);
+      return;
+    }
+    this.sequelles.set([...sequelles.filter((s) => s !== typeSequelle)]);
   }
 
   protected afficherConsequence() {
