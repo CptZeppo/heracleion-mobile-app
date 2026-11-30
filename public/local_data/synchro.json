@@ -30,6 +30,17 @@
             ],
             "rang": 2,
             "type": "JURISTE"
+          },
+          {
+            "archetype": "FAMILLE",
+            "competences": [
+              {
+                "nom": "Toxico",
+                "effet": "Il est important de s’assurer de la qualité de la marchandise, on\nne voudrait pas se faire rouler dans la farine ! À force de goûter à\ntout et de jouer avec les frontières de l’overdose, les Karchenko ont\ndéveloppé une tolérance aux drogues des bas-quartiers.\nVous ignorez les effets négatifs de la première dose (drogue ou alcool)\nconsommée (1 fois par demi-journée).\nCependant, cette dose ne pourra pas assouvir votre dépendance.\n"
+              }
+            ],
+            "rang": 0,
+            "type": "KARCENKO"
           }
         ],
         "dateFinConvalescence": null,
@@ -105,6 +116,17 @@
             ],
             "rang": 1,
             "type": "HACKER"
+          },
+          {
+            "archetype": "FAMILLE",
+            "competences": [
+              {
+                "nom": "Tricheur",
+                "effet": "Habitué des casinos et du Trèfle Ardent, le croupier est un peu votre\nmeilleur ami.\nVous disposez de 3 jetons de triche nominatifs, comptabilisés dans un\nregistre détenu par votre famille. Ces jetons représentent les faveurs\ndes Lancaster. En échange de ces jetons, un croupier pourrait être\nparticulièrement “gentil” à votre table.\nAttention toutefois, les Lancaster n’aiment pas voir des faveurs\ndistribuées aux 4 vents et pourraient vous apprendre à disposer de ces\njetons avec parcimonie à leur manière. En cas de vol de ces faveurs,\nles Lancaster protègent les leurs et n’hésiteront pas à réparer cet\naffront.\n"
+              }
+            ],
+            "rang": 0,
+            "type": "LANCASTER"
           }
         ],
         "dateFinConvalescence": null,
@@ -176,6 +198,17 @@
             ],
             "rang": 1,
             "type": "DISTILLATION"
+          },
+          {
+            "archetype": "FAMILLE",
+            "competences": [
+              {
+                "nom": "Kit stérile",
+                "effet": "La chair est faible et a tendance à s’infecter facilement, d'où la forte\ndemande en hygiène.\nLes Maguyuk savent créer des zones stériles en situation d’urgence.\nLa zone est maintenue tant que le médecin Maguyuk procède à\nl’opération, et disparaît une fois l’acte chirurgical terminé.\nLe kit est composé : d’un élément à disposer pour isoler le patient du\nsol (bâche en plastique, drap, lit de camps, etc.), d’une protection à\nplacer sur la zone à opérer (tissu chirurgical, petite couverture, etc.)\net d’une dose d’Antiseptique à recharger à chaque utilisation du kit\nstérile.\n"
+              }
+            ],
+            "rang": 0,
+            "type": "MAGUYUK"
           }
         ],
         "dateFinConvalescence": null,
@@ -217,6 +250,17 @@
             ],
             "rang": 2,
             "type": "CHIMIE"
+          },
+          {
+            "archetype": "FAMILLE",
+            "competences": [
+              {
+                "nom": "L’oeil du Tigre",
+                "effet": "Une fois par demi-journée, il peut demander à quelqu’un son score\nde Pugilat à un instant précis. La personne ne peut pas lui mentir, et le\nscore donné doit aussi prendre en compte les éventuels modificateurs\n(drogue de combat, etc.).\n"
+              }
+            ],
+            "rang": 0,
+            "type": "REISENBACH"
           }
         ],
         "dateFinConvalescence": null,
@@ -279,6 +323,17 @@
             ],
             "rang": 2,
             "type": "MECANICIEN"
+          },
+          {
+            "archetype": "FAMILLE",
+            "competences": [
+              {
+                "nom": "Confidence sur l’oreiller",
+                "effet": "sont aussi passés maîtres dans l’art de l'extraction d’information.\nAprès une Passe, les “Louves” peuvent poser une question à leur client,\net ce dernier sera obligé de répondre sans mentir.\n"
+              }
+            ],
+            "rang": 0,
+            "type": "SCARLESE"
           }
         ],
         "dateFinConvalescence": null,
@@ -320,6 +375,17 @@
             ],
             "rang": 2,
             "type": "ROBOTICIEN"
+          },
+          {
+            "archetype": "FAMILLE",
+            "competences": [
+              {
+                "nom": "Dispositif Autonome de Distribution Irrégulière",
+                "effet": "Être sans attache est un luxe parfois, surtout quand on peut s'épargner\nles repas de famille.\nUn indépendant peut choisir n’importe quel Archétype, et a accès à\nun marché noir parrallèle exclusif aux Indépendants. Le joueur doit se\nrendre chez un marchand affilié à ce réseau et demander à parler à\n“D.A.D.I.“.\nToutefois, si le joueur s’affilie à une Famille, il perd l’accès à ce marché\nau profit de la compétence de la famille (L’affiliation est à confirmer\navec un Orga).\n"
+              }
+            ],
+            "rang": 0,
+            "type": "INDEPENDANT"
           }
         ],
         "dateFinConvalescence": null,
@@ -336,28 +402,28 @@
         "addictions": [
           {
             "active": true,
-            "dernierePrise": "2026-11-30T22:29:32.862568",
+            "dernierePrise": "2026-11-30T23:34:26.030953",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "ALCOOL"
           },
           {
             "active": false,
-            "dernierePrise": "2026-11-30T22:29:32.862568",
+            "dernierePrise": "2026-11-30T23:34:26.030953",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "DROGUE"
           },
           {
             "active": false,
-            "dernierePrise": "2026-11-30T22:29:32.862568",
+            "dernierePrise": "2026-11-30T23:34:26.030953",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "JEUX_ARGENT"
           },
           {
             "active": false,
-            "dernierePrise": "2026-11-30T22:29:32.862568",
+            "dernierePrise": "2026-11-30T23:34:26.030953",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "SEXE"
@@ -378,25 +444,29 @@
               {
                 "nom": "Doxer",
                 "effet": "Le Doxer est avide d’informations et est prêt à tout pour les obtenir.\nIl peut récolter des données de valeur et a le réseau pour les revendre."
+              },
+              {
+                "nom": "Hacktiviste",
+                "effet": "L’Hacktiviste est un habitué des cyber-attaques.\nIl peut affaiblir une ICE par site et les programmes de sécurité mettent\nplus de temps à le repérer et l’éjecter d’un site."
+              },
+              {
+                "nom": "Cryptologiste",
+                "effet": "Le Cryptologiste est un maître des mathématiques et\nde l’art de créer et de briser des codes.\nIl a la capacité de créer des clés de Compétences (cf. La mort)."
               }
             ],
-            "rang": 2,
+            "rang": 4,
             "type": "HACKER"
           },
           {
-            "archetype": "INGENIEUR",
+            "archetype": "FAMILLE",
             "competences": [
               {
-                "nom": "Petites mains",
-                "effet": "Vous possédez une équipe technique capable de récolter à votre place."
-              },
-              {
-                "nom": "Soudeur",
-                "effet": "Le Soudeur sait redresser la tôle, reconnecter les fils et poncer les plaques. Il\npeut soigner une IA d’1 PV en 5 min, par IA. Il peut également réactiver une IA\ninstantanément, au lieu d’attendre la fin des 2 minutes de désactivation par arme\nélectrique."
+                "nom": "Tricheur",
+                "effet": "Habitué des casinos et du Trèfle Ardent, le croupier est un peu votre\nmeilleur ami.\nVous disposez de 3 jetons de triche nominatifs, comptabilisés dans un\nregistre détenu par votre famille. Ces jetons représentent les faveurs\ndes Lancaster. En échange de ces jetons, un croupier pourrait être\nparticulièrement “gentil” à votre table.\nAttention toutefois, les Lancaster n’aiment pas voir des faveurs\ndistribuées aux 4 vents et pourraient vous apprendre à disposer de ces\njetons avec parcimonie à leur manière. En cas de vol de ces faveurs,\nles Lancaster protègent les leurs et n’hésiteront pas à réparer cet\naffront.\n"
               }
             ],
-            "rang": 1,
-            "type": "ROBOTICIEN"
+            "rang": 0,
+            "type": "LANCASTER"
           }
         ],
         "dateFinConvalescence": null,
@@ -415,12 +485,12 @@
         "solde": 1000,
         "transactions": [
           {
-            "date": "2026-11-30T22:29:32.865562",
+            "date": "2026-11-30T23:34:26.033965",
             "montant": 1000,
             "typeTransaction": "COMPTE_VERS_CREDISTICK"
           },
           {
-            "date": "2026-11-30T22:29:32.865562",
+            "date": "2026-11-30T23:34:26.033965",
             "montant": 1000,
             "typeTransaction": "CREDISTICK_VERS_COMPTE"
           }
@@ -431,7 +501,7 @@
         "addictions": [
           {
             "active": true,
-            "dernierePrise": "2026-11-30T22:29:32.862568",
+            "dernierePrise": "2026-11-30T23:34:26.030953",
             "doses": 0,
             "nbManquePrecedent": 0,
             "type": "DROGUE"
@@ -483,6 +553,17 @@
             ],
             "rang": 2,
             "type": "ROBOTICIEN"
+          },
+          {
+            "archetype": "FAMILLE",
+            "competences": [
+              {
+                "nom": "Kit stérile",
+                "effet": "La chair est faible et a tendance à s’infecter facilement, d'où la forte\ndemande en hygiène.\nLes Maguyuk savent créer des zones stériles en situation d’urgence.\nLa zone est maintenue tant que le médecin Maguyuk procède à\nl’opération, et disparaît une fois l’acte chirurgical terminé.\nLe kit est composé : d’un élément à disposer pour isoler le patient du\nsol (bâche en plastique, drap, lit de camps, etc.), d’une protection à\nplacer sur la zone à opérer (tissu chirurgical, petite couverture, etc.)\net d’une dose d’Antiseptique à recharger à chaque utilisation du kit\nstérile.\n"
+              }
+            ],
+            "rang": 0,
+            "type": "MAGUYUK"
           }
         ],
         "dateFinConvalescence": null,

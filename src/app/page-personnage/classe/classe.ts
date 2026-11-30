@@ -8,26 +8,32 @@ import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/m
   selector: 'app-classe',
   template: `
     @let c = classe();
-    @if (c) {
-      <app-conteneur>
-        <mat-card>
-          <mat-card-header>
-            <mat-card-title> {{ c.type }} rang {{ c.rang }} </mat-card-title>
-          </mat-card-header>
-          <mat-card-content>
-            @for (comp of c.competences; track comp.nom) {
-              <details>
-                <summary>{{ comp.nom }}</summary>
-                {{ comp.effet }}
-              </details>
-            }
-          </mat-card-content>
-        </mat-card>
-      </app-conteneur>
-    }
+    <app-conteneur>
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title> {{ getTitre(c) }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @for (comp of c.competences; track comp.nom) {
+            <details>
+              <summary>{{ comp.nom }}</summary>
+              {{ comp.effet }}
+            </details>
+          }
+        </mat-card-content>
+      </mat-card>
+    </app-conteneur>
   `,
   styles: [``],
 })
 export class Classe {
   readonly classe = input.required<PersonnageClasse>();
+
+  protected getTitre(c: PersonnageClasse) {
+    console.log(c);
+    if(c.archetype == "FAMILLE") {
+      return c.type
+    }
+    return `${c.type} rang ${c.rang }`
+  }
 }
