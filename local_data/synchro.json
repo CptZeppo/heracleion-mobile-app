@@ -402,28 +402,28 @@
         "addictions": [
           {
             "active": true,
-            "dernierePrise": "2026-11-30T23:34:26.030953",
+            "dernierePrise": "2026-12-01T00:25:21.021264",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "ALCOOL"
           },
           {
             "active": false,
-            "dernierePrise": "2026-11-30T23:34:26.030953",
+            "dernierePrise": "2026-12-01T00:25:21.021264",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "DROGUE"
           },
           {
             "active": false,
-            "dernierePrise": "2026-11-30T23:34:26.030953",
+            "dernierePrise": "2026-12-01T00:25:21.021264",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "JEUX_ARGENT"
           },
           {
             "active": false,
-            "dernierePrise": "2026-11-30T23:34:26.030953",
+            "dernierePrise": "2026-12-01T00:25:21.021264",
             "doses": 1,
             "nbManquePrecedent": 0,
             "type": "SEXE"
@@ -485,12 +485,12 @@
         "solde": 1000,
         "transactions": [
           {
-            "date": "2026-11-30T23:34:26.033965",
+            "date": "2026-12-01T00:25:21.023264",
             "montant": 1000,
             "typeTransaction": "COMPTE_VERS_CREDISTICK"
           },
           {
-            "date": "2026-11-30T23:34:26.033965",
+            "date": "2026-12-01T00:25:21.023264",
             "montant": 1000,
             "typeTransaction": "CREDISTICK_VERS_COMPTE"
           }
@@ -501,7 +501,7 @@
         "addictions": [
           {
             "active": true,
-            "dernierePrise": "2026-11-30T23:34:26.030953",
+            "dernierePrise": "2026-12-01T00:25:21.021264",
             "doses": 0,
             "nbManquePrecedent": 0,
             "type": "DROGUE"
