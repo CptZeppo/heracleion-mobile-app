@@ -4,4 +4,5 @@ export interface Modificateurs {
   malusPv: number;
   agonie: boolean;
   convalescence: boolean;
+  nbSequelles: number;
 }

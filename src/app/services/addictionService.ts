@@ -1,8 +1,7 @@
-import { computed, DestroyRef, inject, Service, signal } from '@angular/core';
+import { computed, inject, Service, signal } from '@angular/core';
 import { SessionService } from './sessionService';
 import { Addiction, TypeAddiction } from '../models/addiction/Addiction';
 import { EFFET_DEFAUT, EffetAddiction } from '../models/addiction/EffetAddiction';
-import { environment } from '../../environments/environment';
 import {
   EFFETS_DROGUES_ALCOOLS,
   EFFETS_JEUX_ARGENT,
@@ -12,8 +11,7 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { DialogConfirmation } from '../dialog-confirmation/dialog-confirmation';
 import { PersonnageAddiction } from '../models/personnage/PersonnageAddiction';
-import { getArticleAddiction, getNomAddiction, plus12heures } from '../util';
-import { ResumePersonnageDto } from '../models/personnage/ResumePersonnageDto';
+import { getArticleAddiction, getNomAddiction, milliSecsToMinutes, plus12heures } from '../util';
 import { HorlogeService } from './horlogeService';
 import { tap } from 'rxjs';
 
@@ -22,7 +20,7 @@ export class AddictionService {
   private readonly _sessionService = inject(SessionService);
   private readonly _dialog = inject(MatDialog);
   private readonly _horlogeMinute = inject(HorlogeService).horloge.pipe(
-    tap(() => this.updateTimers())
+    tap(() => this.updateTimers()),
   );
 
   readonly personnage = this._sessionService.personnage;
@@ -125,7 +123,7 @@ export class AddictionService {
     }
     const momentManque = plus12heures(momentPrise);
     const diff = momentManque.getTime() - new Date().getTime();
-    return Math.trunc(diff / 1000 / 60);
+    return milliSecsToMinutes(diff);
   }
 
   private getEtatManque(tempsEnMinute: number) {

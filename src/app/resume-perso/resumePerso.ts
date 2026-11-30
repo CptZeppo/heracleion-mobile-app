@@ -37,9 +37,17 @@ import { Modificateurs } from '../models/Modificateurs';
             @if (modif.agonie) {
               <div class="alerte">Vous êtes a l'agonie !</div>
             }
-            {{ getTexteAddictions(modif.nbAddictions) + ' ' + getTexteManque(modif.nbManques) }}
+            @if (modif.convalescence) {
+              <div class="texte-secondary">Vous êtes êtes en convalescence</div>
+            }
             <div class="texte-secondary">
               {{ getTexteEffet(modif.malusPv) }}
+            </div>
+            <div>
+              {{ getTexteAddictions(modif.nbAddictions) + ' ' + getTexteManque(modif.nbManques) }}
+            </div>
+            <div>
+              {{ getTexteSequelles(modif.nbSequelles) }}
             </div>
           }
         </mat-card-content>
@@ -75,5 +83,13 @@ export class ResumePerso {
     }
     const pluriel = malusPv > 1 ? 's' : '';
     return `Santé max ${malusPv} PV${pluriel}`;
+  }
+
+  protected getTexteSequelles(nbSequelles: number): string {
+    if (nbSequelles <= 0) {
+      return '';
+    }
+    const pluriel = nbSequelles > 1 ? 's' : '';
+    return `${nbSequelles} séquelle${pluriel}`;
   }
 }

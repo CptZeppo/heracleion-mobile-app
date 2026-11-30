@@ -13,7 +13,6 @@ import { MatCheckbox } from '@angular/material/checkbox';
 import { TypePerso } from '../../models/personnage/Personnage';
 import { MatButton } from '@angular/material/button';
 import { SoinsService } from '../../services/soinsService';
-import { CONSEQUENCES_HUMAIN, CONSEQUENCES_IA } from '../../models/soins/consequence';
 
 @Component({
   imports: [
@@ -70,9 +69,11 @@ import { CONSEQUENCES_HUMAIN, CONSEQUENCES_IA } from '../../models/soins/consequ
             </section>
             <section>
               @if (recevoir) {
-                <label>Consequences : </label>
-                @for (consequence of consequences(); track consequence.nom) {
-                  <mat-checkbox>{{ consequence.nom }}</mat-checkbox>
+                <label>Séquelles : </label>
+                @for (consequence of sequellesPossibles(); track consequence.enumNumber) {
+                  <mat-checkbox (change)="addSequelle($event.checked, consequence.enumNumber)">{{
+                    consequence.nom
+                  }}</mat-checkbox>
                 }
               } @else {
                 <mat-checkbox [(ngModel)]="sterile">zone stérile</mat-checkbox>
@@ -82,9 +83,13 @@ import { CONSEQUENCES_HUMAIN, CONSEQUENCES_IA } from '../../models/soins/consequ
           }
         </mat-card-content>
         <mat-card-actions class="texte-secondary">
-          RP de {{ tempsRP() }} minutes pour rendre {{ pvSoigne() }} PV après une convalescence de
-          {{ convalescence() }}. <br />
-          <button (click)="afficherConsequence()" matButton="filled">Pratiquer le soins</button>
+          @if (recevoir) {
+            <button (click)="newConvalescence()" matButton="filled">Recevoir le soins</button>
+          } @else {
+            RP de {{ tempsRP() }} minutes pour rendre {{ pvSoigne() }} PV après une convalescence de
+            {{ convalescence() }}. <br />
+            <button (click)="afficherConsequence()" matButton="filled">Pratiquer le soins</button>
+          }
         </mat-card-actions>
       </mat-card>
     </app-conteneur>
@@ -116,12 +121,16 @@ export class Soins {
       (this.typePatient() == 'HUMAIN' && this.rangMedecin() >= 4) ||
       (this.typePatient() == 'IA' && this.rangRoboticien() >= 4),
   );
-  protected readonly consequences = computed(() => {
+  protected readonly consequencesPossibles = computed(() => {
     if (this.recevoirSoins()) {
-      return this.typePerso() === 'HUMAIN' ? CONSEQUENCES_HUMAIN : CONSEQUENCES_IA;
+      return this._soinsService.getConsequences(this.typePerso());
     }
-    return this.typePatient() === 'HUMAIN' ? CONSEQUENCES_HUMAIN : CONSEQUENCES_IA;
+    return this._soinsService.getConsequences(this.typePatient());
   });
+
+  protected readonly sequellesPossibles = computed(() =>
+    this.consequencesPossibles().filter((c) => c.enumNumber !== 0 && c.enumNumber !== 5),
+  );
 
   protected typeSoins = signal<'premier_soins' | 'chirurgie'>('premier_soins');
   protected isChirurgie = computed(() => this.typeSoins() === 'chirurgie');
@@ -145,6 +154,8 @@ export class Soins {
   protected sterile = signal<boolean>(false);
   protected morphine = signal<boolean>(false);
 
+  protected sequelles = signal<number[]>([]);
+
   protected getNbConsequences() {
     if (!this.isChirurgie()) {
       return 0;
@@ -159,10 +170,26 @@ export class Soins {
     return nbConsequence;
   }
 
+  protected addSequelle(ajout: boolean, enumNumber: number) {
+    const sequelles = this.sequelles();
+    if (ajout) {
+      this.sequelles.set([...sequelles, enumNumber]);
+      return;
+    }
+    this.sequelles.set([...sequelles.filter((s) => s !== enumNumber)]);
+  }
+
   protected afficherConsequence() {
     const typePatient = this.typePatient();
     if (typePatient) {
-      this._soinsService.afficherConsequence(this.getNbConsequences(), this.consequences());
+      this._soinsService.afficherConsequence(
+        this.getNbConsequences(),
+        this.consequencesPossibles(),
+      );
     }
+  }
+
+  protected newConvalescence() {
+    this._soinsService.newConvalescence(this.sequelles(), this.isChirurgie());
   }
 }

@@ -11,7 +11,15 @@ import { Personnage } from './models/personnage/Personnage';
 import { PersonnageAddiction } from './models/personnage/PersonnageAddiction';
 
 export function plus12heures(date: Date) {
-  return new Date(date.getTime() + 12 * 60 * 60 * 1000); //+12h
+  return new Date(date.getTime() + (12 * 60 * 60 * 1000)); //+12h
+}
+
+export function plusXMinutes(nbMunutes: number, date?: Date) {
+  return new Date(date ?? new Date().getTime() + nbMunutes * 60 * 1000); //+X minutes
+}
+
+export function milliSecsToMinutes(milliSecondes: number) {
+  return Math.trunc(milliSecondes / 1000 / 60);
 }
 
 export function getArticleAddiction(addiction: TypeAddiction, contracte?: boolean) {
@@ -77,6 +85,7 @@ export function deserialiserPersonnage(perso: Personnage | null) {
   perso.addictions = perso.addictions ?? [];
   perso.classes = perso.classes ?? [];
   perso.transactions = perso.transactions ?? [];
+  perso.sequelles = perso.sequelles ?? [];
   return perso;
 }
 

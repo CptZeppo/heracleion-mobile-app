@@ -3,7 +3,7 @@ import { MatProgressBar } from '@angular/material/progress-bar';
 
 @Component({
   imports: [MatProgressBar],
-  selector: 'app-conteneur',
+  selector: 'app-loader',
   template: `
     <h3>Chargement ...</h3>
     <mat-progress-bar mode="query"></mat-progress-bar>
