@@ -56,7 +56,7 @@ import { TypeSequelle } from '../../models/personnage/PersonnageSequelle';
             <mat-radio-group [(ngModel)]="typeSoins">
               <mat-radio-button value="premier_soins">premiers soins</mat-radio-button>
               <mat-radio-button value="chirurgie" [disabled]="!peutFaireChirurgie()"
-                >chirurgie
+              >chirurgie
               </mat-radio-button>
             </mat-radio-group>
           </section>
@@ -74,7 +74,7 @@ import { TypeSequelle } from '../../models/personnage/PersonnageSequelle';
                 <label>Séquelles : </label>
                 @for (consequence of sequellesPossibles(); track consequence.typeSequelle) {
                   <mat-checkbox (change)="updateSequelle($event.checked, consequence.typeSequelle)"
-                    >{{ consequence.nom }}
+                  >{{ consequence.nom }}
                   </mat-checkbox>
                 }
               } @else {
@@ -85,12 +85,14 @@ import { TypeSequelle } from '../../models/personnage/PersonnageSequelle';
           }
         </mat-card-content>
         <mat-card-actions class="texte-secondary">
-          RP de {{ tempsRP() }} minutes pour rendre {{ pvSoigne() }} PV après une convalescence de
-          {{ convalescence() }}. <br />
           @if (recevoir) {
             <button (click)="newConvalescence()" matButton="filled">Recevoir le soin</button>
-          } @else if (chir) {
-            <button (click)="afficherConsequence()" matButton="filled">Conséquences</button>
+          } @else {
+            RP de {{ tempsRP() }} minutes pour rendre {{ pvSoigne() }} PV après une convalescence de
+            {{ convalescence() }}. <br />
+            @if (chir) {
+              <button (click)="afficherConsequence()" matButton="filled">Conséquences</button>
+            }
           }
         </mat-card-actions>
       </mat-card>
@@ -159,7 +161,10 @@ export class Soins {
   protected sequelles = signal<TypeSequelle[]>([]);
 
   private init = effect(() => {
-    const sequellesActuelles = this._soinsService.sequelles().map(s => s.typeSequelle).filter(s => s !== null);
+    const sequellesActuelles = this._soinsService
+      .sequelles()
+      .map((s) => s.typeSequelle)
+      .filter((s) => s !== null);
     this.sequelles.set(sequellesActuelles);
   });
 
