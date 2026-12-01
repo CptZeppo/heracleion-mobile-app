@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { Conteneur } from '../../conteneur/conteneur';
 import {
   MatCard,
@@ -52,11 +52,11 @@ import { TypeSequelle } from '../../models/personnage/PersonnageSequelle';
             </section>
           }
           <section>
-            <label>Type de soins : </label>
+            <label>Type de soin : </label>
             <mat-radio-group [(ngModel)]="typeSoins">
               <mat-radio-button value="premier_soins">premiers soins</mat-radio-button>
               <mat-radio-button value="chirurgie" [disabled]="!peutFaireChirurgie()"
-                >chirurgies
+                >chirurgie
               </mat-radio-button>
             </mat-radio-group>
           </section>
@@ -73,9 +73,9 @@ import { TypeSequelle } from '../../models/personnage/PersonnageSequelle';
               @if (recevoir) {
                 <label>Séquelles : </label>
                 @for (consequence of sequellesPossibles(); track consequence.typeSequelle) {
-                  <mat-checkbox (change)="addSequelle($event.checked, consequence.typeSequelle)">{{
-                    consequence.nom
-                  }}</mat-checkbox>
+                  <mat-checkbox (change)="updateSequelle($event.checked, consequence.typeSequelle)"
+                    >{{ consequence.nom }}
+                  </mat-checkbox>
                 }
               } @else {
                 <mat-checkbox [(ngModel)]="sterile">zone stérile</mat-checkbox>
@@ -85,11 +85,11 @@ import { TypeSequelle } from '../../models/personnage/PersonnageSequelle';
           }
         </mat-card-content>
         <mat-card-actions class="texte-secondary">
+          RP de {{ tempsRP() }} minutes pour rendre {{ pvSoigne() }} PV après une convalescence de
+          {{ convalescence() }}. <br />
           @if (recevoir) {
-            <button (click)="newConvalescence()" matButton="filled">Recevoir le soins</button>
+            <button (click)="newConvalescence()" matButton="filled">Recevoir le soin</button>
           } @else if (chir) {
-            RP de {{ tempsRP() }} minutes pour rendre {{ pvSoigne() }} PV après une convalescence de
-            {{ convalescence() }}. <br />
             <button (click)="afficherConsequence()" matButton="filled">Conséquences</button>
           }
         </mat-card-actions>
@@ -158,6 +158,11 @@ export class Soins {
 
   protected sequelles = signal<TypeSequelle[]>([]);
 
+  private init = effect(() => {
+    const sequellesActuelles = this._soinsService.sequelles().map(s => s.typeSequelle).filter(s => s !== null);
+    this.sequelles.set(sequellesActuelles);
+  });
+
   protected updateTypeSoins(): void {
     if (this.isChirurgie() && !this.peutFaireChirurgie()) {
       this.typeSoins.set('premier_soins');
@@ -178,7 +183,7 @@ export class Soins {
     return nbConsequence;
   }
 
-  protected addSequelle(ajout: boolean, typeSequelle: TypeSequelle | null) {
+  protected updateSequelle(ajout: boolean, typeSequelle: TypeSequelle | null) {
     if (typeSequelle == null) {
       return;
     }

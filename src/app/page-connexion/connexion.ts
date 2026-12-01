@@ -44,7 +44,7 @@ export class Connexion {
   valider() {
     const joueur = this.connexion.value?.identifiant;
     if (this.connexion.get('identifiant')?.hasError('required') || !joueur) {
-      this.afficherErreur('Womp womp');
+      this.afficherErreur('Identifiant invalide');
     } else {
       this.connecteJoueur(joueur);
     }
@@ -63,11 +63,11 @@ export class Connexion {
   }
 
   private connecteJoueur(identifiant: string) {
-    this.sessionService.connexion(identifiant).subscribe((p) => {
+    this.sessionService.connexion(identifiant.replaceAll(' ', '')).subscribe((p) => {
       if (p) {
         this._router.navigate(['/accueil']);
       } else {
-        this.afficherErreur('Womp womp');
+        this.afficherErreur('Connexion impossible');
       }
     });
   }
