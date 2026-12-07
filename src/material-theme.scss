@@ -157,7 +157,10 @@ html {
       'container-color': var(--mat-sys-primary),
       'subhead-color':  var(--mat-sys-on-primary),
       'supporting-text-color': var(--mat-sys-on-primary),
-      'container-shape': 0px
+      'container-shape': 0px,
+      'container-min-width': 50vw,
+      'container-max-width' : 90vw,
+      'container-small-max-width' : 90vw,
     )
   );
 }

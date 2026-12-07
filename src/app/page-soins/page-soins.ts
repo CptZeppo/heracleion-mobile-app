@@ -12,6 +12,7 @@ import {
   MatCardTitle,
 } from '@angular/material/card';
 import { SoinsService } from '../services/soinsService';
+import { Sequelles } from './soins/sequelles';
 
 @Component({
   imports: [
@@ -24,6 +25,7 @@ import { SoinsService } from '../services/soinsService';
     MatCardTitle,
     MatCardContent,
     MatCardSubtitle,
+    Sequelles,
   ],
   selector: 'app-page-soins',
   styleUrl: './page-soins.scss',

@@ -15,12 +15,7 @@
           }
         </mat-card-header>
         <mat-card-content>
-          @for (consequence of s; track consequence.nom) {
-            <details>
-              <summary>{{ consequence.nom }}</summary>
-              {{ consequence.description }}
-            </details>
-          }
+          <app-sequelles [consequences]="s"></app-sequelles>
         </mat-card-content>
       </mat-card>
     </app-conteneur>

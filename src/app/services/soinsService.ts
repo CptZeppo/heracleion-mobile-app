@@ -1,7 +1,12 @@
 import { computed, effect, inject, Service, signal } from '@angular/core';
 import { HorlogeService } from './horlogeService';
 import { tap } from 'rxjs';
-import { Consequence, CONSEQUENCES_HUMAIN, CONSEQUENCES_IA, MORT } from '../models/soins/consequence';
+import {
+  Consequence,
+  CONSEQUENCES_HUMAIN,
+  CONSEQUENCES_IA,
+  MORT,
+} from '../models/soins/consequence';
 import { DialogConfirmation } from '../dialog-confirmation/dialog-confirmation';
 import { MatDialog } from '@angular/material/dialog';
 import { SessionService } from './sessionService';
@@ -54,13 +59,25 @@ export class SoinsService {
 
   public afficherConsequence(nbConsequence: number, consequences: Consequence[]) {
     const result = this.getConsequencesAleatoires(nbConsequence, consequences);
-    const html = result
-      .map((c) => '<b>' + c.nom + ':</b> <br/> ' + c.description)
-      .join('<br/><br/>');
     this._dialog.open(DialogConfirmation, {
-      data: { titre: 'Conséquences pour le patient', corps: html },
+      data: {
+        titre: 'Conséquences pour le patient',
+        corps: this.toHtml(result),
+      },
     });
     return result;
+  }
+
+  private toHtml(consequences: Consequence[]) {
+    return consequences
+      .map((sequelle) => {
+        return `<details>
+        <summary>${sequelle.nom}</summary>
+        ${sequelle.description}
+      </details>
+`;
+      })
+      .reduce((a, b) => a.concat(b));
   }
 
   private getConsequencesAleatoires(nbConsequence: number, consequences: Consequence[]) {
