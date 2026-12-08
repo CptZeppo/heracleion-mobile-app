@@ -77,7 +77,7 @@ export class SoinsService {
       </details>
 `;
       })
-      .reduce((a, b) => a.concat(b));
+      .join("");
   }
 
   private getConsequencesAleatoires(nbConsequence: number, consequences: Consequence[]) {
