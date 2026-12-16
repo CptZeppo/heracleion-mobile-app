@@ -58,7 +58,7 @@ export class SoinsService {
   }
 
   public afficherConsequence(nbConsequence: number, consequences: Consequence[]) {
-    const result = this.getConsequencesAleatoires(nbConsequence, consequences);
+    const result = this.getConsequencesAleatoires(nbConsequence, [...consequences]);
     this._dialog.open(DialogConfirmation, {
       data: {
         titre: 'Conséquences pour le patient',
