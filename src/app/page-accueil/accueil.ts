@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Header } from '../header/header';
 import { Conteneur } from '../conteneur/conteneur';
 import { MatList, MatListItem } from '@angular/material/list';
@@ -7,7 +7,6 @@ import { MatButton } from '@angular/material/button';
 import { ResumePerso } from '../resume-perso/resumePerso';
 import { SessionService } from '../services/sessionService';
 import { MatIcon } from '@angular/material/icon';
-import { AddictionService } from '../services/addictionService';
 import { ModificateursService } from '../services/modificateursService';
 
 @Component({
@@ -23,6 +22,10 @@ export class Accueil {
   readonly hasManque = this._modificateursService.hasManque;
   readonly modificateurs = this._modificateursService.modificateurs;
 
+  protected readonly isHacker = computed(() => {
+    return !!this.personnage()?.classes.find((c) => c.type === 'HACKER');
+  });
+
   protected toAddictions() {
     this._router.navigate(['/addictions']);
   }
@@ -36,5 +39,9 @@ export class Accueil {
   }
   protected toSoins() {
     this._router.navigate(['/soins']);
+  }
+
+  protected toPiratage() {
+    this._router.navigate(['/piratage']);
   }
 }

@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { MatCard, MatCardActions, MatCardContent, MatCardSubtitle } from '@angular/material/card';
+import { MatCard, MatCardActions, MatCardContent, MatCardTitle } from '@angular/material/card';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatInputModule, MatLabel } from '@angular/material/input';
@@ -14,7 +14,6 @@ import { scanQrCode } from '../util';
 @Component({
   imports: [
     MatCard,
-    MatCardSubtitle,
     MatCardContent,
     ReactiveFormsModule,
     MatButton,
@@ -25,6 +24,7 @@ import { scanQrCode } from '../util';
     MatIcon,
     Conteneur,
     Header,
+    MatCardTitle,
   ],
   selector: 'app-connexion',
   styleUrl: './connexion.scss',

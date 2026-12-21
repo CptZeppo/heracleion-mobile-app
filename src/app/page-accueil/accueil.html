@@ -29,5 +29,12 @@
         Gestion soins
       </button>
     </mat-list-item>
+    @if (isHacker()) {
+      <mat-list-item>
+        <button (click)="toPiratage()" matButton="filled">
+          Aide au piratage
+        </button>
+      </mat-list-item>
+    }
   </mat-list>
 </app-conteneur>
