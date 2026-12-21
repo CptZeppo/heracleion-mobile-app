@@ -1,0 +1,103 @@
+<app-header [titre]="'Aide au piratage'"></app-header>
+
+<app-conteneur>
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Commandes du terminal</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table>
+        <tr>
+          <th scope="row">help</th>
+          <td>Donne la liste des commandes utilisables</td>
+        </tr>
+        <tr>
+          <th scope="row">scan</th>
+          <td>Scan le site, révèle les noeuds non protégé</td>
+        </tr>
+        <tr>
+          <th scope="row">attack</th>
+          <td>Entre dans le site</td>
+        </tr>
+        <tr>
+          <th scope="row">view</th>
+          <td>Donne les informations sur les couches d’un noeud</td>
+        </tr>
+        <tr>
+          <th scope="row">move</th>
+          <td>Déplace vers un nœud adjacent. <i>ex : move 03</i></td>
+        </tr>
+        <tr>
+          <th scope="row">hack</th>
+          <td>Pirate la couche cible. <i>ex : hack 2</i></td>
+        </tr>
+        <tr>
+          <th scope="row">password</th>
+          <td>Ouvre l’interface de mot de passe d’une ICE cible. <i>ex: password 2</i></td>
+        </tr>
+        <tr>
+          <th scope="row">dc</th>
+          <td>Déconnecte du site, retour à l’accueil</td>
+        </tr>
+        <tr>
+          <th scope="row">/share</th>
+          <td>Partage la session avec un ou plusieurs hackers. <i>ex : /share terminus paradox</i></td>
+        </tr>
+        <tr>
+          <th scope="row">weaken</th>
+          <td><b>⚠️uniquement accessible aux Hacktiviste et Cryptologist.</b><br />
+            Réduit la puissance d’une ICE cible. <i>ex : weaken 1</i>
+          </td>
+        </tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</app-conteneur>
+
+<app-conteneur>
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Type de couches</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table>
+        <tr>
+          <th scope="row">OS</th>
+          <td>Présent sur tous les nœuds. Rien de particulier</td>
+        </tr>
+        <tr>
+          <th scope="row">ICE</th>
+          <td>Protège les couches inférieures et le reste du réseau. Doivent être piraté via un mini-jeu</td>
+        </tr>
+        <tr>
+          <th scope="row">Déclencheur</th>
+          <td>Déclenche un compte à rebours. Peuvent être liés à un noyau.</td>
+        </tr>
+        <tr>
+          <th scope="row">Noyau</th>
+          <td>Révèle le réseau et/ou désactive le compte à rebours du déclencheur lié.</td>
+        </tr>
+        <tr>
+          <th scope="row">Modificateur de compte à rebours</th>
+          <td>Accélère ou ralenti un compte à rebours</td>
+        </tr>
+        <tr>
+          <th scope="row">Magasin de clés</th>
+          <td>Donne le mot de passe pour pirater une ICE</td>
+        </tr>
+        <tr>
+          <th scope="row">Texte</th>
+          <td>Donne des informations</td>
+        </tr>
+        <tr>
+          <th scope="row">Source de crédit</th>
+          <td><b>⚠️uniquement piratable par des Doxer ou plus</b><br/> Donne des crédits</td>
+        </tr>
+        <tr>
+          <th scope="row">Voyant d’état</th>
+          <td>Permet d'interagir avec le monde réel</td>
+        </tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</app-conteneur>

@@ -137,11 +137,44 @@ mat-list-item {
 
 details {
   color: var(--mat-sys-on-surface);
-  }
+}
 
 summary {
   color: var(--mat-sys-secondary);
-  }
+}
+
+table {
+  border-collapse: collapse;
+  border: 2px solid var(--mat-sys-outline);
+  font-family: sans-serif;
+  font-size: 0.7rem;
+  width: 100%;
+  color: var(--mat-sys-on-surface);
+  background-color: var(--mat-sys-surface-bright);
+}
+
+
+thead,
+tfoot,
+th {
+  background-color: var(--mat-sys-surface-dim);
+  color: var(--mat-sys-tertiary);
+}
+
+th,
+td {
+  border: 1px solid var(--mat-sys-outline);
+  padding: 5px 5px;
+}
+
+tfoot th {
+  text-align: right;
+}
+
+tfoot td {
+  font-weight: bold;
+}
+
 
 .button-span {
   margin-top: 16px
@@ -191,6 +224,7 @@ summary {
   background-color: var(--mat-sys-error);
   text-align: center;
 }
+
 .texte-secondary {
   color: var(--mat-sys-secondary);
 }

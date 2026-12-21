@@ -7,6 +7,7 @@ import { deconnexionGuard } from './deconnexion-guard';
 import { PagePersonnage } from './page-personnage/page-personnage';
 import { PageArgent } from './page-argent/page-argent';
 import { PageSoins } from './page-soins/page-soins';
+import { PagePiratage } from './page-hacker/page-piratage';
 
 export const routes: Routes = [
   {
@@ -37,6 +38,11 @@ export const routes: Routes = [
   {
     path: 'soins',
     component: PageSoins,
+    canActivate: [estConnecterGuard],
+  },
+  {
+    path: 'piratage',
+    component: PagePiratage,
     canActivate: [estConnecterGuard],
   },
   { path: '**', redirectTo: '' },
