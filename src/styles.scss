@@ -116,6 +116,25 @@ mat-card-content {
   color: var(--mat-sys-tertiary);
 }
 
+mat-expansion-panel {
+  align-items: center;
+  width: 100%;
+}
+
+mat-expansion-panel-header {
+  padding: 5px !important;
+}
+
+mat-panel-title {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.mat-expansion-panel-body {
+  padding: 0 !important;
+}
+
 form {
   display: flex;
   flex-direction: column;
@@ -173,6 +192,14 @@ tfoot th {
 
 tfoot td {
   font-weight: bold;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+  padding-top: 5px;
+  border-bottom: 1px dashed var(--mat-sys-tertiary);
 }
 
 

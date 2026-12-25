@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PageSoins } from './page-soins';
 
-describe('PagePiratage', () => {
+describe('PageInterventionMedicale', () => {
   let component: PageSoins;
   let fixture: ComponentFixture<PageSoins>;
 

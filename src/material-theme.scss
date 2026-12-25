@@ -163,4 +163,14 @@ html {
       'container-small-max-width' : 90vw,
     )
   );
+
+  @include mat.expansion-overrides(
+    (
+      'container-shape': 0px,
+      'header-text-size': 1rem,
+      'container-text-size': 0.6rem,
+      'container-background-color': var(--mat-sys-surface-container-low),
+      'container-elevation-shadow': 0
+    )
+  );
 }

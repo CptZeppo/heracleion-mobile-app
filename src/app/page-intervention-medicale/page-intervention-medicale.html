@@ -1,0 +1,54 @@
+<app-header [titre]="'Intervention médicale'"></app-header>
+
+<app-conteneur>
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Réaliser le soin</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <section>
+        <label>Type de patient : </label>
+        <mat-radio-group [(ngModel)]="typePatient" (change)="updateTypeSoins()">
+          <mat-radio-button value="HUMAIN" [disabled]="rangMedecin() < 2">
+            Humain
+          </mat-radio-button>
+          <mat-radio-button value="IA" [disabled]="rangRoboticien() < 2">
+            I.A
+          </mat-radio-button>
+        </mat-radio-group>
+      </section>
+      <section>
+        <label>Type de soin : </label>
+        <mat-radio-group [(ngModel)]="typeSoins">
+          <mat-radio-button value="premier_soins">premiers soins</mat-radio-button>
+          <mat-radio-button value="chirurgie" [disabled]="!peutFaireChirurgie()"
+          >chirurgie
+          </mat-radio-button>
+        </mat-radio-group>
+      </section>
+      @let chir = isChirurgie();
+      @if (chir) {
+        <section>
+          <label>Type de chirurgie : </label>
+          <mat-radio-group [(ngModel)]="typeChirurgie">
+            <mat-radio-button value="legere">légère</mat-radio-button>
+            <mat-radio-button value="lourde">lourde</mat-radio-button>
+          </mat-radio-group>
+        </section>
+        <section>
+          <mat-checkbox [(ngModel)]="sterile">zone stérile</mat-checkbox>
+          <mat-checkbox [(ngModel)]="morphine">dose de morphine</mat-checkbox>
+        </section>
+      }
+    </mat-card-content>
+    <mat-card-actions class="texte-secondary">
+      RP de {{ tempsRP() }} minutes pour rendre {{ pvSoigne() }} PV après une convalescence de
+      {{ convalescence() }}. <br />
+      @if (chir) {
+        <button (click)="afficherConsequence()" matButton="filled">Conséquences</button>
+      }
+    </mat-card-actions>
+  </mat-card>
+</app-conteneur>
+
+<app-bilan></app-bilan>

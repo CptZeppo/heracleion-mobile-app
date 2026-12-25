@@ -8,6 +8,7 @@ import { PagePersonnage } from './page-personnage/page-personnage';
 import { PageArgent } from './page-argent/page-argent';
 import { PageSoins } from './page-soins/page-soins';
 import { PagePiratage } from './page-hacker/page-piratage';
+import { PageInterventionMedicale } from './page-intervention-medicale/page-intervention-medicale';
 
 export const routes: Routes = [
   {
@@ -36,13 +37,18 @@ export const routes: Routes = [
     canActivate: [estConnecterGuard],
   },
   {
-    path: 'soins',
+    path: 'convalescence',
     component: PageSoins,
     canActivate: [estConnecterGuard],
   },
   {
     path: 'piratage',
     component: PagePiratage,
+    canActivate: [estConnecterGuard],
+  },
+  {
+    path: 'intervention-medicale',
+    component: PageInterventionMedicale,
     canActivate: [estConnecterGuard],
   },
   { path: '**', redirectTo: '' },

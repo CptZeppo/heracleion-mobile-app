@@ -1,6 +1,6 @@
 <app-header [titre]="'Acceuil'"></app-header>
 @let perso = personnage();
-@if(perso) {
+@if (perso) {
   <app-resume-perso [resumePersonnage]="perso" [modificateurs]="modificateurs()"></app-resume-perso>
 }
 
@@ -14,7 +14,7 @@
     <mat-list-item>
       <button (click)="toAddictions()" matButton="filled">
         Addictions
-        @if(hasManque()) {
+        @if (hasManque()) {
           <mat-icon class="texte-secondary" svgIcon="warning"></mat-icon>
         }
       </button>
@@ -25,14 +25,21 @@
       </button>
     </mat-list-item>
     <mat-list-item>
-      <button (click)="toSoins()" matButton="filled">
-        Gestion soins
+      <button (click)="toConvalescence()" matButton="filled">
+        Convalescence
       </button>
     </mat-list-item>
     @if (isHacker()) {
       <mat-list-item>
         <button (click)="toPiratage()" matButton="filled">
           Aide au piratage
+        </button>
+      </mat-list-item>
+    }
+    @if (isSoigneur()) {
+      <mat-list-item>
+        <button (click)="toInterventionMedicale()" matButton="filled">
+          Intervention médicale
         </button>
       </mat-list-item>
     }
