@@ -26,6 +26,12 @@ export class Accueil {
     return !!this.personnage()?.classes.find((c) => c.type === 'HACKER');
   });
 
+  protected readonly isSoigneur = computed(() => {
+    return !!this.personnage()?.classes.find(
+      (c) => c.type === 'MEDECIN' || c.type === 'ROBOTICIEN',
+    );
+  });
+
   protected toAddictions() {
     this._router.navigate(['/addictions']);
   }
@@ -37,11 +43,13 @@ export class Accueil {
   protected toArgent() {
     this._router.navigate(['/argent']);
   }
-  protected toSoins() {
-    this._router.navigate(['/soins']);
+  protected toConvalescence() {
+    this._router.navigate(['/convalescence']);
   }
-
   protected toPiratage() {
     this._router.navigate(['/piratage']);
+  }
+  protected toInterventionMedicale() {
+    this._router.navigate(['/intervention-medicale']);
   }
 }

@@ -1,5 +1,15 @@
 export interface PersonnageClasse {
-  type: string;
+  type:
+    | 'JURISTE'
+    | 'COMMERCIAL'
+    | 'MEDECIN'
+    | 'HACKER'
+    | 'INFANTERIE'
+    | 'TACTICIEN'
+    | 'DISTILLATION'
+    | 'CHIMIE'
+    | 'MECANICIEN'
+    | 'ROBOTICIEN';
   archetype: 'FAMILLE' | string;
   rang: number;
   competences: Competence[];
