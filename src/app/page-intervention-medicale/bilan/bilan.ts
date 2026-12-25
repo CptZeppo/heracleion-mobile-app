@@ -101,7 +101,7 @@ import { AllLesions, TypeLesions } from '../../models/soins/lesions';
               <mat-checkbox>Arrêt circulatoire</mat-checkbox>
             </section>
             <section>
-              <label>Freq. cardiaque</label>
+              <label>Freq. cardiaque (Puls°/min)</label>
               <input matInput type="number" />
             </section>
             <section>
@@ -116,7 +116,7 @@ import { AllLesions, TypeLesions } from '../../models/soins/lesions';
               </mat-radio-group>
             </section>
             <section>
-              <label>Tension</label>
+              <label>Tension (MMHG)</label>
               <input matInput type="number" />
             </section>
             <section>
@@ -125,7 +125,7 @@ import { AllLesions, TypeLesions } from '../../models/soins/lesions';
               <mat-checkbox>Marbrures</mat-checkbox>
             </section>
             <section>
-              <label>Température</label>
+              <label>Température (°C)</label>
               <input matInput type="number" />
             </section>
           </mat-expansion-panel>
@@ -138,7 +138,7 @@ import { AllLesions, TypeLesions } from '../../models/soins/lesions';
               <mat-checkbox>Arrêt Respiratoire</mat-checkbox>
             </section>
             <section>
-              <label>Freq. Respiratoire</label>
+              <label>Freq. Respiratoire (mvt/min</label>
               <input matInput type="number" />
             </section>
             <section>
@@ -151,7 +151,7 @@ import { AllLesions, TypeLesions } from '../../models/soins/lesions';
               <mat-checkbox>Difficile</mat-checkbox>
             </section>
             <section>
-              <label>Saturation O2</label>
+              <label>Saturation O2 (%)</label>
               <input matInput type="number" />
             </section>
             <section>
@@ -168,7 +168,7 @@ import { AllLesions, TypeLesions } from '../../models/soins/lesions';
             <section>
               @for (lesion of AllLesions; track lesion) {
                 <mat-checkbox (change)="updateLesions($event.checked, lesion)"
-                >{{ lesion }}
+                  >{{ lesion }}
                 </mat-checkbox>
               }
             </section>

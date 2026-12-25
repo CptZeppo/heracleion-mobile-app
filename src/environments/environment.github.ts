@@ -1,5 +1,5 @@
 export const environment = {
-  prod: true,
+  prod: false,
   frequenceHorlogeEnSecondes: 60,
   modeBorne: false,
   tempsMaxPauseAvantDecoEnSecondes: 60,
