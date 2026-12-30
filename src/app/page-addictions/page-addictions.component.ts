@@ -13,6 +13,7 @@ import { Conteneur } from '../conteneur/conteneur';
 import { Consommation } from './consommation/consommation';
 import { EFFET_DEFAUT, EffetAddiction } from '../models/addiction/EffetAddiction';
 import { Header } from '../header/header';
+import { Timer } from '../timer/timer';
 
 @Component({
   imports: [
@@ -26,6 +27,7 @@ import { Header } from '../header/header';
     Conteneur,
     Consommation,
     Header,
+    Timer,
   ],
   selector: 'app-addictions',
   styleUrl: './page-addictions.component.scss',
@@ -35,12 +37,6 @@ export class PageAddictions {
   private readonly _service = inject(AddictionService);
 
   readonly addictions = this._service.addictions;
-
-  protected formatTimer(tempsEnMinute: any) {
-    const heure = tempsEnMinute / 60;
-    const reste = Math.abs(tempsEnMinute % 60);
-    return Math.trunc(heure) + 'h' + Math.trunc(reste) + 'm';
-  }
 
   public getTexteEtat(manque: boolean, active: boolean) {
     if (!active) {

@@ -10,22 +10,47 @@ import { LocalNotificationSchema } from '@capacitor/local-notifications/dist/esm
 import { TypeAddiction } from '../models/addiction/Addiction';
 import { Personnage } from '../models/personnage/Personnage';
 import { getNomAddiction, plus12heures } from '../util';
-import { from, of, switchMap, tap } from 'rxjs';
+import { from, of, Subject, switchMap, tap } from 'rxjs';
 
 export enum NOTIF_ID {
-  MANQUE_ALCOOL,
+  MANQUE_ALCOOL = 10902160,
   MANQUE_DROGUE,
   MANQUE_JEU_ARGENT,
   MANQUE_SEX,
+  MORT,
 }
 
 @Service()
 export class NotificationService {
+  public readonly onActionNotification = new Subject<string>();
+
   public init() {
-    LocalNotifications.requestPermissions().then((r) => console.log('permissions', r));
-    LocalNotifications.removeAllListeners();
-    LocalNotifications.addListener('localNotificationActionPerformed', (action) => {
-      this.removeNotif(action.notification.id);
+    LocalNotifications.requestPermissions().then((r) => {
+      console.log('permissions', r);
+      if (r.display == 'granted') {
+        LocalNotifications.removeAllListeners();
+        LocalNotifications.addListener('localNotificationActionPerformed', (action) => {
+          this.removeNotif(action.notification.id);
+          this.onActionNotification.next(action.actionId);
+        });
+        LocalNotifications.registerActionTypes({
+          types: [
+            {
+              id: 'TIMER_MORT_ACTIONS',
+              actions: [
+                {
+                  id: 'timer_mort_pause',
+                  title: 'Pause',
+                },
+                {
+                  id: 'timer_mort_raz',
+                  title: 'Raz',
+                },
+              ],
+            },
+          ],
+        });
+      }
     });
   }
 
@@ -44,11 +69,7 @@ export class NotificationService {
     this.clearAndSend(data);
   }
 
-  private creerNotifManque(
-    nomPerso: string,
-    typeAddiction: TypeAddiction,
-    momentPrise: Date,
-  ): LocalNotificationSchema {
+  private creerNotifManque(nomPerso: string, typeAddiction: TypeAddiction, momentPrise: Date) {
     const momentManque = !!environment.overrideDelayNotif
       ? new Date(new Date().getTime() + environment.overrideDelayNotif * 1000)
       : plus12heures(momentPrise);
@@ -58,13 +79,13 @@ export class NotificationService {
     };
     const id = this.getIdManque(typeAddiction);
     return {
-      id: 10902160 + id,
+      id: id,
       title: nomPerso,
       body: `Vous êtes en manque d'${getNomAddiction(typeAddiction)} !`,
       schedule: schedule,
       largeIcon: 'icon',
       sound: 'tut_tut.wav',
-    };
+    } as LocalNotificationSchema satisfies LocalNotificationSchema;
   }
 
   private clearAndSend(notifs: LocalNotificationSchema[]) {
@@ -129,5 +150,31 @@ export class NotificationService {
         return NOTIF_ID.MANQUE_SEX;
       }
     }
+  }
+
+  gererNotifsMort(notifs: { message: string; date: Date }[]) {
+    const localNotifs = notifs.map((n) => {
+      const schedule: Schedule = {
+        at: n.date,
+        allowWhileIdle: false,
+      };
+      return {
+        id: NOTIF_ID.MORT,
+        title: n.message,
+        body: n.message,
+        schedule: schedule,
+        largeIcon: 'icon',
+        actionTypeId: 'TIMER_MORT_ACTIONS',
+      } as LocalNotificationSchema satisfies LocalNotificationSchema;
+    });
+
+    this.clearAndSend(localNotifs);
+  }
+
+  removeNotifsMort() {
+    const idNotif = NOTIF_ID.MORT;
+    console.log('removeNotifMort', idNotif);
+    LocalNotifications.cancel({ notifications: [{ id: idNotif }] });
+    LocalNotifications.removeDeliveredNotificationsById({ ids: [idNotif] });
   }
 }

@@ -19,7 +19,7 @@ import { tap } from 'rxjs';
 export class AddictionService {
   private readonly _sessionService = inject(SessionService);
   private readonly _dialog = inject(MatDialog);
-  private readonly _horlogeMinute = inject(HorlogeService).horloge.pipe(
+  private readonly _horlogeMinute = inject(HorlogeService).horlogeMinute.pipe(
     tap(() => this.updateTimers()),
   );
 

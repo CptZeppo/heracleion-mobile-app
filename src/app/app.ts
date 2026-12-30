@@ -9,17 +9,19 @@ import { SessionService } from './services/sessionService';
 import { NotificationService } from './services/notificationService';
 import { environment } from '../environments/environment';
 import { LoaderService } from './services/loaderService';
+import { version } from '../../package.json';
 
 @Component({
   selector: 'app-root',
-  template: ` <router-outlet /> `,
+  template: ` <router-outlet />
+    <span>v.{{ version }}</span>`,
   imports: [RouterOutlet, MatCardModule, MatButtonModule],
 })
 export class App {
   private readonly _personnageService = inject(PersonnageService);
 
   constructor() {
-    console.warn("prod : ", environment.prod);
+    console.warn('prod : ', environment.prod);
     const loader = inject(LoaderService);
     loader.startLoading();
     if (!environment.prod) {
@@ -37,4 +39,6 @@ export class App {
     );
     loader.stopLoading();
   }
+
+  protected readonly version = version;
 }

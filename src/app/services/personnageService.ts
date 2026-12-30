@@ -1,5 +1,5 @@
 import { inject, Service, signal } from '@angular/core';
-import { Preferences } from '@capacitor/preferences';
+import { Preferences, RemoveOptions } from '@capacitor/preferences';
 import { Personnage } from '../models/personnage/Personnage';
 import {
   filter,
@@ -39,7 +39,14 @@ export class PersonnageService {
   }
 
   public clearCache() {
-    Preferences.clear().then(() => console.log('cache vidé'));
+    from(Preferences.keys()).pipe(
+      map((k) => k.keys),
+      mergeAll(),
+      filter((key) => key.startsWith('perso_')),
+      tap((key) => Preferences.remove({ key: key } satisfies RemoveOptions)),
+      mergeAll(),
+      tap(() => console.log('cache personnage vidé')),
+    );
   }
 
   public saveModifications(personnage: Personnage) {
@@ -73,13 +80,13 @@ export class PersonnageService {
 
   private save(personnage: Personnage) {
     return Preferences.set({
-      key: personnage.identifiant.toLocaleLowerCase(),
+      key: 'perso_' + personnage.identifiant.toLocaleLowerCase(),
       value: JSON.stringify(personnage),
     });
   }
 
   public loadFromCache(identifiant: string): Observable<Personnage | null> {
-    return from(Preferences.get({ key: identifiant.toLocaleLowerCase() })).pipe(
+    return from(Preferences.get({ key: 'perso_' + identifiant.toLocaleLowerCase() })).pipe(
       map((ret) => ret.value ?? null),
       map((json) => {
         if (!json) {
