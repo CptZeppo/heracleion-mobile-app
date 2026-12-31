@@ -4,7 +4,6 @@ import { HorlogeService } from './horlogeService';
 import { Preferences } from '@capacitor/preferences';
 import { NotificationService } from './notificationService';
 import { LocalNotificationSchema } from '@capacitor/local-notifications/dist/esm/definitions';
-import { SessionService } from './sessionService';
 
 @Service()
 export class MortService {
