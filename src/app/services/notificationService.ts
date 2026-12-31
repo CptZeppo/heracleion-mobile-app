@@ -152,23 +152,16 @@ export class NotificationService {
     }
   }
 
-  gererNotifsMort(notifs: { message: string; date: Date }[]) {
-    const localNotifs = notifs.map((n) => {
-      const schedule: Schedule = {
-        at: n.date,
-        allowWhileIdle: false,
-      };
-      return {
-        id: NOTIF_ID.MORT,
-        title: n.message,
-        body: n.message,
-        schedule: schedule,
-        largeIcon: 'icon',
-        actionTypeId: 'TIMER_MORT_ACTIONS',
-      } as LocalNotificationSchema satisfies LocalNotificationSchema;
-    });
-
-    this.clearAndSend(localNotifs);
+  sendNotifMort(titre: string, body: string) {
+    console.log('send notifications mort');
+    const notif = {
+      id: NOTIF_ID.MORT,
+      title: titre,
+      body: body,
+      largeIcon: 'icon',
+      actionTypeId: 'TIMER_MORT_ACTIONS',
+    } as LocalNotificationSchema satisfies LocalNotificationSchema;
+    this.sendNotif([notif]);
   }
 
   removeNotifsMort() {

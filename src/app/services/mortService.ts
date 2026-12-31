@@ -3,7 +3,8 @@ import { from, map, switchMap, tap } from 'rxjs';
 import { HorlogeService } from './horlogeService';
 import { Preferences } from '@capacitor/preferences';
 import { NotificationService } from './notificationService';
-import { formatTimer } from '../util';
+import { LocalNotificationSchema } from '@capacitor/local-notifications/dist/esm/definitions';
+import { SessionService } from './sessionService';
 
 @Service()
 export class MortService {
@@ -11,14 +12,17 @@ export class MortService {
   private readonly _horloge = inject(HorlogeService).horlogeSeconde.pipe(
     tap(() => this.updateTimers()),
   );
+
+  private lastNotificationAction = signal<'pause' | 'raz' | 'rien'>('rien');
   private readonly _onActionNotification = this._notificationService.onActionNotification.pipe(
+    tap((actionId) => console.log('Action recu : ', actionId)),
     tap((actionId) => {
       if (actionId === 'timer_mort_pause') {
-        this.pause();
+        this.lastNotificationAction.set('pause');
         return;
       }
       if (actionId === 'timer_mort_raz') {
-        this.reset();
+        this.lastNotificationAction.set('raz');
       }
     }),
   );
@@ -43,6 +47,8 @@ export class MortService {
   private readonly keyActif = 'timer_mort_actif';
   private readonly keyValeur = 'timer_mort_valeur';
 
+  private _notifs = signal<LocalNotificationSchema[]>([]);
+
   constructor() {
     this.charger();
     this._horloge.subscribe();
@@ -52,15 +58,18 @@ export class MortService {
   public play() {
     this._timerActif.set(true);
     console.log('play');
+    this.sendNotifMort();
   }
 
   public pause() {
     this._timerActif.set(false);
+    this._notificationService.removeNotifsMort();
   }
 
   public reset() {
     this._timer.set(0);
     this._timerActif.set(false);
+    this._notifs.set([]);
     this._notificationService.removeNotifsMort();
   }
 
@@ -85,9 +94,20 @@ export class MortService {
           );
         }),
         tap(() => {
+          const action = this.lastNotificationAction();
+          if (action == 'pause') {
+            this.pause();
+          }
+          if (action == 'raz') {
+            this.reset();
+          }
+          this.lastNotificationAction.set('rien');
+        }),
+        tap(() => {
           if (this.timerActif() && this.timer() > 60 * 60) {
             this.reset();
           }
+          this.sendNotifMort();
         }),
       )
       .subscribe();
@@ -101,25 +121,30 @@ export class MortService {
     Preferences.set({ key: this.keyDateSauvegarde, value: String(time) });
     Preferences.set({ key: this.keyActif, value: String(actif) });
     Preferences.set({ key: this.keyValeur, value: String(timer) });
-    console.log('actif', this.timerActif(), 'timer', this.timer());
-    if (actif) {
-      const notif: { message: string; date: Date }[] = [];
-      for (let i = 0; i < 11 * 60 - timer; i += 5) {
-        const valeurTimer = timer + i;
-        if (valeurTimer > 10 * 60) {
-          notif.push({
-            message: 'Vous êtes mort et porteur de la Sale-Mort',
-            date: new Date(time + i * 1000),
-          });
-          break;
-        }
-        const etat = valeurTimer > 5 * 60 ? 'mort' : 'agonisant';
-        notif.push({
-          message: '0PV depuis : ' + formatTimer(valeurTimer, 'm_s') + ' | Vous êtes ' + etat,
-          date: new Date(time + i * 1000),
-        });
-      }
-      this._notificationService.gererNotifsMort(notif);
+    const notifs = this._notifs();
+    console.log('actif', this.timerActif(), 'timer', this.timer(), 'notifs', notifs.length);
+    if (actif && notifs.length > 0) {
+      this.sendNotifMort();
     }
+  }
+
+  private sendNotifMort() {
+    if (!this.timerActif()) {
+      return;
+    }
+    const now = Date.now();
+    const valeurTimerMs = this._timer() * 1000;
+
+    const momentMort = now + (5 * 60 * 1000 - valeurTimerMs);
+    const momentSaleMort = now + (10 * 60 * 1000 - valeurTimerMs);
+    const options: Intl.DateTimeFormatOptions = {
+      hour: '2-digit',
+      minute: '2-digit',
+    };
+    const formatter = new Intl.DateTimeFormat('fr-FR', options);
+    this._notificationService.sendNotifMort(
+      `Vous serez mort à ${formatter.format(new Date(momentMort))}`,
+      `et porteur de la Sale-Mort à ${formatter.format(new Date(momentSaleMort))}`,
+    );
   }
 }
