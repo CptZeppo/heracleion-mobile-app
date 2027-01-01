@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { MatCard, MatCardActions, MatCardContent, MatCardTitle } from '@angular/material/card';
+import { MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/material/card';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatInputModule, MatLabel } from '@angular/material/input';
@@ -27,6 +27,7 @@ import { TimerMort } from '../timer/timer-mort';
     Header,
     MatCardTitle,
     TimerMort,
+    MatCardHeader,
   ],
   selector: 'app-connexion',
   styleUrl: './connexion.scss',

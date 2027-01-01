@@ -34,7 +34,7 @@ import { MatIcon } from '@angular/material/icon';
   <app-conteneur>
     <mat-card>
       <mat-card-header>
-        <mat-card-title> Timer agonie/mort</mat-card-title>
+        <mat-card-title>Timer agonie/mort</mat-card-title>
         @if (!timerEnCours) {
           <mat-card-subtitle> Lancer le timer quand vous tombez à 0PV</mat-card-subtitle>
         }
