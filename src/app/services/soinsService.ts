@@ -13,9 +13,11 @@ import { SessionService } from './sessionService';
 import { TypePerso } from '../models/personnage/Personnage';
 import { milliSecsToMinutes, plusXMinutes } from '../util';
 import { PersonnageSequelle, TypeSequelle } from '../models/personnage/PersonnageSequelle';
+import { NotificationService } from './notificationService';
 
 @Service()
 export class SoinsService {
+  private readonly _notificationService = inject(NotificationService);
   private readonly _sessionService = inject(SessionService);
   private readonly _dialog = inject(MatDialog);
   private readonly _horlogeMinute = inject(HorlogeService).horlogeMinute.pipe(
@@ -36,7 +38,7 @@ export class SoinsService {
       .filter((c) => !!c);
   });
 
-  private readonly test = effect(() => {
+  private readonly setTimer = effect(() => {
     const perso = this.perso();
     if (perso) {
       this.setTimerConvalescence(perso.dateFinConvalescence);
@@ -104,6 +106,7 @@ export class SoinsService {
       return;
     }
     this.convalescence.set(diff);
+    this.sendNotif(dateFinConvalescence);
   }
 
   newConvalescence(sequelles: TypeSequelle[], isChirurgie: boolean) {
@@ -121,5 +124,9 @@ export class SoinsService {
     });
     perso.dateFinConvalescence = dateFinConvalescence;
     this._sessionService.update(perso);
+  }
+
+  private sendNotif(dateFinConvalescence: Date) {
+    this._notificationService.sendNotifConvalescence(dateFinConvalescence);
   }
 }

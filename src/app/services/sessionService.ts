@@ -1,7 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { Personnage } from '../models/personnage/Personnage';
 import { PersonnageService } from './personnageService';
-import { switchMap, tap } from 'rxjs';
+import { map, switchMap, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { NotificationService } from './notificationService';
 import { App } from '@capacitor/app';
@@ -39,9 +39,6 @@ export class SessionService {
         this.deconnexion();
         return;
       }
-      if (this.estConnecte()) {
-        this._notificationService.removeDeliveredNotifs().subscribe();
-      }
     });
     App.addListener('pause', () => {
       console.log('pause');
@@ -67,6 +64,7 @@ export class SessionService {
       }),
       tap((perso) => this._personnage.set(perso)),
       tap((perso) => console.warn(perso)),
+      switchMap((p) => this._notificationService.removeNotifsPersonnage().pipe(map(() => p))),
       tap((perso) => this._notificationService.gererNotifsManque(perso)),
       tap(() => this._loaderService.stopLoading()),
     );

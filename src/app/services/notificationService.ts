@@ -6,7 +6,10 @@ import {
   Schedule,
   ScheduleOptions,
 } from '@capacitor/local-notifications';
-import { LocalNotificationSchema } from '@capacitor/local-notifications/dist/esm/definitions';
+import {
+  LocalNotificationDescriptor,
+  LocalNotificationSchema,
+} from '@capacitor/local-notifications/dist/esm/definitions';
 import { TypeAddiction } from '../models/addiction/Addiction';
 import { Personnage } from '../models/personnage/Personnage';
 import { getNomAddiction, plus12heures } from '../util';
@@ -20,11 +23,18 @@ export enum NOTIF_ID {
   MORT,
   SALE_MORT,
   MORT_INFOS,
+  CONVALESCENCE,
+  FIN_CONVALESCENCE,
 }
 
 @Service()
 export class NotificationService {
   public readonly onActionNotification = new Subject<string>();
+
+  readonly heureMinuteFormatter = new Intl.DateTimeFormat('fr-FR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 
   public init() {
     LocalNotifications.requestPermissions().then((r) => {
@@ -67,8 +77,7 @@ export class NotificationService {
         data.push(this.creerNotifManque(perso.nom, addiction.type, addiction.dernierePrise));
       }
     });
-
-    this.clearAndSend(data);
+    this.sendNotif(data);
   }
 
   private creerNotifManque(nomPerso: string, typeAddiction: TypeAddiction, momentPrise: Date) {
@@ -83,7 +92,7 @@ export class NotificationService {
     return {
       id: id,
       title: nomPerso,
-      body: `Vous êtes en manque d'${getNomAddiction(typeAddiction)} !`,
+      largeBody: `Vous êtes en manque d'${getNomAddiction(typeAddiction)} !`,
       schedule: schedule,
       largeIcon: 'icon',
       sound: 'tut_tut.wav',
@@ -92,10 +101,7 @@ export class NotificationService {
 
   private clearAndSend(notifs: LocalNotificationSchema[]) {
     this.cancelPendingNotifs()
-      .pipe(
-        switchMap(() => this.removeDeliveredNotifs()),
-        switchMap(() => this.sendNotif(notifs)),
-      )
+      .pipe(switchMap(() => this.sendNotif(notifs)))
       .subscribe();
   }
 
@@ -131,12 +137,6 @@ export class NotificationService {
     );
   }
 
-  public removeDeliveredNotifs() {
-    return from(LocalNotifications.removeAllDeliveredNotifications()).pipe(
-      tap((r) => console.log('removeAllDeliveredNotifications', r)),
-    );
-  }
-
   private getIdManque(addiction: TypeAddiction) {
     switch (addiction) {
       case 'ALCOOL': {
@@ -155,15 +155,10 @@ export class NotificationService {
   }
 
   sendNotifMort(mort: Date, saleMort: Date) {
-    const options: Intl.DateTimeFormatOptions = {
-      hour: '2-digit',
-      minute: '2-digit',
-    };
-    const formatter = new Intl.DateTimeFormat('fr-FR', options);
     const notifInfo = {
       id: NOTIF_ID.MORT_INFOS,
-      title: `Vous serez mort à ${formatter.format(mort)}`,
-      body:  `et porteur de la Sale-Mort à ${formatter.format(saleMort)}`,
+      title: `Vous serez mort à ${this.heureMinuteFormatter.format(mort)}`,
+      largeBody: `et porteur de la Sale-Mort à ${this.heureMinuteFormatter.format(saleMort)}`,
       largeIcon: 'icon',
       actionTypeId: 'TIMER_MORT_ACTIONS',
     } as LocalNotificationSchema satisfies LocalNotificationSchema;
@@ -192,10 +187,53 @@ export class NotificationService {
     this.sendNotif([notifInfo, notifMort, notifSaleMort]);
   }
 
+  removeNotifsPersonnage() {
+    return this.removeNotifications([
+      NOTIF_ID.MANQUE_ALCOOL,
+      NOTIF_ID.MANQUE_DROGUE,
+      NOTIF_ID.MANQUE_JEU_ARGENT,
+      NOTIF_ID.MANQUE_SEX,
+      NOTIF_ID.CONVALESCENCE,
+      NOTIF_ID.FIN_CONVALESCENCE,
+    ]);
+  }
+
   removeNotifsMort() {
-    const idNotif = NOTIF_ID.MORT;
-    console.log('removeNotifMort', idNotif);
-    LocalNotifications.cancel({ notifications: [{ id: idNotif }] });
-    LocalNotifications.removeDeliveredNotificationsById({ ids: [idNotif] });
+    this.removeNotifications([NOTIF_ID.MORT]).subscribe();
+  }
+
+  private removeNotifications(ids: NOTIF_ID[]) {
+    console.log('removeNotifications', ids);
+    const cancels = ids.map((id) => {
+      return {
+        id: id,
+      } as LocalNotificationDescriptor satisfies LocalNotificationDescriptor;
+    });
+    return from(LocalNotifications.cancel({ notifications: cancels })).pipe(
+      switchMap(() => from(LocalNotifications.removeDeliveredNotificationsById({ ids: ids }))),
+    );
+  }
+
+  sendNotifConvalescence(dateFinConvalescence: Date) {
+    const notifConvalescence = {
+      id: NOTIF_ID.CONVALESCENCE,
+      title: `Vous êtes en convalescence`,
+      largeBody:  `Vous êtes en convalescence jusqu'à ${this.heureMinuteFormatter.format(dateFinConvalescence)}`,
+      largeIcon: 'icon',
+    } as LocalNotificationSchema satisfies LocalNotificationSchema;
+
+    const notifFinConvalescence = {
+      id: NOTIF_ID.FIN_CONVALESCENCE,
+      title: `Convalescence terminée`,
+      largeBody: `Vous êtes en pleine forme`,
+      largeIcon: 'icon',
+      schedule: {
+        at: dateFinConvalescence,
+        allowWhileIdle: false,
+      },
+    } as LocalNotificationSchema satisfies LocalNotificationSchema;
+
+    console.log('send notifications convalescence');
+    this.sendNotif([notifConvalescence, notifFinConvalescence]);
   }
 }
