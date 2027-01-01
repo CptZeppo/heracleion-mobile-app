@@ -103,7 +103,7 @@ export class MortService {
           this.lastNotificationAction.set('rien');
         }),
         tap(() => {
-          if (this.timerActif() && this.timer() > 60 * 60) {
+          if (this.timer() > 60 * 60) {
             this.reset();
           }
           this.sendNotifMort();
