@@ -136,14 +136,9 @@ export class MortService {
 
     const momentMort = now + (5 * 60 * 1000 - valeurTimerMs);
     const momentSaleMort = now + (10 * 60 * 1000 - valeurTimerMs);
-    const options: Intl.DateTimeFormatOptions = {
-      hour: '2-digit',
-      minute: '2-digit',
-    };
-    const formatter = new Intl.DateTimeFormat('fr-FR', options);
     this._notificationService.sendNotifMort(
-      `Vous serez mort à ${formatter.format(new Date(momentMort))}`,
-      `et porteur de la Sale-Mort à ${formatter.format(new Date(momentSaleMort))}`,
+      new Date(momentMort),
+      new Date(momentSaleMort),
     );
   }
 }

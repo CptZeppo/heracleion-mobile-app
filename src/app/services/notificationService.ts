@@ -18,6 +18,8 @@ export enum NOTIF_ID {
   MANQUE_JEU_ARGENT,
   MANQUE_SEX,
   MORT,
+  SALE_MORT,
+  MORT_INFOS,
 }
 
 @Service()
@@ -152,16 +154,42 @@ export class NotificationService {
     }
   }
 
-  sendNotifMort(titre: string, body: string) {
-    console.log('send notifications mort');
-    const notif = {
-      id: NOTIF_ID.MORT,
-      title: titre,
-      body: body,
+  sendNotifMort(mort: Date, saleMort: Date) {
+    const options: Intl.DateTimeFormatOptions = {
+      hour: '2-digit',
+      minute: '2-digit',
+    };
+    const formatter = new Intl.DateTimeFormat('fr-FR', options);
+    const notifInfo = {
+      id: NOTIF_ID.MORT_INFOS,
+      title: `Vous serez mort à ${formatter.format(mort)}`,
+      body:  `et porteur de la Sale-Mort à ${formatter.format(saleMort)}`,
       largeIcon: 'icon',
       actionTypeId: 'TIMER_MORT_ACTIONS',
     } as LocalNotificationSchema satisfies LocalNotificationSchema;
-    this.sendNotif([notif]);
+
+    const notifMort = {
+      id: NOTIF_ID.MORT,
+      title: `Vous êtes MORT`,
+      largeIcon: 'icon',
+      schedule: {
+        at: mort,
+        allowWhileIdle: false,
+      },
+    } as LocalNotificationSchema satisfies LocalNotificationSchema;
+
+    const notifSaleMort = {
+      id: NOTIF_ID.SALE_MORT,
+      title: `Vous êtes porteur de la SALE-MORT`,
+      largeIcon: 'icon',
+      schedule: {
+        at: saleMort,
+        allowWhileIdle: false,
+      },
+    } as LocalNotificationSchema satisfies LocalNotificationSchema;
+
+    console.log('send notifications mort');
+    this.sendNotif([notifInfo, notifMort, notifSaleMort]);
   }
 
   removeNotifsMort() {

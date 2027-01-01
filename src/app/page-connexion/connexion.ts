@@ -11,7 +11,6 @@ import { Conteneur } from '../conteneur/conteneur';
 import { Header } from '../header/header';
 import { scanQrCode } from '../util';
 import { TimerMort } from '../timer/timer-mort';
-import { MortService } from '../services/mortService';
 
 @Component({
   imports: [
@@ -37,7 +36,6 @@ export class Connexion {
   private readonly _snackBar = inject(MatSnackBar);
   private readonly _router = inject(Router);
   private readonly sessionService = inject(SessionService);
-  protected readonly timerMortActif = inject(MortService).timerActif;
 
   connexion = new FormGroup({
     identifiant: new FormControl('', Validators.required),
