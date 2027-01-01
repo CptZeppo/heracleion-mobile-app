@@ -23,16 +23,21 @@ import { Modificateurs } from '../models/Modificateurs';
   selector: 'app-resume-perso',
   template: `
     @let resume = resumePersonnage();
+    @let modif = modificateurs();
     <app-conteneur>
       <mat-card>
         <mat-card-header>
           <mat-card-title>
             {{ resume.nom }}
           </mat-card-title>
-          <mat-card-subtitle>{{ resume.type }} - {{ resume.famille }}</mat-card-subtitle>
+          <mat-card-subtitle
+            >{{ resume.type }} - {{ resume.famille }}
+            @if (modif && modif.saleMort) {
+              <span> - </span><span class="texte-secondary">Sale-Mort</span>
+            }
+          </mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
-          @let modif = modificateurs();
           @if (modif) {
             @if (modif.agonie) {
               <div class="alerte">Vous êtes a l'agonie !</div>

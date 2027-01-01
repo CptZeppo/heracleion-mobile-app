@@ -18,7 +18,7 @@
       }
     </mat-card-content>
     <mat-card-actions>
-      <mat-checkbox [(ngModel)]="contamine">Contaminé</mat-checkbox>
+      <mat-checkbox [ngModel]="saleMort()" (change)="contamination($event.checked)">Contaminé</mat-checkbox>
     </mat-card-actions>
   </mat-card>
 </app-conteneur>

@@ -5,4 +5,5 @@ export interface Modificateurs {
   agonie: boolean;
   convalescence: boolean;
   nbSequelles: number;
+  saleMort: boolean;
 }

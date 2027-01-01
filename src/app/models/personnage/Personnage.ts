@@ -13,6 +13,7 @@ export interface Personnage extends ResumePersonnageDto {
   dateMAJ: Date;
   dateFinConvalescence: Date | null;
   sequelles: PersonnageSequelle[];
+  dateContaminationSaleMort: Date | null;
 }
 
 export type Famille =

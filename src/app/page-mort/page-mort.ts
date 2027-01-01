@@ -13,6 +13,7 @@ import {
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MortService } from '../services/mortService';
 import { TimerMort } from '../timer/timer-mort';
+import { SessionService } from '../services/sessionService';
 
 @Component({
   imports: [
@@ -35,9 +36,10 @@ import { TimerMort } from '../timer/timer-mort';
 })
 export class PageMort {
   private readonly mortService = inject(MortService);
-  contamine = this.mortService.contamine;
   mort = this.mortService.mort;
   saleMort = this.mortService.saleMort;
 
-  private contamination = effect(() => this.contamine.set(this.saleMort()));
+  protected contamination(contamine: boolean) {
+    this.mortService.contamination(contamine);
+  }
 }

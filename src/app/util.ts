@@ -11,7 +11,7 @@ import { Personnage } from './models/personnage/Personnage';
 import { PersonnageAddiction } from './models/personnage/PersonnageAddiction';
 
 export function plus12heures(date: Date) {
-  return new Date(date.getTime() + (12 * 60 * 60 * 1000)); //+12h
+  return new Date(date.getTime() + 12 * 60 * 60 * 1000); //+12h
 }
 
 export function plusXMinutes(nbMunutes: number, date?: Date) {
@@ -86,6 +86,12 @@ export function deserialiserPersonnage(perso: Personnage | null) {
   perso.classes = perso.classes ?? [];
   perso.transactions = perso.transactions ?? [];
   perso.sequelles = perso.sequelles ?? [];
+  perso.dateFinConvalescence = perso.dateFinConvalescence
+    ? new Date(perso.dateFinConvalescence)
+    : null;
+  perso.dateContaminationSaleMort = perso.dateContaminationSaleMort
+    ? new Date(perso.dateContaminationSaleMort)
+    : null;
   return perso;
 }
 
@@ -102,4 +108,12 @@ export function formatTimer(tempsEnMinute: number, format: 'h_m' | 'm_s') {
   const unite2 = format == 'h_m' ? 'm' : 's';
 
   return Math.trunc(heure) + unite1 + ' ' + Math.trunc(reste) + unite2;
+}
+
+export function formateDateEnHeureMinute(dateFinConvalescence: Date) {
+  const heureMinuteFormatter = new Intl.DateTimeFormat('fr-FR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+  return heureMinuteFormatter.format(dateFinConvalescence);
 }

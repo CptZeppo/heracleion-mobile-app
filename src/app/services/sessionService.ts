@@ -1,7 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { Personnage } from '../models/personnage/Personnage';
 import { PersonnageService } from './personnageService';
-import { map, switchMap, tap } from 'rxjs';
+import { map, share, startWith, Subject, switchMap, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { NotificationService } from './notificationService';
 import { App } from '@capacitor/app';
@@ -17,6 +17,22 @@ export class SessionService {
   readonly personnage = this._personnage.asReadonly();
   readonly estConnecte = computed(() => !!this.personnage());
   private pauseTime = signal<Date | null>(null);
+  private etatApp = new Subject<'resume' | 'pause'>();
+  public readonly changementEtatApp = this.etatApp.pipe(
+    tap((etat) => console.log(etat)),
+    tap((etat) => {
+      if (etat == 'pause') {
+        this.pauseTime.set(new Date());
+        return;
+      }
+
+      const diff = (new Date().getTime() - (this.pauseTime()?.getTime() ?? 0)) / 1000;
+      if (diff > environment.tempsMaxPauseAvantDecoEnSecondes) {
+        this.deconnexion();
+      }
+    }),
+    share(),
+  );
 
   private readonly _dataProvider = inject(DataProvider);
   private readonly _personnageService = inject(PersonnageService);
@@ -24,26 +40,23 @@ export class SessionService {
   private readonly _notificationService = inject(NotificationService);
   private readonly _networkService = inject(NetworkService);
   private readonly _loaderService = inject(LoaderService);
-  private readonly _mortService = inject(MortService);
   readonly connexionImpossible = computed(
     () => this._personnageService.cacheSize() == 0 && this._networkService.horsLigne(),
   );
 
+  constructor() {
+    this.changementEtatApp.subscribe();
+  }
+
   public init() {
+    console.log('init sessionService');
     App.removeAllListeners();
     App.addListener('resume', () => {
-      console.log('resume');
-      this._mortService.charger();
-      const diff = (new Date().getTime() - (this.pauseTime()?.getTime() ?? 0)) / 1000;
-      if (diff > environment.tempsMaxPauseAvantDecoEnSecondes) {
-        this.deconnexion();
-        return;
-      }
+      this.etatApp.next('resume');
     });
     App.addListener('pause', () => {
+      this.etatApp.next('pause');
       console.log('pause');
-      this.pauseTime.set(new Date());
-      this._mortService.sauvegarde();
     });
     App.addListener('backButton', () => {
       if (this.estConnecte()) {

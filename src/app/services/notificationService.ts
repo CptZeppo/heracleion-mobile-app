@@ -12,7 +12,7 @@ import {
 } from '@capacitor/local-notifications/dist/esm/definitions';
 import { TypeAddiction } from '../models/addiction/Addiction';
 import { Personnage } from '../models/personnage/Personnage';
-import { getNomAddiction, plus12heures } from '../util';
+import { formateDateEnHeureMinute, getNomAddiction, plus12heures } from '../util';
 import { from, of, Subject, switchMap, tap } from 'rxjs';
 
 export enum NOTIF_ID {
@@ -31,12 +31,8 @@ export enum NOTIF_ID {
 export class NotificationService {
   public readonly onActionNotification = new Subject<string>();
 
-  readonly heureMinuteFormatter = new Intl.DateTimeFormat('fr-FR', {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-
   public init() {
+    console.log('init notificationService');
     LocalNotifications.requestPermissions().then((r) => {
       console.log('permissions', r);
       if (r.display == 'granted') {
@@ -157,8 +153,8 @@ export class NotificationService {
   sendNotifMort(mort: Date, saleMort: Date) {
     const notifInfo = {
       id: NOTIF_ID.MORT_INFOS,
-      title: `Vous serez mort à ${this.heureMinuteFormatter.format(mort)}`,
-      largeBody: `et porteur de la Sale-Mort à ${this.heureMinuteFormatter.format(saleMort)}`,
+      title: `Vous serez mort à ${formateDateEnHeureMinute(mort)}`,
+      largeBody: `et porteur de la Sale-Mort à ${formateDateEnHeureMinute(saleMort)}`,
       largeIcon: 'icon',
       actionTypeId: 'TIMER_MORT_ACTIONS',
     } as LocalNotificationSchema satisfies LocalNotificationSchema;
@@ -199,7 +195,7 @@ export class NotificationService {
   }
 
   removeNotifsMort() {
-    this.removeNotifications([NOTIF_ID.MORT]).subscribe();
+    this.removeNotifications([NOTIF_ID.MORT, NOTIF_ID.MORT_INFOS, NOTIF_ID.SALE_MORT]).subscribe();
   }
 
   private removeNotifications(ids: NOTIF_ID[]) {
@@ -218,7 +214,7 @@ export class NotificationService {
     const notifConvalescence = {
       id: NOTIF_ID.CONVALESCENCE,
       title: `Vous êtes en convalescence`,
-      largeBody:  `Vous êtes en convalescence jusqu'à ${this.heureMinuteFormatter.format(dateFinConvalescence)}`,
+      largeBody: `Vous êtes en convalescence jusqu'à ${formateDateEnHeureMinute(dateFinConvalescence)}`,
       largeIcon: 'icon',
     } as LocalNotificationSchema satisfies LocalNotificationSchema;
 
@@ -236,4 +232,5 @@ export class NotificationService {
     console.log('send notifications convalescence');
     this.sendNotif([notifConvalescence, notifFinConvalescence]);
   }
+
 }

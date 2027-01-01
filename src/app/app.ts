@@ -38,6 +38,9 @@ export class App {
       sanitizer.bypassSecurityTrustResourceUrl(`${environment.baseHref}/icons/${name}.svg`),
     );
     loader.stopLoading();
+    const diffEnHeure = 11.99;
+    const nbDemiJourne = ~~(diffEnHeure / 12);
+    console.log('diffEnHeure', diffEnHeure, 'nbDemiJourne', -nbDemiJourne);
   }
 
   protected readonly version = version;
