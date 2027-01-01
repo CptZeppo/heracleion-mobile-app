@@ -1,0 +1,26 @@
+<app-header [titre]="'<sale>mort'"></app-header>
+@let estMort = mort();
+<app-timer-mort></app-timer-mort>
+
+<app-conteneur>
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        Sale-Mort
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (saleMort()) {
+        Vous êtes porteur de la <span class="texte-secondary">Sale-Mort</span>
+        @if (estMort) {
+          <span> et vous contagieux</span>
+        }
+      }
+    </mat-card-content>
+    <mat-card-actions>
+      <mat-checkbox [(ngModel)]="contamine">Contaminé</mat-checkbox>
+    </mat-card-actions>
+  </mat-card>
+</app-conteneur>
+
+

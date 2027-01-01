@@ -1,5 +1,4 @@
 import { TypeSequelle } from '../personnage/PersonnageSequelle';
-import { Cons } from 'rxjs';
 
 export interface Consequence {
   typeSequelle: TypeSequelle | null;
@@ -21,16 +20,16 @@ const CONSEQUENCES_COMMUNES: Consequence[] = [
     description:
       'Cette expérience vous a traumatisé et vous ne serez plus jamais le même.\n' +
       'Vous êtes colérique et facilement effrayé par ce qui vous a blessé.',
-  }
+  },
 ];
 
-export const MORT: Consequence =  {
-    typeSequelle: null,
-    nom: 'Mort',
-    description:
-      'Votre corps n’a pas tenu le choc de la blessure ou de l’opération. Vous êtes mort.\n' +
+export const MORT: Consequence = {
+  typeSequelle: null,
+  nom: 'PageMort',
+  description:
+    'Votre corps n’a pas tenu le choc de la blessure ou de l’opération. Vous êtes mort.\n' +
     "Reste à savoir ce qu'on va faire de votre cadavre.",
-  };
+};
 
 export const CONSEQUENCES_HUMAIN: Consequence[] = [
   ...CONSEQUENCES_COMMUNES,
@@ -49,7 +48,7 @@ export const CONSEQUENCES_HUMAIN: Consequence[] = [
       'Le membre opéré devient nécrosé, inutilisable et la nécrose risque\n' +
       'de se répandre. Une amputation en urgence ?',
   },
-  MORT
+  MORT,
 ];
 
 export const CONSEQUENCES_IA: Consequence[] = [

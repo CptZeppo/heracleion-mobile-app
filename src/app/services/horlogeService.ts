@@ -1,19 +1,9 @@
-import { DestroyRef, inject, Service } from '@angular/core';
+import { Service } from '@angular/core';
+import { share, throttleTime, timer } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { share, Subject } from 'rxjs';
 
 @Service()
 export class HorlogeService {
-  private readonly _horloge = new Subject<void>();
-  public readonly horloge = this._horloge.pipe(share());
-
-  private readonly _horlogeMinute = setInterval(
-    () => this._horloge.next(),
-    environment.frequenceHorlogeEnSecondes * 1000,
-  );
-
-  constructor() {
-    const destroyRef = inject(DestroyRef);
-    destroyRef.onDestroy(() => clearInterval(this._horlogeMinute));
-  }
+  public readonly horlogeSeconde = timer(0, environment.frequenceHorlogeSeconde).pipe(share());
+  public readonly horlogeMinute = this.horlogeSeconde.pipe(throttleTime(60), share());
 }

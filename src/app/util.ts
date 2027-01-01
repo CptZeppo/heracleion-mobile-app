@@ -93,3 +93,13 @@ export function deserialiserPersonnageAddiction(addiction: PersonnageAddiction) 
   addiction.dernierePrise = !!addiction.dernierePrise ? new Date(addiction.dernierePrise) : null;
   return addiction;
 }
+
+export function formatTimer(tempsEnMinute: number, format: 'h_m' | 'm_s') {
+  const heure = tempsEnMinute / 60;
+  const reste = Math.abs(tempsEnMinute % 60);
+
+  const unite1 = format == 'h_m' ? 'h' : 'm';
+  const unite2 = format == 'h_m' ? 'm' : 's';
+
+  return Math.trunc(heure) + unite1 + ' ' + Math.trunc(reste) + unite2;
+}

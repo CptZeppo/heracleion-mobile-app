@@ -18,7 +18,7 @@ import { PersonnageSequelle, TypeSequelle } from '../models/personnage/Personnag
 export class SoinsService {
   private readonly _sessionService = inject(SessionService);
   private readonly _dialog = inject(MatDialog);
-  private readonly _horlogeMinute = inject(HorlogeService).horloge.pipe(
+  private readonly _horlogeMinute = inject(HorlogeService).horlogeMinute.pipe(
     tap(() => this.updateTimers()),
   );
   private readonly perso = this._sessionService.personnage;

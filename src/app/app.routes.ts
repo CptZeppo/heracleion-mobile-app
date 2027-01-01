@@ -9,6 +9,7 @@ import { PageArgent } from './page-argent/page-argent';
 import { PageSoins } from './page-soins/page-soins';
 import { PagePiratage } from './page-hacker/page-piratage';
 import { PageInterventionMedicale } from './page-intervention-medicale/page-intervention-medicale';
+import { PageMort } from './page-mort/page-mort';
 
 export const routes: Routes = [
   {
@@ -49,6 +50,11 @@ export const routes: Routes = [
   {
     path: 'intervention-medicale',
     component: PageInterventionMedicale,
+    canActivate: [estConnecterGuard],
+  },
+  {
+    path: 'mort',
+    component: PageMort,
     canActivate: [estConnecterGuard],
   },
   { path: '**', redirectTo: '' },

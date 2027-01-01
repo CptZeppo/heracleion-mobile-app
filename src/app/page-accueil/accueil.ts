@@ -52,4 +52,7 @@ export class Accueil {
   protected toInterventionMedicale() {
     this._router.navigate(['/intervention-medicale']);
   }
+  protected toMort() {
+    this._router.navigate(['/mort']);
+  }
 }

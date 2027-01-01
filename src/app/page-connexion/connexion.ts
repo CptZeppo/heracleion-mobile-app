@@ -10,6 +10,7 @@ import { MatIcon } from '@angular/material/icon';
 import { Conteneur } from '../conteneur/conteneur';
 import { Header } from '../header/header';
 import { scanQrCode } from '../util';
+import { TimerMort } from '../timer/timer-mort';
 
 @Component({
   imports: [
@@ -25,6 +26,7 @@ import { scanQrCode } from '../util';
     Conteneur,
     Header,
     MatCardTitle,
+    TimerMort,
   ],
   selector: 'app-connexion',
   styleUrl: './connexion.scss',

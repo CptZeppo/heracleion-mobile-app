@@ -9,7 +9,7 @@
         <mat-card-title>
           <span>{{ addiction.nom }}</span>
           @if (addiction.active) {
-            <span class="timer">{{ this.formatTimer(addiction.timer()) }}</span>
+            <app-timer [format]="'h_m'" [timer]="addiction.timer()"></app-timer>
           }
         </mat-card-title>
         <mat-card-subtitle>{{ this.getTexteEtat(addiction.manque(), addiction.active) }}</mat-card-subtitle>
